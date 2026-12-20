@@ -20,7 +20,7 @@ Okul kurulumunda yerel ağ kullanımı, ses motorları ve Ollama için [okul kı
 
 ## Sunum dosyaları ve geliştirme
 
-Sunum sitesini yeniden oluşturmak için Node.js ve FFmpeg (libx264) kurulu bir bilgisayarda depo kökünden `node sunum/yayin.mjs ../denk-sunum-web` çalıştırın. Boş bir hedef klasör kullanın. Bu komut 23 slaydı, iki afişi ve filmin web kopyasını hazırlar. Video ilk seçimde bir defa yüklenir. Yalnızca üretilen klasörü paylaşın. Çevrimdışı videoları izlemek için depoyu indirdikten sonra `sunum/index.html` dosyasını tarayıcıda açın. `sunum/` klasörünün tamamı özel ekip dosyalarını da içerir.
+Sunum sitesini yeniden oluşturmak için Node.js ve FFmpeg (libx264) kurulu bir bilgisayarda depo kökünden `node sunum/yayin.mjs ../denk-sunum-web` çalıştırın. Boş bir hedef klasör kullanın. Bu komut 23 slaydı, iki afişi ve filmin web kopyasını hazırlar. Video ilk seçimde bir defa yüklenir. Sunum sitesi için yalnızca üretilen klasörü yayımlayın. Çevrimdışı videoları izlemek için depoyu indirdikten sonra `sunum/index.html` dosyasını tarayıcıda açın. Depodaki `sunum/` klasörü ayrıca öğretmen röportajını ve prova notlarını içerir.
 
 [Gökyüzü problem afişi](../sunum/MEKA-Genclik-Denk-Temalar/01-Gokyuzu/01-Problemler-Gokyuzu-4K.png) · [Gökyüzü çözüm afişi](../sunum/MEKA-Genclik-Denk-Temalar/01-Gokyuzu/02-Cozumler-Gokyuzu-4K.png) · [Altı temayı karşılaştır](../sunum/MEKA-Genclik-Denk-Temalar/00-Onizleme.jpg)
 

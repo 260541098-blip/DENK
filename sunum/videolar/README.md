@@ -27,4 +27,4 @@
 | 00:42 | Aile katılımı |
 | 00:47 | Mentör ve öğretmen kararı |
 
-GitHub oynatıcı sunmazsa dosya sayfasındaki **Download raw file** ile videoyu indirin. Röportaj özel depo içinde tutulur ve herkese açık web çıktısına eklenmez.
+GitHub oynatıcı sunmazsa dosya sayfasındaki **Download raw file** ile videoyu indirin. Röportaj GitHub deposunda ve [çevrimdışı pakette](https://github.com/260541098-blip/DENK/releases/tag/juri-v1) yer alır. Sunum sitesinin web çıktısına eklenmez.
