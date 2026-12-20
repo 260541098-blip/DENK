@@ -1,0 +1,86 @@
+[
+  [
+    [
+      "ear-slash",
+      "Tek tip anlatım",
+      "Küçük yazılar ve altyazısız videolar dersi takip etmeyi zorlaştırıyor."
+    ],
+    [
+      "wifi-slash",
+      "İnternet engeli",
+      "Evinde internet olmayan öğrenci çevrimiçi ödevini tamamlayamıyor."
+    ],
+    [
+      "calendar-x",
+      "Eğitime ara",
+      "Afet sonrası okula dönen öğrenci nereden başlayacağını bilemiyor."
+    ],
+    [
+      "chat-circle-slash",
+      "Dil engeli",
+      "Çocuk işlemi biliyor ama Türkçe soruda ne istendiğini anlayamıyor."
+    ],
+    [
+      "users-three",
+      "Eşitsiz katılım",
+      "Kız çocukları teknik görevlerde geri planda kalabiliyor."
+    ],
+    [
+      "coins",
+      "Kaynak maliyeti",
+      "Ek kitap alamayan öğrencinin alıştırma seçenekleri azalıyor."
+    ],
+    [
+      "flask",
+      "Malzeme eksikliği",
+      "Yeterli malzeme yoksa bazı öğrenciler deneyi sadece izliyor."
+    ],
+    [
+      "book-open-text",
+      "Okuma öncesi",
+      "Henüz okuyamayan çocuk, yazılı yönergeyle oyuna başlayamıyor."
+    ]
+  ],
+  [
+    [
+      "faders-horizontal",
+      "Öğrenme Profilim",
+      "Denk, ihtiyaca göre büyük yazı, altyazı veya sesli okuma öneriyor."
+    ],
+    [
+      "backpack",
+      "Eğitim Çantam",
+      "Öğrenci beş günlük ders paketini indirip internetsiz çalışıyor."
+    ],
+    [
+      "calendar-check",
+      "Kriz Modu",
+      "Denk, son yanıtlara ve ara süresine göre üç günlük telafi planı sunuyor."
+    ],
+    [
+      "translate",
+      "Dil Köprüsü",
+      "Öğrenci aynı soruyu Türkçe ve seçtiği ikinci dilde okuyup dinliyor."
+    ],
+    [
+      "hand-waving",
+      "Eşit Katılım",
+      "Öğretmen teknik görev almayanları görüp onlara öncelik verebiliyor."
+    ],
+    [
+      "books",
+      "Açık Kütüphane",
+      "Öğrenci 16 dersin metnini Türkçe veya Arapça ücretsiz indirebiliyor."
+    ],
+    [
+      "circuitry",
+      "Sanal Laboratuvar",
+      "Öğrenci 12 deneyden birinde devreyi kurup ampulü kendisi yakıyor."
+    ],
+    [
+      "shapes",
+      "Minik Denk",
+      "4–6 yaşındaki çocuklar sesli yönergelerle altı eğitici oyun oynuyor."
+    ]
+  ]
+]
