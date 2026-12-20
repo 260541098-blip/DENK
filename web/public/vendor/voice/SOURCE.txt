@@ -1,0 +1,18 @@
+eSpeak NG via @echogarden/espeak-ng-emscripten 0.3.5 (GPL-3.0)
+Authors and corresponding sources including build scripts
+https://github.com/echogarden-project/espeak-ng/tree/fork
+https://github.com/echogarden-project/espeak-ng-emscripten
+https://registry.npmjs.org/@echogarden/espeak-ng-emscripten/-/espeak-ng-emscripten-0.3.5.tgz
+Denk modification on 2026-12-20: unused dictionaries removed from the data archive and corresponding JS file index. No changes to the synthesis binary. To reproduce, extract the npm tarball and run python3 reduce.py package in its parent directory. The worker script is distributed in source form. License text in COPYING.txt.
+The separate recorded Turkish phrases (tr0.wav to tr7.wav) were synthesized locally with Piper tr_TR-dfki-medium.
+
+Denk Turkish reader, 2026-12-20.
+Piper tr_TR-dfki-medium from rhasspy/piper-voices by Michael Hansen.
+https://huggingface.co/rhasspy/piper-voices/tree/main/tr/tr_TR/dfki/medium
+DFKI / MaryTTS Turkish speech corpus https://github.com/marytts/dfki-ot-data/
+CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ (see neural/MODEL_CARD.txt).
+The model was adapted for this noncommercial educational demo: per-channel 8-bit weights with floating-point inference, gzip-compressed. Adapted voice assets are provided under CC BY-NC-SA 4.0. Original phoneme data in neural/symbols.js. Turkish speech recordings for lessons, lab guidance, the language bridge and open resources were generated locally using the original model.
+ONNX Runtime Web 1.22.0, Microsoft Corporation, MIT.
+https://github.com/microsoft/onnxruntime/tree/v1.22.0
+engine.bin is the gzipped ort-wasm-simd-threaded.wasm from the npm release.
+License and acknowledgements: neural/LICENSE-ORT.txt and neural/ThirdPartyNotices.txt.
