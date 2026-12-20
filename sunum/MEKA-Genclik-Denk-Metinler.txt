@@ -1,0 +1,63 @@
+MEKA Gençlik  |  Denk
+Engelsiz Erişim – Eğitim Herkese Ulaşsın
+
+SAYFA 1  |  PROBLEM
+Kim dışarıda kalıyor?
+
+01  Tek tip anlatım
+Küçük yazıları okuyamayan veya sesi duyamayan öğrenci dersi kaçırabiliyor.
+
+02  Sınırlı internet
+Evinde internet olmayan öğrenci, çevrimiçi ödevini tamamlayamıyor.
+
+03  Eğitime zorunlu ara
+Afet sonrası derse dönen öğrenci, kaçırdığı konuları sıraya koymakta zorlanıyor.
+
+04  Dil engeli
+Türkçe öğrenen bir çocuk, işlemi bilse de sorunun diline takılabiliyor.
+
+05  Teknik görevlerde eşitsizlik
+Teknik görevler hep aynı öğrencilere verildiğinde kız çocukları geri planda kalabiliyor.
+
+06  Kaynak maliyeti
+Ek kaynak alamayan öğrencinin evde alıştırma yapma imkânı azalıyor.
+
+07  Laboratuvar eksikliği
+Malzeme yoksa öğrenci elektrik devresini kendi kurup deneyemiyor.
+
+08  Okuma öncesi dönem
+Henüz okuyamayan çocuk, yazılı yönergelerle oyuna başlayamıyor.
+
+ÖNE ÇIKAN SORU
+Aynı soruyu yanlış yapan iki öğrenci aynı desteğe mi ihtiyaç duyar?
+
+
+SAYFA 2  |  ÇÖZÜM
+Denk bu engelleri nasıl azaltıyor?
+
+01  Öğrenme Profilim
+Öğrenci ihtiyacını belirtir. Denk büyük yazı, sesli okuma veya altyazı önerir.
+
+02  Eğitim Çantam
+Öğrenci beş günlük ders paketini okulda indirir, evde internetsiz çalışır.
+
+03  Kriz Modu
+Denk, ara süresine ve son yanıtlara göre üç günlük telafi planı hazırlar.
+
+04  Dil Köprüsü
+Öğrenci aynı soruyu örneğin Türkçe ve Arapça okuyup dinleyebilir.
+
+05  Eşit Katılım
+Öğretmen son 14 günde teknik görev almayanları görür ve onlara öncelik verebilir.
+
+06  Açık Kütüphane
+Öğrenci 16 açık lisanslı dersin metnini Türkçe veya Arapça ücretsiz indirebilir.
+
+07  Sanal Laboratuvar
+Öğrenci devrede bakır tel yerine plastik takar ve ampulün söndüğünü görür.
+
+08  Minik Denk
+4–6 yaşındaki çocuklar sesli yönergeler ve resimli seçeneklerle altı oyun oynar.
+
+ÖNE ÇIKAN YANIT
+Denk Mentör, yanlış ve boş yanıtlara göre kişisel tekrar planı çıkarır. Öğretmen, öğrencinin belirttiği hata nedenini ve kullandığı ipuçlarını görür.
