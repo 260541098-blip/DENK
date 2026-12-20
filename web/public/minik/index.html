@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minik Denk · 4–6 yaş</title>
+<link rel="icon" href="/img/logo.svg">
+<script src="/js/a11y-boot.js"></script>
+<link rel="stylesheet" href="/css/study-look.css">
+<link rel="stylesheet" href="/minik/mini.css">
+<script type="module" src="/minik/mini.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body class="study-page">
+<a id="skip" href="#main">Oyuna geç</a>
+<header><nav aria-label="Minik Denk">
+ <a id="return" href="/?yeni=1" aria-label="Denk girişine dön"><img src="/img/logo.svg" alt="" width="34" height="34"><span>Denk</span></a>
+ <button id="home" hidden><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3Z"/></svg>Oyunlar</button>
+ <button id="family"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0 1 12-5M13 21a4.5 4.5 0 0 1 9 0"/><circle cx="17.5" cy="13" r="3"/></svg>Büyükler</button>
+</nav></header>
+<main id="main" tabindex="-1"></main>
+<p id="notice" role="status"></p>
+<dialog aria-labelledby="adult-title">
+ <div class="bar"><h2 id="adult-title">Birlikte oynayın</h2><button id="close" aria-label="Kapat" autofocus>×</button></div>
+ <p>4–6 yaş için her oyun üç kısa tur sürer. Çocuğunuz bir hayvan seçsin. Hoparlöre dokunarak soruyu yeniden dinleyebilir.</p>
+ <label class="line"><input id="mute" type="checkbox"> Yönergeleri otomatik seslendir</label>
+ <label class="line"><input id="hint" type="checkbox"> Görsel ipuçlarını baştan göster</label>
+ <p id="ready" role="status"></p>
+ <h3>Ekran dışında devam edin</h3>
+ <div id="ideas"></div>
+ <details><summary>Zorluk nasıl değişiyor?</summary>
+ <p>İlk denemedeki yanıta göre bu oyundaki seçenek sayısı ve ipuçları uyarlanır. Yanlış seçimde önce bir ipucu gelir, gerekirse seçenekler azalır. Hız veya süre ölçülmez.</p>
+ <p>Hikâyelerdeki yüzler, kahramanın anlattığı duyguyu eşleştirmek içindir. Çocuğunuzun nasıl hissettiğine dair yorum yapılmaz. İsim, ses ve serbest metin toplanmaz. Oyun ilerlemesi bu sekmedeki oturumla sınırlıdır.</p>
+ </details>
+ <details><summary>Sesler ve kaynaklar</summary><p>Seslendirmeler Türkçe Piper sesiyle hazırlandı. Hayvan sesleri, Karol J. Piczak’ın <a href="https://github.com/karolpiczak/ESC-50/blob/master/LICENSE" rel="noopener noreferrer" target="_blank">ESC-50 arşivinde</a> listelenen Freesound kayıtlarından kısaltıldı ve ses düzeyleri ayarlandı. Aşağıdaki özgün kayıtlar CC0 olarak işaretlidir.</p>
+ <ul><li><a href="https://freesound.org/people/tuberatanka/sounds/110010/">Kedi · tuberatanka</a></li><li><a href="https://freesound.org/people/nfrae/sounds/100032/">Köpek · nfrae</a></li><li><a href="https://freesound.org/people/odilonmarcenaro/sounds/121951/">Koyun · odilonmarcenaro</a></li><li><a href="https://freesound.org/people/keweldog/sounds/181132/">Kuş · keweldog</a></li><li><a href="https://freesound.org/people/Kulanen/sounds/104877/">İnek · Kulanen</a></li></ul></details>
+</dialog>
+</body>
+</html>

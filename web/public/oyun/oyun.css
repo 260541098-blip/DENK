@@ -1,0 +1,752 @@
+/* Denk · Bronz Muhafız · Soru Sor — "Ahşap oyuncak" tasarım dili
+   Kayın zemin (#f2eadc), krem ahşap bloklar (#fbf7ef), sıcak kahve mürekkep (#2a2118),
+   boyalı bloklar (yeşil #2d6a56, mavi #2f62b0, kırmızı #c4473d, sarı #f0be45, ceviz #8a6234).
+   Mor yok, gradyan yok, neon yok, sert ofset gölge yok.
+   html.dark, html.hc, html.calm, html[data-text], html.spacing, html.big, html.font-std uyumlu. */
+
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/lexend-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/lexend-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #f2eadc;
+  --surface: #fbf7ef;
+  --surface-2: #ece2d1;
+  --border: #e0d4bf;
+  --border-strong: #9a8a74;
+  --text: #2a2118;
+  --muted: #6b5d4f;
+
+  --paint-red: #c4473d;
+  --paint-blue: #2f62b0;
+  --paint-blue-hover: #244f92;
+  --paint-green: #2d6a56;
+  --paint-green-hover: #225444;
+  --paint-yellow: #f0be45;
+  --paint-yellow-hover: #e5b030;
+  --paint-wood: #8a6234;
+
+  --ok-bg: #d8e9df;
+  --ok-ink: #1b493a;
+  --err-bg: #f6d9d6;
+  --err-ink: #7d221b;
+  --blue-bg: #dfe8f7;
+  --blue-ink: #1d3f78;
+
+  --focus: #2a2118;
+  --focus-halo: #f2eadc;
+  --rest: 0 1px 1px rgb(0 0 0 / .1), 0 6px 14px -6px rgb(0 0 0 / .22);
+  --lift: 0 2px 2px rgb(0 0 0 / .08), 0 18px 30px -12px rgb(0 0 0 / .3);
+  --press: 0 1px 1px rgb(0 0 0 / .14);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+
+  --lh: 1.55;
+  --ls: 0;
+  --ws: 0;
+}
+
+html.dark:not(.hc) {
+  color-scheme: dark;
+  --bg: #12171e;
+  --surface: #1b222c;
+  --surface-2: #252d39;
+  --border: #364152;
+  --border-strong: #7d8693;
+  --text: #e6ebf1;
+  --muted: #a7b2c0;
+  --paint-wood: #6e4e28;
+  --ok-bg: #15301f;
+  --ok-ink: #b9f0cf;
+  --err-bg: #3b1d1b;
+  --err-ink: #ffd4d0;
+  --blue-bg: #223252;
+  --blue-ink: #d5e4ff;
+  --focus: #93b4ee;
+  --focus-halo: #12171e;
+  --rest: 0 0 0 1px rgb(255 255 255 / .12);
+  --lift: 0 0 0 2px rgb(255 255 255 / .24);
+  --press: none;
+}
+
+html.hc {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --border: #000000;
+  --border-strong: #000000;
+  --text: #000000;
+  --muted: #1a1a1a;
+  --paint-red: #000000;
+  --paint-blue: #000000;
+  --paint-blue-hover: #000000;
+  --paint-green: #000000;
+  --paint-green-hover: #000000;
+  --paint-yellow: #ffffff;
+  --paint-yellow-hover: #ffffff;
+  --paint-wood: #000000;
+  --ok-bg: #ffffff;
+  --ok-ink: #000000;
+  --err-bg: #ffffff;
+  --err-ink: #000000;
+  --blue-bg: #ffffff;
+  --blue-ink: #000000;
+  --focus: #000000;
+  --focus-halo: #f2c230;
+  --rest: none;
+  --lift: none;
+  --press: none;
+}
+
+html[data-text="2"] { font-size: 112.5%; }
+html[data-text="3"] { font-size: 125%; }
+html[data-text="4"] { font-size: 138%; }
+html.spacing { --lh: 1.9; --ls: 0.08em; --ws: 0.14em; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; }
+
+body {
+  font-family: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.04rem;
+  line-height: var(--lh);
+  letter-spacing: var(--ls);
+  word-spacing: var(--ws);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+html.font-std body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; margin: 0; }
+button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; word-spacing: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 6px var(--focus-halo); }
+::selection { background: var(--paint-yellow); color: #2a2118; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 16px; top: -120px;
+  background: var(--text);
+  color: var(--bg);
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 50;
+}
+.skip:focus { top: 12px; }
+
+/* ===================== ÜST ÇUBUK ===================== */
+.oyun-ust {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px clamp(12px, 2.5vw, 28px);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.oyun-geri {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: var(--paint-wood);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.94rem;
+  box-shadow: var(--rest);
+  white-space: nowrap;
+  transition: transform .14s var(--ease), box-shadow .14s var(--ease);
+}
+.oyun-geri:hover { box-shadow: var(--lift); filter: brightness(1.06); }
+.oyun-geri:active { transform: translateY(2px); box-shadow: var(--press); }
+
+.oyun-kimlik {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.oyun-kimlik img { width: 28px; height: 28px; display: block; }
+.oyun-bosluk { flex: 1; min-width: 8px; }
+.oyun-araclar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.arac-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--rest);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: transform .14s var(--ease), box-shadow .14s var(--ease);
+}
+.arac-btn:hover { box-shadow: var(--lift); }
+.arac-btn:active { transform: translateY(2px); box-shadow: var(--press); }
+.arac-btn[aria-pressed="true"] {
+  background: var(--paint-green);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* ===================== ANA İKİ SÜTUNLU DÜZEN ===================== */
+main.oyun-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 54%);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 18px;
+  padding: 16px clamp(12px, 2.5vw, 28px) 20px;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: calc(100dvh - 72px);
+  max-height: calc(100dvh - 72px);
+  overflow: hidden;
+}
+
+/* ===================== SOL BLOK: 3B SAHNE ===================== */
+#stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background-color: var(--surface-2);
+  border: 2px solid var(--border);
+  box-shadow: var(--rest);
+  min-height: 360px;
+}
+#stage canvas,
+#stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  touch-action: none;
+  cursor: grab;
+}
+#stage canvas:active { cursor: grabbing; }
+
+#switch {
+  position: absolute;
+  top: 14px; left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paint-yellow);
+  color: #2a2118;
+  font-size: 0.94rem;
+  font-weight: 700;
+  box-shadow: var(--lift);
+  transition: transform .14s var(--ease), box-shadow .14s var(--ease), background-color .16s ease;
+}
+#switch:hover { background: var(--paint-yellow-hover); }
+#switch:active { transform: translateY(2px); box-shadow: var(--press); }
+
+.sahne-kontrol {
+  position: absolute;
+  left: 14px; bottom: 14px;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+}
+.sahne-kontrol button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: var(--rest);
+}
+.sahne-kontrol button:hover { background: var(--paint-yellow); color: #2a2118; border-color: transparent; }
+
+/* ===================== SAĞ BLOK: SOHBET & ÖZELLEŞTİRME ===================== */
+.oyun-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: clamp(18px, 2.8vw, 30px);
+  box-shadow: var(--rest);
+  gap: 14px;
+}
+
+#chat h1 {
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 2.05rem);
+  letter-spacing: -0.03em;
+}
+#chat h2 {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+#menu {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 2px 4px 6px 2px;
+}
+#picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#menu button,
+#again,
+#menu summary {
+  background: var(--bg);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.96rem;
+  line-height: 1.38;
+  width: 100%;
+  min-height: 48px;
+  display: block;
+  padding: 11px 14px;
+  box-shadow: var(--rest);
+  transition: transform .14s var(--ease), box-shadow .14s var(--ease), border-color .16s ease;
+}
+#picks button {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+#menu summary {
+  display: list-item;
+  font-weight: 700;
+  cursor: pointer;
+}
+#menu details { margin-top: 8px; }
+#menu details button { margin-top: 6px; background: var(--surface); }
+#menu button:hover,
+#menu summary:hover,
+#again:hover {
+  border-color: var(--paint-blue);
+  box-shadow: var(--lift);
+}
+#menu button:active,
+#again:active { transform: translateY(2px); box-shadow: var(--press); }
+
+#again {
+  width: auto;
+  align-self: flex-start;
+  background: var(--surface-2);
+  padding: 9px 16px;
+}
+
+/* Sohbet akışı */
+#log {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 2px;
+}
+.msg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 92%;
+  align-self: flex-start;
+}
+.msg.me { align-self: flex-end; }
+.msg p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 13px 18px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 20px 20px 20px 6px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.msg.me p {
+  background: var(--paint-blue);
+  color: #fff;
+  border-color: transparent;
+  border-radius: 20px 20px 6px 20px;
+}
+.msg-dinle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.msg-dinle:hover { background: var(--paint-yellow); color: #2a2118; border-color: transparent; }
+
+/* Soru formu */
+form.soru-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 20px;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 2px solid var(--border-strong);
+}
+form.soru-form:focus-within { border-color: var(--paint-blue); }
+form.soru-form textarea {
+  background: none;
+  color: var(--text);
+  border: none;
+  outline: none;
+  resize: none;
+  width: 100%;
+  padding: 8px 6px;
+  min-height: 44px;
+}
+form.soru-form textarea::placeholder { color: var(--muted); }
+form.soru-form button.gonder-btn {
+  background: var(--paint-green);
+  color: #fff;
+  border: 0;
+  border-radius: 15px;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--rest);
+  transition: transform .14s var(--ease), background-color .16s ease;
+}
+form.soru-form button.gonder-btn:hover { background: var(--paint-green-hover); }
+form.soru-form button.gonder-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: var(--press); }
+form.soru-form button.gonder-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ===================== ÖZELLEŞTİRME PANELİ ===================== */
+#edit {
+  overflow: auto;
+  display: block;
+}
+#edit[hidden], #chat[hidden] { display: none; }
+#edit .row, #tabs, .opts, .swatches { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#edit .row { justify-content: space-between; margin-bottom: 16px; }
+#edit h2 { font-size: 1.45rem; }
+#edit h3 { font-size: 1rem; margin: 18px 0 10px; color: var(--text); }
+
+#edit button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: var(--rest);
+  transition: transform .14s var(--ease), box-shadow .14s var(--ease);
+}
+#edit button:hover { box-shadow: var(--lift); }
+#edit button:active { transform: translateY(2px); box-shadow: var(--press); }
+#edit #save { background: var(--paint-green); color: #fff; border-color: transparent; }
+#edit #save:hover { background: var(--paint-green-hover); }
+
+#tabs {
+  background: var(--surface-2);
+  padding: 5px;
+  border-radius: 16px;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+#edit #tabs button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  box-shadow: none;
+  padding: 10px 6px;
+}
+#edit #tabs .active {
+  background: var(--paint-blue);
+  color: #fff;
+  box-shadow: var(--rest);
+}
+#edit .opts button { flex: 1; min-width: 96px; }
+#edit .opts .active {
+  background: var(--paint-blue);
+  color: #fff;
+  border-color: transparent;
+}
+
+#edit .costNote {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+#edit .swatches { justify-content: flex-start; gap: 10px; }
+#edit .swatches button {
+  width: 44px; height: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  padding: 0;
+  border: 2px solid rgb(42 33 24 / .25);
+  position: relative;
+  overflow: visible;
+}
+#edit .swatches .active {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+#edit .swatches svg {
+  position: absolute;
+  bottom: -4px; right: -4px;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 50%;
+  padding: 3px;
+  height: 20px; width: 20px;
+  border: 1.5px solid var(--border-strong);
+}
+#edit .swatches .custom {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 2px dashed var(--border-strong);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+#edit input[type="range"] { flex: 1; min-width: 80px; accent-color: var(--paint-green); min-height: 36px; }
+#edit input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--paint-green); cursor: pointer; }
+#edit hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+
+.worlds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-bottom: 12px;
+}
+#edit .worlds button {
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  gap: 0;
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+}
+#edit .worlds button.active {
+  border-color: var(--paint-blue);
+  background: var(--paint-blue);
+  color: #fff;
+}
+#edit .worlds img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.52;
+  object-fit: cover;
+  display: block;
+}
+#edit .worlds span {
+  padding: 8px 6px;
+  font-size: 0.88rem;
+  text-align: center;
+}
+#edit .worlds svg {
+  position: absolute;
+  top: 6px; right: 6px;
+  padding: 4px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border-strong);
+}
+
+/* ===================== KİLİT AÇMA SINAVI & RENK DİYALOĞU ===================== */
+#quiz, #mixBox {
+  width: min(430px, 92vw);
+  text-align: center;
+  padding: 26px;
+  border-radius: 28px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--lift);
+}
+dialog::backdrop { background: rgb(42 33 24 / .65); }
+#quiz button, #mixBox button {
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: var(--rest);
+}
+#quiz #quit {
+  position: absolute;
+  right: 14px; top: 14px;
+  height: 42px; width: 42px;
+  min-height: 42px;
+  padding: 0;
+  font-size: 1.35rem;
+}
+#reward { font-size: 1.3rem; margin: 8px 28px 6px; }
+#goal { font-size: 0.96rem; color: var(--muted); }
+#meter { width: 100%; height: 14px; accent-color: var(--paint-green); margin-top: 16px; }
+#count { font-size: 0.9rem; font-weight: 600; color: var(--muted); margin-top: 4px; }
+#sum { font-weight: 700; font-size: 2rem; margin: 16px 0; }
+#choices { display: flex; gap: 10px; }
+#quiz #choices button {
+  flex: 1;
+  background: var(--surface-2);
+  border: 2px solid var(--border-strong);
+  font-size: 1.3rem;
+}
+#quiz #choices button:hover:not(:disabled) { border-color: var(--paint-blue); box-shadow: var(--lift); }
+#quiz #choices .right { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--paint-green); }
+#quiz #choices .wrong { background: var(--err-bg); color: var(--err-ink); border-color: var(--paint-red); }
+#feedback { min-height: 30px; margin-top: 14px; font-size: 1rem; font-weight: 700; }
+#nextQ:not([hidden]) {
+  margin: 12px auto 0;
+  background: var(--paint-green);
+  color: #fff;
+  border-color: transparent;
+}
+#mix { width: 100%; height: 68px; margin: 16px 0; border-radius: 14px; border: 2px solid var(--border-strong); cursor: pointer; }
+#mixBox .mix-acts { display: flex; gap: 10px; justify-content: center; }
+#mixBox #pick { background: var(--paint-green); color: #fff; border-color: transparent; }
+
+/* ===================== DUYARLI (TABLET & TELEFON) ===================== */
+@media (max-width: 900px) {
+  .worlds { gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+  main.oyun-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(265px, 38dvh, 320px) minmax(0, 1fr);
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    min-height: calc(100dvh - 72px);
+    gap: 12px;
+    padding: 12px;
+  }
+  #stage { min-height: 265px; border-radius: 22px; }
+  .oyun-panel { border-radius: 22px; padding: 16px; min-height: 400px; }
+  #picks { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #switch { top: auto; bottom: 10px; right: 10px; left: auto; padding: 7px 11px; font-size: 0.82rem; min-height: 38px; }
+  .sahne-kontrol { left: 10px; bottom: 10px; }
+  .sahne-kontrol button { min-width: 38px; min-height: 38px; padding: 4px 10px; font-size: 0.85rem; }
+  .oyun-ust { padding: 10px 12px; gap: 8px; }
+  .oyun-geri, .arac-btn { font-size: 0.84rem; padding: 7px 11px; min-height: 40px; }
+}
+
+/* ===================== KOYU / YÜKSEK KARŞITLIK / BÜYÜK / SAKİN ===================== */
+html.dark:not(.hc) #switch { color: #2a2118; }
+html.dark:not(.hc) #edit #tabs .active,
+html.dark:not(.hc) #edit .opts .active { background: #2f62b0; color: #fff; }
+
+html.hc #stage { background-image: none !important; background-color: #fff; border: 3px solid #000; }
+html.hc .oyun-panel,
+html.hc #quiz,
+html.hc #mixBox,
+html.hc form.soru-form { border: 2px solid #000; }
+html.hc #switch,
+html.hc .oyun-geri,
+html.hc .arac-btn,
+html.hc #menu button,
+html.hc #menu summary,
+html.hc #again,
+html.hc #edit button,
+html.hc .sahne-kontrol button,
+html.hc .msg-dinle { background: #fff; color: #000; border: 2px solid #000; }
+html.hc .oyun-geri,
+html.hc .arac-btn[aria-pressed="true"],
+html.hc form.soru-form button.gonder-btn,
+html.hc .msg.me p,
+html.hc #edit #tabs .active,
+html.hc #edit .opts .active,
+html.hc #edit #save,
+html.hc #nextQ:not([hidden]),
+html.hc #mixBox #pick { background: #000; color: #fff; border-color: #000; }
+html.hc .msg p { border: 2px solid #000; }
+
+html.big .oyun-geri,
+html.big .arac-btn,
+html.big #menu button,
+html.big #menu summary,
+html.big #edit button,
+html.big #switch { min-height: 54px; }
+
+html.calm *, html.calm *::before, html.calm *::after,
+body.sakin *, body.sakin *::before, body.sakin *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
