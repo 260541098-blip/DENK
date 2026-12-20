@@ -1,0 +1,76 @@
+@font-face{font-family:Lexend;src:url(slayt/lexend-latin.woff2);font-display:swap}
+@font-face{font-family:Lexend;src:url(slayt/lexend-latin-ext.woff2);unicode-range:U+0100-024F;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{--ink:#152849;--blue:#1c50b1;margin:0;color:var(--ink);background:#e4f4fc;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;font:1rem Lexend,Arial,sans-serif}
+header,footer,nav,form,.controls,.brand,#description{display:flex;align-items:center;gap:.5rem}
+header,footer{background:white;padding:.6rem 2.6vw;justify-content:space-between}
+header{border-bottom:1px solid #c8deef}
+.brand{font-size:1.05rem;font-weight:650;letter-spacing:-.04em}
+.brand img{width:2rem}
+button,a{display:inline-flex;justify-content:center;align-items:center;cursor:pointer;color:inherit;font:500 .94rem Lexend,Arial,sans-serif;background:transparent;border:0;text-decoration:none;border-radius:.7rem;padding:.72rem 1rem;min-height:44px;white-space:nowrap}
+button:hover,a:hover,.controls button,.controls a,form button{background:#edf5fc}
+[aria-current=true],.controls button:hover,.controls a:hover{background:#dcecff;color:#174ca4}
+#live,#forward{color:white;background:var(--ink)}
+#live:hover,#forward:hover{background:var(--blue)}
+button:disabled{opacity:.47;cursor:default}
+:focus-visible{outline:3px solid #cc5800;outline-offset:2px}
+main{display:grid;place-items:center;min-height:0;container-type:size;background:#d8ebfa}
+#stage{width:min(100cqw,177.77778cqh);aspect-ratio:16/9;position:relative;touch-action:pan-y pinch-zoom;background:#e4f4fc}
+#slide,video{width:100%;height:100%;display:block;object-fit:contain}
+video{background:#09162f}
+#zones>*{position:absolute;padding:0;min-height:0;border-radius:.35rem}
+#zones>*:hover,#zones>*:focus-visible{background:#336cff18;box-shadow:0 0 0 2px #355dce}
+#warning{position:absolute;top:12%;left:5%;width:90%;background:white;padding:1.2rem;border-radius:1rem;text-align:center}
+footer{position:relative}
+.track{position:absolute;top:-4px;left:0;width:100%;background:#bfdbf1;height:4px}
+#progress{height:100%;background:#2156bd}
+#counter{color:var(--blue);font-weight:650;font-variant-numeric:tabular-nums}
+#description{gap:1.2rem}
+dialog{color:inherit;width:min(95vw,44rem);padding:0 1.3rem 1rem;border:0;max-height:86dvh;border-radius:1.2rem}
+dialog::backdrop{background:#071736ac}
+form{position:sticky;top:0;background:white;justify-content:space-between;padding:.6rem 0;z-index:1}
+h1{font-size:1.3rem}
+#contents{display:grid;grid-template-columns:repeat(2,1fr);gap:.3rem}
+#contents button{text-align:left;white-space:normal;justify-content:flex-start;padding:.6rem;gap:.6rem}
+#contents span{color:var(--blue);font-weight:600}
+#contents p{grid-column:1/-1;line-height:1.6;margin:.4rem 0}
+:fullscreen header{display:none}
+:fullscreen body{grid-template-rows:1fr auto}
+:fullscreen main{background:#081326}
+:fullscreen footer{position:fixed;bottom:0;left:0;right:0;opacity:0;pointer-events:none}
+:fullscreen footer:has(:focus-visible),:fullscreen body.tools footer{opacity:1;pointer-events:auto}
+@media(max-width:960px){
+  header,footer{padding:.45rem 1.5vw}
+  button,a{padding:.5rem .65rem;font-size:.875rem}
+  .brand{font-size:.94rem}
+  nav,.controls{gap:.25rem}
+  #description{gap:.5rem}
+}
+@media(max-width:780px){
+  header,footer{flex-wrap:wrap;gap:.35rem}
+  nav,#description,.controls{width:100%;justify-content:center}
+  nav{order:3}
+  button,a{padding:.45rem .5rem}
+  #contents{grid-template-columns:1fr}
+  #description{font-size:.875rem}
+}
+@media(max-width:380px){button,a{padding:.4rem .25rem}nav,.controls{flex-wrap:wrap}}
+@media(max-height:500px) and (orientation:landscape){
+  .brand,#name{display:none}
+  nav,.controls,#description{width:auto;order:0}
+  header,footer{padding:0 1vw;gap:0}
+  button,a{min-height:34px;padding:.25rem .5rem}
+}
+:fullscreen body.video-mode footer{position:relative;opacity:1;pointer-events:auto}
+@media(max-width:520px){.controls{flex-wrap:wrap}}
+
+main{touch-action:pan-y pinch-zoom}
+@media(min-width:781px){
+  :fullscreen body:not(.video-mode) footer{width:70%;right:auto;border-radius:0 .8rem 0 0}
+  :fullscreen body:not(.video-mode) #name{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .video-mode #description{display:none}
+  .video-mode .controls{margin:auto}
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e5f5fe">
+<title>Denk · MEKA Gençlik | Jüri sunumu</title>
+<link rel="icon" href="slayt/logo.svg">
+<link rel="stylesheet" href="sunum.css">
+<script defer src="sunum.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img alt="" src="slayt/logo.svg"> MEKA Gençlik</div>
+  <nav aria-label="Sunum türü">
+    <button data-mode="sunum">Slaytlar</button>
+    <button data-mode="afis">4K afişler</button>
+    <button data-mode="film">Sunum filmi</button>
+    <button data-mode="soylesi" hidden>Röportaj</button>
+  </nav>
+  <a id="live" href="https://denk-esit-sinif.naturalflora8.chatgpt.site/" target="_blank" rel="noopener">Canlı demo</a>
+</header>
+<main>
+  <div id="stage">
+    <img id="slide" src="slayt/01.webp" alt="Doğduğun yer, dersini belirlemesin.">
+    <div id="zones"></div>
+    <video hidden controls playsinline preload="metadata"></video>
+    <div id="warning" role="alert" hidden></div>
+  </div>
+</main>
+<footer>
+  <div class="track"><div id="progress"></div></div>
+  <div id="description" aria-live="polite"><span id="counter"></span><span id="name"></span></div>
+  <div class="controls">
+    <button id="back">Önceki</button>
+    <button id="list">Bölümler</button>
+    <button id="forward">Sonraki</button>
+    <button id="resume" hidden>Slaytlara dön</button>
+    <a id="original" target="_blank" rel="noopener" hidden>Dosyayı aç</a>
+    <button id="full" title="Tam ekran (F)">Tam ekran</button>
+  </div>
+</footer>
+<dialog aria-labelledby="heading">
+  <form method="dialog"><h1 id="heading">Bölümler</h1><button>Kapat</button></form>
+  <div id="contents"></div>
+</dialog>
+<noscript>Sunumu ilerletmek için JavaScript'i etkinleştirin. <a href="videolar/Denk-Sunum.mp4">Sunum filmini aç</a></noscript>
+</body>
+</html>

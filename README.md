@@ -2,7 +2,17 @@
 
 Denk, öğrencilerin dil, bağlantı ve erişilebilirlik ihtiyaçlarına göre ders çalışabildiği bir eğitim prototipidir. Öğretmenler sınıfın katılımını ve tekrar gerektiren konuları, veliler ise çocuklarının çalışmalarını izleyebilir.
 
-[Canlı demoyu aç](https://denk-esit-sinif.naturalflora8.chatgpt.site/) · [Okul sürümü kılavuzu](okul/BASLA.md) · [Jüri provası](sunum/MEKA-Genclik-Gokyuzu-Juri-Provasi.md)
+[**Jüri sunumunu başlat**](https://denk-sunum.naturalflora8.chatgpt.site/) · [Canlı demoyu aç](https://denk-esit-sinif.naturalflora8.chatgpt.site/) · [Okul sürümü kılavuzu](okul/BASLA.md) · [Jüri provası](sunum/MEKA-Genclik-Gokyuzu-Juri-Provasi.md)
+
+## Jüri sunumu
+
+1. [İlk slaydı açın](https://denk-sunum.naturalflora8.chatgpt.site/#1). Sağ ve sol yön tuşlarıyla ilerleyin, **F** ile tam ekrana geçin. **Bölümler** ile bir konuya atlayın. [Kapanıştaki QR kod](https://denk-sunum.naturalflora8.chatgpt.site/#23) Denk demosunu açar.
+2. **4K afişler** bölümünde [problemleri](https://denk-sunum.naturalflora8.chatgpt.site/#afis-1) ve [çözümleri](https://denk-sunum.naturalflora8.chatgpt.site/#afis-2) karşılaştırın. **Canlı demo** ile uygulamayı yeni sekmede deneyin.
+3. **İnternet kesilirse** sunumdan önce indirdiğiniz [jüri paketini](https://github.com/260541098-blip/denk/releases/download/juri-v1/Denk-Juri.zip) klasöre çıkarın. `index.html` dosyasını Brave veya Chrome’da açın. Depoyu indirdiyseniz aynı ekran `sunum/index.html` dosyasındadır. Slaytlar, afişler ve iki video çevrimdışı çalışır. Canlı demo ve dış bağlantılar internet ister.
+
+[Sunum kaydı](sunum/videolar/Denk-Sunum.mp4) · [Öğretmen röportajı](sunum/videolar/BILTAG_Denk_Yazili_Sorular.mp4) · [Özgün Claude bağlantısı](https://claude.ai/artifact/5UW31Lv7EehhrahjujtCtH#23)
+
+Claude bağlantısı oturum isteyebilir. Jüri sürümünde sunum kaydından alınan 23 kare arasında geçiş yapılır. Karelerdeki ders örneklerini uygulamada denemek için **Canlı demo**’yu kullanın. Web sürümünde sunum filminin sıkıştırılmış kopyası yer alır. Öğretmen röportajı yalnızca özel depo ve ekip paketindedir. Jüriyle paylaşmak için yukarıdaki sunum ve demo bağlantılarını kullanın.
 
 [![Gökyüzü temasında Denk'in sekiz çözümü](sunum/MEKA-Genclik-Denk-Temalar/01-Gokyuzu/02-Cozumler-Gokyuzu-4K.png)](sunum/MEKA-Genclik-Denk-Temalar/01-Gokyuzu)
 
@@ -66,6 +76,6 @@ Afiş metinleri `araclar/afis/metin.json` dosyasındadır. `araclar` ve `araclar
 
 ## Kapsam ve kaynaklar
 
-Bu depo güncel proje dosyalarının bir anlık kopyasıdır. Yerel öğrenci kayıtları, çalışma veritabanları, yüklenen medya, oturum bilgileri, bağımlılık klasörleri, çalışma önbellekleri ve tekrarlanan yedek arşivler kapsam dışıdır. Örnek senaryoları oluşturan kod korunmuştur.
+Bu depo güncel proje dosyalarının bir anlık kopyasıdır. Yerel öğrenci kayıtları, çalışma veritabanları, kullanıcıların uygulamaya yüklediği medya, oturum bilgileri, bağımlılık klasörleri, çalışma önbellekleri ve tekrarlanan yedek arşivler kapsam dışıdır. Örnek senaryoları oluşturan kod korunmuştur.
 
 [Materyal kaynakları](web/public/oer-data.json) · [Bileşen lisansları](web/public/licenses.txt) · [Türkçe ses model kartı](web/public/vendor/voice/neural/MODEL_CARD.txt) · [Afiş simgelerinin lisansı](sunum/MEKA-Genclik-Denk-Temalar/Phosphor-Icons-LICENSE.txt)
