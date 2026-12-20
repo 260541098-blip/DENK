@@ -1,6 +1,6 @@
 # Denk · Video arşivi
 
-[Proje ve teknik inceleme](../../README.md) · [Canlı demo](https://denk-esit-sinif.naturalflora8.chatgpt.site/)
+[Proje ve teknik inceleme](../../README.md) · [Canlı demo](https://denk-esit-sinif.naturalflora8.chatgpt.site/) · [Denk Dünya · Etkileşimli sunum](https://denk-dunya.denk-egitim.workers.dev/#1)
 
 ## Öğretmen röportajı · Sınıfta öğrenme engelleri
 

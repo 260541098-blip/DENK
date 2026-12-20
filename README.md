@@ -2,7 +2,7 @@
 
 **MEKA Gençlik** · BİLTAG Hackathon · Engelsiz Erişim
 
-[**Canlı demoyu aç**](https://denk-esit-sinif.naturalflora8.chatgpt.site/) · [Öğretmen röportajı](sunum/videolar/Ogretmen-Roportaji-Sinifta-Ogrenme-Engelleri.mp4) · [Tanıtım filmi](sunum/videolar/Denk-Tanitim-Filmi-Ayni-Ders-Herkes-Icin.mp4) · [Teknik inceleme](#teknik-inceleme) · [Kurulum ve testler](#kurulum-ve-testler)
+[**Canlı demoyu aç**](https://denk-esit-sinif.naturalflora8.chatgpt.site/) · [Denk Dünya · Etkileşimli sunum](https://denk-dunya.denk-egitim.workers.dev/#1) · [Öğretmen röportajı](sunum/videolar/Ogretmen-Roportaji-Sinifta-Ogrenme-Engelleri.mp4) · [Tanıtım filmi](sunum/videolar/Denk-Tanitim-Filmi-Ayni-Ders-Herkes-Icin.mp4) · [Teknik inceleme](#teknik-inceleme) · [Kurulum ve testler](#kurulum-ve-testler)
 
 İki öğrenci aynı soruyu yanlış yanıtlıyor. Biri sorudaki kelimeleri anlamıyor, diğeri küçük yazıyı okuyamıyor. **Denk, öğrencinin hangi desteğe ihtiyaç duyduğunu kendisinin belirtmesine imkân verir.** Öğrenci metni büyütebilir, soruyu iki dilde dinleyebilir veya okulda indirdiği alıştırmaları evde internetsiz çözebilir. Öğretmen de yanıt geçmişini inceleyip bir sonraki çalışmayı seçebilir.
 
