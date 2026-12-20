@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çarpma Nedir? Aynı Sayıyı Tekrar Tekrar Toplamak</title>
+<style>
+:root{--bg:#fbf7ef;--ink:#1d2a44;--muted:#5b6478;--accent:#2457c5;--ok:#1f7a3a;--bad:#b3261e;--card:#fff;--line:#d9d2c3}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:14px 20px 4px;max-width:1000px;margin:auto}
+h1{font-size:1.35rem;margin:0 0 2px}
+.meta{color:var(--muted);font-size:.9rem}
+main{max-width:1000px;margin:auto;padding:8px 20px 30px}
+.sahne-kutu{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+svg.sahne{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.sahne-kutu{display:flex;flex-direction:column}.ekran-yazisi{order:-1;position:relative;z-index:2;background:#2a2118;color:#fff;padding:8px 16px;font-weight:700;font-size:clamp(.95rem,2.2vw,1.25rem);text-align:center;min-height:2.3em}
+.altyazi{min-height:3.4em;margin-top:10px;background:#111;color:#fff;border-radius:10px;padding:10px 14px;font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.4;text-align:center}
+.altyazi[hidden]{display:none}
+.betimleme{margin-top:8px;padding:8px 12px;border-left:4px solid var(--accent);background:#eef3ff;font-size:.95rem}
+.betimleme[hidden]{display:none}
+.kontroller{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:#f0ece2}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ilerleme{flex:1 1 160px;height:10px;background:#e7e1d4;border-radius:99px;overflow:hidden;min-width:120px}
+.ilerleme>div{height:100%;width:0;background:var(--accent);transition:width .4s}
+.sayac{color:var(--muted);font-size:.9rem;min-width:7em}
+.uyari{font-size:.85rem;color:var(--muted);margin-top:10px}
+.baslat{position:absolute;inset:0;z-index:1;padding-top:3.2em;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(251,247,239,.94);gap:10px;text-align:center;padding:20px}
+.baslat button{font-size:1.3rem;padding:12px 26px;background:var(--ink);color:#fff}
+.quiz{margin-top:16px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 18px}
+.quiz h2{font-size:1.1rem;margin:0 0 8px}
+.quiz .soru{margin:12px 0 4px;font-weight:600}
+.quiz .secenek{display:block;width:100%;text-align:left;margin:6px 0}
+.quiz .secenek.dogru{border-color:var(--ok);background:#e6f4ea}
+.quiz .secenek.yanlis{border-color:var(--bad);background:#fbe9e7}
+.geri{margin-top:6px;font-size:.95rem}
+/* animasyonlar */
+.a{animation-duration:.9s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.fade{animation-name:fade}.pop{animation-name:pop;transform-box:fill-box;transform-origin:center}
+.up{animation-name:up}.drop{animation-name:drop}.left{animation-name:left}
+.uc{animation-name:uc}.solgun{animation-name:solgun}.sisir{animation-name:sisir;transform-box:fill-box;transform-origin:center bottom}
+.don{animation:don 16s linear infinite;transform-box:view-box}
+.terdon{animation:terdon 16s linear infinite;transform-box:fill-box;transform-origin:center}
+.yavasdon{animation:don 40s linear infinite;transform-box:view-box}
+.dol{animation:dol 3s linear both;transform-box:fill-box;transform-origin:left center}
+.yayil{animation-name:yayil;animation-duration:3s}
+.ak{animation-name:ak;animation-duration:2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-220px)}to{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+@keyframes uc{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-200px)}}
+@keyframes solgun{from{opacity:1}to{opacity:.18}}
+@keyframes sisir{from{transform:scale(.35)}to{transform:scale(1)}}
+@keyframes don{to{transform:rotate(-360deg)}}
+@keyframes terdon{to{transform:rotate(360deg)}}
+@keyframes dol{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes yayil{from{opacity:0;transform:translate(0,0)}to{opacity:1}}
+@keyframes ak{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+.hareket-az .a,.hareket-az .don,.hareket-az .terdon,.hareket-az .yavasdon,.hareket-az .dol{animation:none!important}
+.hareket-az .uc{opacity:0}.hareket-az .solgun{opacity:.18}
+@media (prefers-reduced-motion:reduce){.a,.don,.terdon,.yavasdon,.dol{animation:none!important}.uc{opacity:0}.solgun{opacity:.18}}
+.gorunmez{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<script src="/js/a11y-boot.js"></script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<header>
+<h1 id="baslik"></h1>
+<div class="meta" id="meta"></div>
+</header>
+<main>
+<div class="sahne-kutu" id="kutu">
+ <svg class="sahne" id="sahne" viewBox="0 0 800 450" role="img" aria-labelledby="sahne-betim"><title id="sahne-betim"></title></svg>
+ <div class="ekran-yazisi" id="ekranYazisi" aria-hidden="true"></div>
+ <div class="baslat" id="baslatKatman">
+  <p style="margin:0;font-size:1.1rem">Seslendirmeli animasyonlu konu anlatımı</p>
+  <button id="baslatBtn">▶ Başlat</button>
+ </div>
+</div>
+<div class="uyari" id="sesUyari" role="status"></div>
+<div class="altyazi" id="altyazi" aria-live="off"></div>
+<div class="betimleme" id="betimleme" hidden></div>
+<div class="kontroller" role="toolbar" aria-label="Oynatma kontrolleri">
+ <button id="geriBtn" aria-label="Önceki sahne">⏮ Önceki</button>
+ <button id="oynatBtn" aria-label="Oynat">▶ Oynat</button>
+ <button id="ileriBtn" aria-label="Sonraki sahne">Sonraki ⏭</button>
+ <div class="ilerleme" aria-hidden="true"><div id="cubuk"></div></div>
+ <span class="sayac" id="sayac" aria-live="polite"></span>
+</div>
+<div class="kontroller">
+ <button id="sesBtn" aria-pressed="true">🔊 Seslendirme</button>
+ <button id="altyaziBtn" aria-pressed="true">💬 Altyazı</button>
+ <button id="betimBtn" aria-pressed="false">👁 Sesli betimleme</button>
+ <button id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+</div>
+<section class="quiz" id="quiz" hidden aria-labelledby="quizBaslik">
+ <h2 id="quizBaslik">Kendini dene</h2>
+ <div id="quizIcerik"></div>
+</section>
+<p class="uyari">Kazanımlar: <span id="kazanimlar"></span><br>Bu anlatım yapay zekâ tarafından hazırlanmıştır; sınıfta kullanmadan önce öğretmen tarafından gözden geçirilmelidir. Klavye: Boşluk = oynat/duraklat, ← → = sahne değiştir.</p>
+</main>
+<script>
+const VERI = {"video_basligi": "Çarpma Nedir? Aynı Sayıyı Tekrar Tekrar Toplamak", "ders": "Matematik", "sinif": "2", "tema_veya_unite": "3. Tema: İŞLEMLERDEN CEBİRSEL DÜŞÜNMEYE", "kazanimlar": [{"kod": "MAT.2.2.4.", "metin": "Çarpma ve bölme işlemlerini toplama ve çıkarma işlemlerine dayalı olarak çözümleyebilme"}, {"kod": "MAT.2.2.5.", "metin": "Çarpma ve bölme işlemlerinin sonuçlarını tahminde bulunarak ve zihinden işlem yaparak muhakeme edebilme"}], "kontrol_sorulari": [{"tip": "coktan_secmeli", "zorluk": "kolay", "soru": "4 + 4 + 4 toplamı hangi çarpma işlemiyle gösterilir?", "secenekler": ["3 + 4", "4 × 4", "3 × 4"], "dogru_secenek_indeksi": 2, "dogru_cevap": "3 × 4", "aciklama": "3 tane 4, 3 × 4 = 12 demektir.", "soru_bankasi_id": "ILK-MAT-2-03"}, {"tip": "coktan_secmeli", "soru": "2 + 2 + 2 + 2 + 2 toplamı hangi çarpma işlemiyle gösterilir?", "secenekler": ["5 × 2", "2 × 2", "5 + 2"], "dogru_secenek_indeksi": 0, "aciklama": "5 tane 2 vardır: 5 × 2 = 10.", "kaynak": "senaryoya_ozel"}], "sahneler": [{"ekran_yazisi": "Toplam kaç elma?", "sesli_betimleme": "Bir pazar tezgâhında yan yana üç tabak var. Her tabakta dört kırmızı elma duruyor.", "altyazi": ["Merhaba!", "Ben Pırıl.", "Pazarda üç tabak gördüm, her tabakta dört elma var.", "Acaba toplam kaç elma var?", "Hepsini tek tek saymadan bulabilir miyiz?"]}, {"ekran_yazisi": "4 + 4 + 4 = 12", "sesli_betimleme": "Her tabağın altına 4 yazılıyor. Ekranda dört artı dört artı dört eşittir on iki işlemi oluşuyor.", "altyazi": ["Birinci tabakta dört, ikinci tabakta dört, üçüncü tabakta da dört elma var.", "Dört artı dört artı dört.", "Önce sekiz, sonra on iki.", "Toplam on iki elma!"]}, {"ekran_yazisi": "3 tane 4 = 3 × 4 = 12", "sesli_betimleme": "Dört artı dört artı dört ifadesi birleşip üç çarpı dört eşittir on iki ifadesine dönüşüyor. Üç sayısının yanında 'kaç grup', dört sayısının yanında 'grupta kaç tane' etiketi var.", "altyazi": ["Aynı sayıyı tekrar tekrar topluyorsak bunu daha kısa yazabiliriz.", "Üç tane dört, üç çarpı dört demektir.", "Üç çarpı dört eşittir on iki.", "Birinci sayı kaç grup olduğunu, ikinci sayı her grupta kaç tane olduğunu söyler."]}, {"ekran_yazisi": "5 × 2 = 10", "sesli_betimleme": "Masada beş kalemlik var, her birinde iki kalem. Ekranda beş çarpı iki eşittir on yazıyor.", "altyazi": ["Bir de şuna bakalım.", "Beş kalemlikte ikişer kalem var.", "İki artı iki artı iki artı iki artı iki.", "Yani beş tane iki: beş çarpı iki eşittir on."]}, {"ekran_yazisi": "4 × 3 = ?", "sesli_betimleme": "Dört sepette üçer portakal var. Kısa bir bekleme çubuğundan sonra dört çarpı üç eşittir on iki cevabı görünüyor.", "altyazi": ["Şimdi sıra sende!", "Dört sepet var, her sepette üç portakal.", "Önce tahmin et, sonra zihninden hesapla.", "Hazır mısın?", "Dört çarpı üç eşittir on iki!"]}, {"ekran_yazisi": "Tekrarlı toplama = Çarpma", "sesli_betimleme": "Pırıl el sallıyor. Özet kartında 'Tekrarlı toplama eşittir çarpma' yazıyor.", "altyazi": ["Hatırla: Aynı sayıyı tekrar tekrar topluyorsan çarpmayı kullanabilirsin.", "Birinci sayı grup sayısı, ikinci sayı her gruptaki nesne sayısıdır."]}], "konusma_hizi": 0.9};
+const CIZ = {};
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||28}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'#1d2a44'}" ${o.c?`class="a ${o.c}" style="animation-delay:${o.d||0}s"`:''}>${s}</text>`;
+const G=(c,d,inner,extra='')=>`<g class="a ${c}" style="animation-delay:${d}s" ${extra}>${inner}</g>`;
+const DESEN=`<defs>
+<pattern id="tarama" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#3b4256"/><line x1="0" y1="0" x2="0" y2="8" stroke="#6b7390" stroke-width="3"/></pattern>
+<pattern id="cizgili" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#2f62b0"/><line x1="0" y1="3" x2="6" y2="3" stroke="#bcd0ee" stroke-width="2"/></pattern>
+<pattern id="nokta" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e8873a"/><circle cx="5" cy="5" r="2" fill="#fff3e6"/></pattern>
+<marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a100"/></marker>
+</defs>`;
+
+const elma=(x,y,d)=>G('drop',d,`<circle cx="${x}" cy="${y}" r="15" fill="#d8342c" stroke="#7a1410" stroke-width="2"/><path d="M${x} ${y-15} q4 -10 10 -10" stroke="#3d6b22" stroke-width="3" fill="none"/>`);
+const tabak=(x,y,d)=>G('fade',d,`<ellipse cx="${x}" cy="${y}" rx="85" ry="22" fill="#fff" stroke="#8a8170" stroke-width="3"/>`);
+const tabakGrup=(x,y,d,etiket)=>{ let s=tabak(x,y+10,d); [[-36,-8],[-12,-12],[12,-12],[36,-8]].forEach((p,i)=>s+=elma(x+p[0],y+p[1],d+.3+i*.15)); if(etiket) s+=T(x,y+80,'4',{s:44,c:'pop',d:etiket}); return s; };
+const tezgah=`<rect x="0" y="330" width="800" height="120" fill="#c98a4b"/><rect x="0" y="322" width="800" height="12" fill="#a06630"/>`;
+const piril=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="26" fill="#f1c9a5" stroke="#1d2a44" stroke-width="2"/><circle cx="${x-9}" cy="${y-4}" r="3" fill="#1d2a44"/><circle cx="${x+9}" cy="${y-4}" r="3" fill="#1d2a44"/><path d="M${x-9} ${y+9} q9 8 18 0" stroke="#1d2a44" stroke-width="2" fill="none"/><path d="M${x-30} ${y+30} h60 v70 h-60z" fill="#f2c200" stroke="#1d2a44" stroke-width="2"/></g>`;
+CIZ[0]=()=>tezgah+tabakGrup(220,250,.2)+tabakGrup(400,250,.6)+tabakGrup(580,250,1)+piril(720,200);
+CIZ[1]=()=>tezgah+tabakGrup(220,230,0,.3)+tabakGrup(400,230,0,1.2)+tabakGrup(580,230,0,2.1)+T(400,405,'4 + 4 + 4 = 12',{s:46,f:'#fff',c:'up',d:3})+T(310,312,'+',{s:40,c:'fade',d:1.5})+T(490,312,'+',{s:40,c:'fade',d:2.4});
+CIZ[2]=()=>T(400,130,'4 + 4 + 4',{s:40,f:'#5b6478',c:'fade'})+G('pop',1,`<rect x="190" y="180" width="140" height="110" rx="14" fill="#cfe0ff" stroke="#2457c5" stroke-width="4"/>${T(260,255,'3',{s:64})}`)+T(260,325,'kaç grup?',{s:24})+T(365,255,'×',{s:56,c:'fade',d:1.6})+G('pop',2,`<rect x="400" y="180" width="140" height="110" rx="14" fill="url(#nokta)" stroke="#a85a14" stroke-width="4"/><rect x="430" y="200" width="80" height="70" rx="10" fill="#fff"/>${T(470,255,'4',{s:64})}`)+T(470,325,'grupta kaç tane?',{s:24})+T(600,255,'= 12',{s:56,c:'left',d:3});
+const kalemlik=(x,d)=>G('drop',d,`<rect x="${x-25}" y="240" width="50" height="70" rx="6" fill="#5c6b8a"/><rect x="${x-14}" y="190" width="10" height="60" fill="url(#cizgili)" stroke="#2a2118"/><rect x="${x+4}" y="190" width="10" height="60" fill="url(#cizgili)" stroke="#2a2118"/>`);
+CIZ[3]=()=>`<rect x="0" y="310" width="800" height="140" fill="#d9c3a1"/>`+[160,280,400,520,640].map((x,i)=>kalemlik(x,i*.4)+T(x,350,'2',{s:36,c:'pop',d:2+i*.3})).join('')+T(400,420,'5 × 2 = 10',{s:46,c:'up',d:4});
+const sepet=(x,d)=>G('pop',d,`<path d="M${x-55} 250 h110 l-12 60 h-86z" fill="#b07a3c" stroke="#5a3a14" stroke-width="3"/>`+[[-25,240],[0,232],[25,240]].map(p=>`<circle cx="${x+p[0]}" cy="${p[1]}" r="16" fill="url(#nokta)" stroke="#a85a14" stroke-width="2"/>`).join(''));
+CIZ[4]=()=>[130,300,470,640].map((x,i)=>sepet(x,i*.3)).join('')+T(400,370,'4 × 3 = ?',{s:44,c:'fade',d:1.4})+`<rect x="250" y="395" width="300" height="16" rx="8" fill="#e7e1d4"/><rect x="250" y="395" width="300" height="16" rx="8" fill="#2457c5" class="dol" style="animation-delay:2s"/>`+T(400,440,'4 × 3 = 12',{s:34,f:'#1f7a3a',c:'pop',d:5.2});
+CIZ[5]=()=>piril(150,200)+G('up',.3,`<rect x="260" y="120" width="460" height="220" rx="20" fill="#fff" stroke="#1d2a44" stroke-width="3"/>`)+T(490,190,'Aynı sayıyı tekrar tekrar',{s:30,c:'fade',d:.8})+T(490,230,'topluyorsan',{s:30,c:'fade',d:1})+T(490,290,'ÇARPMA kullan!',{s:40,f:'#2457c5',c:'pop',d:1.6});
+
+// ---------- oynatıcı
+const $=id=>document.getElementById(id);
+let betimOkundu=false, sahne=0, parca=0, oynuyor=false, sesAcik=true, zamanlayici=null, tokenSayac=0, ses=null;
+const sesHazir=import('/js/speech.js').then(({reader})=>ses=reader).catch(()=>null);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&oynuyor)duraklat()});
+function sahneGoster(i){
+  const s=VERI.sahneler[i]; if(window._ara){ clearInterval(window._ara); window._ara=null; }
+  $('sahne').innerHTML = `<title id="sahne-betim">${s.sesli_betimleme}</title>` + DESEN + (CIZ[i] ? CIZ[i]() : '');
+  $('ekranYazisi').textContent = s.ekran_yazisi || '';
+  $('betimleme').textContent = 'Betimleme: ' + s.sesli_betimleme;
+  $('sayac').textContent = `Sahne ${i+1} / ${VERI.sahneler.length}`;
+  $('cubuk').style.width = ((i+1)/VERI.sahneler.length*100)+'%';
+  if(CIZ[i] && CIZ[i].sonra) CIZ[i].sonra();
+}
+function durdur(){ tokenSayac++; clearTimeout(zamanlayici); ses?.stop(); }
+function konus(metin, bitti){
+  const tok=++tokenSayac;
+  const sure = Math.max(1800, metin.length*70);
+  if(sesAcik){
+    let bittiMi=false; const t0=performance.now(); const son=()=>{ if(bittiMi||tok!==tokenSayac) return; bittiMi=true; clearTimeout(zamanlayici); const kalan=Math.max(0, metin.length*45-(performance.now()-t0)); zamanlayici=setTimeout(()=>{ if(tok===tokenSayac) bitti(); }, kalan); };
+    const oku=reader=>{
+      if(tok!==tokenSayac)return;
+      const hata=()=>{if(tok===tokenSayac){$('sesUyari').textContent='Ses açılamadı. Anlatım altyazıyla devam ediyor.';son()}};
+      if(!reader)return hata();
+      $('sesUyari').textContent='';
+      reader.speak(metin,{lang:'tr',rate:VERI.konusma_hizi||0.95,onend:son,onerror:hata});
+    };
+    if(ses)oku(ses);else sesHazir.then(oku);
+  } else zamanlayici=setTimeout(()=>{ if(tok===tokenSayac) bitti(); }, sure);
+}
+function adim(){
+  if(!oynuyor) return;
+  const s=VERI.sahneler[sahne];
+  if($('betimBtn').getAttribute('aria-pressed')==='true' && !betimOkundu){ betimOkundu=true; $('altyazi').textContent='[Betimleme] '+s.sesli_betimleme; konus(s.sesli_betimleme, adim); return; }
+  if(parca < s.altyazi.length){ const idx=parca; $('altyazi').textContent=s.altyazi[idx]; konus(s.altyazi[idx], ()=>{ parca=idx+1; adim(); }); }
+  else if(sahne < VERI.sahneler.length-1){ sahne++; parca=0; betimOkundu=false; sahneGoster(sahne); zamanlayici=setTimeout(adim, 500); }
+  else { oynuyor=false; oynatDurum(); $('quiz').hidden=false; $('quiz').scrollIntoView({behavior: azalt()? 'auto':'smooth'}); $('altyazi').textContent='Anlatım bitti. Aşağıdaki soruları çözebilirsin.'; }
+}
+function azalt(){ return document.body.classList.contains('hareket-az') || matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function oynatDurum(){ $('oynatBtn').textContent = oynuyor ? '⏸ Duraklat' : '▶ Oynat'; $('oynatBtn').setAttribute('aria-label', oynuyor?'Duraklat':'Oynat'); }
+function oynat(){ oynuyor=true; oynatDurum(); adim(); }
+function duraklat(){ oynuyor=false; durdur(); oynatDurum(); }
+function git(i){ durdur(); sahne=Math.max(0,Math.min(VERI.sahneler.length-1,i)); parca=0; betimOkundu=false; sahneGoster(sahne); $('altyazi').textContent=VERI.sahneler[sahne].altyazi[0]; if(oynuyor) adim(); }
+$('baslatBtn').onclick=()=>{ $('baslatKatman').remove(); oynat(); };
+$('oynatBtn').onclick=()=> oynuyor?duraklat():oynat();
+$('geriBtn').onclick=()=>git(sahne-1); $('ileriBtn').onclick=()=>git(sahne+1);
+function anahtar(btn, f){ btn.onclick=()=>{ const v=btn.getAttribute('aria-pressed')!=='true'; btn.setAttribute('aria-pressed', v); f(v); }; }
+anahtar($('sesBtn'), v=>{ sesAcik=v; if(!v) ses?.stop(); if(oynuyor){ durdur(); adim(); } });
+anahtar($('altyaziBtn'), v=>{ $('altyazi').hidden=!v; });
+anahtar($('betimBtn'), v=>{ $('betimleme').hidden=!v; });
+anahtar($('hareketBtn'), v=>{ document.body.classList.toggle('hareket-az', v); sahneGoster(sahne); });
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){ $('hareketBtn').setAttribute('aria-pressed','true'); document.body.classList.add('hareket-az'); }
+document.addEventListener('keydown', e=>{ if(e.target.tagName==='BUTTON' && e.key===' ') return;
+  if(e.key===' '){ e.preventDefault(); if($('baslatKatman')) $('baslatBtn').click(); else $('oynatBtn').click(); }
+  if(e.key==='ArrowRight') git(sahne+1); if(e.key==='ArrowLeft') git(sahne-1); });
+// başlık, kazanımlar, sorular
+$('baslik').textContent=VERI.video_basligi; document.title=VERI.video_basligi;
+$('meta').textContent=`${VERI.sinif}. sınıf · ${VERI.ders} · ${VERI.tema_veya_unite}`;
+$('kazanimlar').textContent=VERI.kazanimlar.map(k=>k.kod+' '+k.metin).join(' · ');
+VERI.kontrol_sorulari.filter(q=>q.secenekler).forEach((q,qi)=>{
+  const d=document.createElement('div'); d.innerHTML=`<p class="soru" id="s${qi}">${qi+1}. ${q.soru}</p>`;
+  const geri=document.createElement('p'); geri.className='geri'; geri.setAttribute('aria-live','polite');
+  q.secenekler.forEach((sec,i)=>{ const b=document.createElement('button'); b.className='secenek'; b.textContent=String.fromCharCode(65+i)+') '+sec;
+    b.setAttribute('aria-describedby','s'+qi);
+    b.onclick=()=>{ const dogru=i===q.dogru_secenek_indeksi; d.querySelectorAll('.secenek').forEach((x,j)=>{x.classList.remove('dogru','yanlis'); if(j===q.dogru_secenek_indeksi&&dogru) x.classList.add('dogru');});
+      b.classList.add(dogru?'dogru':'yanlis'); geri.textContent=(dogru?'✔ Doğru! ':'✘ Tekrar dene. ')+(dogru?q.aciklama:''); };
+    d.appendChild(b); });
+  d.appendChild(geri); $('quizIcerik').appendChild(d); });
+sahneGoster(0); $('altyazi').textContent=VERI.sahneler[0].altyazi[0];
+</script>
+</body>
+</html>

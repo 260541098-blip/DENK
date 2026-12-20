@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/img/logo.svg"><title>Şimşek · Soru Sor · Denk</title>
+<link rel="stylesheet" href="/simsek/simsek.css">
+<script src="/js/a11y-boot.js"></script>
+<script type="module" src="/simsek/simsek.js"></script>
+<link rel="stylesheet" href="/css/theme.css">
+<script type="module" src="/js/theme.js"></script>
+</head><body class="simsek">
+<header><a id="return" href="/ogrenci.html#diger"><img src="/img/logo.svg" alt="" width="28" height="28">← Öğrenci paneli</a>
+<button id="calm" aria-pressed="false">Hareketi durdur</button>
+<button id="sound" aria-pressed="true">Ses açık</button></header>
+<script>
+{
+ const originView=new URLSearchParams(location.search).get('from')
+ const link=document.getElementById('return')
+ if(originView==='mentor'){link.href='/ogrenci.html#mentor';link.lastChild.textContent='← Mentöre dön'}
+ if(originView==='home')link.href='/ogrenci.html#odevler'
+}
+</script>
+<main><div id="stage" aria-label="Hareketli 3B Şimşek"><button id="switch" aria-expanded="false" aria-controls="edit"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h5m4 0h9M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg><span id="switchLabel">Özelleştir</span></button></div><section id="chat"><h1>Şimşek’e sor</h1><div id="menu"><h2>Bugün ne öğrenmek istersin?</h2><div id="picks"></div></div><button id="again" hidden>Sorulara dön</button><div hidden id="log" role="log" aria-live="polite"></div><form id="form"><button type="button" id="mic" aria-label="Sesli soru sor" aria-pressed="false"><svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></button><textarea rows="1" maxlength="500" aria-label="Sorun" placeholder="Sorunu yaz…"></textarea><button aria-label="Gönder" title="Gönder"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></svg></button></form><div class="speech"><span id="status" role="status"></span><button type="button" id="stop">Durdur</button></div></section><section id="edit" hidden><div class="row"><button id="back">Sorulara dön</button><button id="save">Kaydet</button></div><div class="row"><h2>Özelleştir</h2></div><div id="tabs"></div><div id="fields"></div></section></main><dialog id="quiz" aria-labelledby="reward"><button id="quit" aria-label="Kapat">×</button><h2 id="reward"></h2><div id="goal"></div><progress id="meter"></progress><div id="count"></div><div id="sum"></div><div id="choices"></div><div id="feedback" role="status"></div><button hidden id="nextQ"></button></dialog><dialog id="mixBox"><h2 id="mixTitle"></h2><input type="color" id="mix" aria-label="Özel renk"><button onclick="this.closest('dialog').close()">İptal</button><button id="pick">Rengi seç</button></dialog>
+</body></html>

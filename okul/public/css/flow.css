@@ -1,0 +1,127 @@
+@media screen {
+html:not(.dark):not(.hc) {
+ --bg:#f6f7fd;--surface:#fff;--surface-2:#edf0fb;--border:#dfe3f0;--border-strong:#858da7;
+ --text:#192346;--muted:#535f7b;--action:#5047c9;--action-hover:#38309e;--action-subtle:#ecebff;
+ --focus:#30278d;--rest:0 3px 12px #3038700b,0 1px 3px #3038700b;--lift:0 10px 23px #30387018;
+ --paint-wood:#7752a6;
+}
+html:not(.dark):not(.hc) .school .topbar {background:white}
+.school .topbar .wrap {gap:10px}
+.school .topbar .btn {border-radius:24px;font-size:.94rem}
+.index main>.wrap{max-width:1100px}
+.index .intro {grid-template-columns:100%;padding-top:clamp(24px,5vh,64px)}
+.index .pick-head {display:block;text-align:center;margin-bottom:32px}
+.index .pick-head h1 {font-size:clamp(2rem,4vw,3.25rem);margin:0 auto 10px;letter-spacing:-.04em}
+.pick-head p {font-size:1.16rem;color:var(--muted);margin:0}
+.index #people {grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.index #people button {display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:0;overflow:hidden;isolation:isolate;padding:0;border-radius:24px;box-shadow:var(--rest);color:var(--text);font:inherit}
+.index #people button:after,.index .access h2:before {display:none}
+[data-role=student]{--tint:#dbe8ff;--accent:#2858bc}
+[data-role=teacher]{--tint:#c9f1e5;--accent:#117558}
+[data-role=parent]{--tint:#ffe4c9;--accent:#ac4519}
+.art {background:var(--tint);color:var(--accent);grid-column:1/-1;position:relative;display:flex;justify-content:center;overflow:hidden;aspect-ratio:1.7;width:100%}
+.art svg{position:absolute;width:100%;height:100%;opacity:.63}
+.index #people .portrait{background-image:url(../img/roles.svg);width:62%;align-self:end;transform-origin:bottom}
+.index .who {padding:21px 0 23px 22px;gap:6px}
+.index .who-name{font-size:1.55rem}
+.index .who-how{font-size:.94rem}
+.go{display:grid;place-items:center;border-radius:50%;background:var(--tint);color:var(--accent);width:42px;height:42px;font:600 25px Arial;margin:0 18px 0 6px}
+.index #access{margin:38px auto 12px;padding:0;border:0}
+.index #acc-h {font-size:1.28rem;margin-bottom:14px}
+.index #access .access-opts {gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}
+.index #access [data-access] {grid-template-columns:auto 1fr auto;grid-template-rows:1fr;min-height:88px;gap:10px;align-items:center;padding:14px;border-radius:18px}
+.index #access [data-access]:is(:hover,[aria-pressed=true]) {outline:2px solid var(--action)}
+.index #access .acc-ic {width:38px;height:42px;grid-row:1}
+.acc-ic svg {width:23px}
+.acc-name {font-size:1rem}
+.acc-how {font-size:.84rem}
+.index #access .acc-state{grid-column:3;padding:3px;width:40px;height:24px;border-radius:20px;border:none;background:var(--muted)}
+.index #access .acc-state:before{display:block;content:"";background:var(--surface);width:18px;height:18px;border-radius:50%}
+.index #access [aria-pressed=true] .acc-state{background:var(--action)}
+.index #access [aria-pressed=true] .acc-state:before{transform:translateX(16px)}
+.index .login-help {margin:8px auto;padding:0}
+.index .login-help>summary{font-size:.95rem;color:var(--muted)}
+.index .multi-links {padding:12px}
+#tour {margin:auto;background:var(--surface);color:var(--text);width:min(92vw,520px);max-height:90dvh;border:1px solid var(--border);border-radius:24px;padding:22px}
+#tour::backdrop {background:#11193499}
+#tour form,#tour .actions {display:flex;justify-content:end;gap:10px}
+#tour .scene img {width:100%;height:auto;margin-top:10px}
+#tour figcaption {font-size:.78rem;margin:8px 0 16px}
+#tour small {color:var(--action);font-weight:600}
+#tour h2 {margin:6px 0}
+#tour p {margin:0 0 18px}
+.school:is(.veli,.ogretmen) .page-head,.veli .kid-head {background:var(--surface);padding:clamp(14px,2vw,26px);border-radius:20px;box-shadow:var(--rest)}
+.ogretmen .tabs {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--surface-2);padding:6px;border-radius:18px}
+.ogretmen .tabs a {font-size:.96rem;justify-content:center}
+.ogretmen .tabs a[aria-current=page]{background:var(--surface);color:var(--action)}
+.ogretmen tbody tr:hover {background:var(--action-subtle)}
+.veli .kid-head progress {width:100%;height:12px;accent-color:var(--success)}
+.veli nav.kid-block p {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px}
+.veli nav.kid-block a {background:var(--action-subtle);color:var(--action);text-decoration:none;padding:12px;border-radius:12px}
+.veli nav.kid-block a:hover {text-decoration:underline}
+.ogrenci #ann:not(:empty) {border-inline-start:5px solid var(--sun);border-radius:18px}
+@media(max-width:940px){
+ .index #people{gap:12px}
+ .index .who{padding:16px 0 16px 14px}
+ .go{width:32px;height:32px;margin-right:10px}
+ .ogretmen .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:730px){
+ .index #people {grid-template-columns:100%}
+ .index #people button {grid-template-columns:26% 1fr auto;grid-template-rows:1fr;border-radius:18px}
+ .art{grid-column:1;aspect-ratio:auto;height:100%;align-items:center}
+ .index #people .portrait{width:100%;align-self:center}
+ .art svg {display:none}
+ .index .who-name{font-size:1.25rem}
+ .index .who-how{font-size:.87rem}
+ .index .pick-head{margin-bottom:20px}
+ .index #access{margin-top:25px}
+ .index #access .access-opts{gap:10px}
+ .index #access [data-access]{min-height:72px;padding:10px}
+ .index .topbar .btn{padding-inline:9px;font-size:.85rem}
+ .index .topbar .wrap{gap:6px}
+ .index .brand{font-size:1.22rem;gap:5px}
+ .index .brand:before{width:28px;height:28px}
+ .index .topbar .btn svg{display:none}
+ .ogretmen .tabs a {white-space:normal;overflow-wrap:anywhere;min-width:0;padding:7px}
+}
+@keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.985)}}
+@keyframes greet{0%{transform:translateY(85%)}70%{transform:translateY(-2%) rotate(-3deg)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calm) .index #people button {animation:arrive .4s var(--ease) backwards;transition:transform .25s var(--ease),box-shadow .25s}
+ html:not(.calm) .index #people .portrait {animation:greet .65s var(--ease) backwards;transition:transform .32s var(--ease)}
+ html:not(.calm) #people button:nth-child(2) .portrait {animation-delay:80ms}
+ html:not(.calm) #people button:nth-child(3) .portrait {animation-delay:160ms}
+ html:not(.calm) #people button:is(:hover,:focus-visible) .portrait{transform:scale(1.065) rotate(-4deg)}
+ html:not(.calm) #people button:is(:hover,:focus-visible) .art svg{transform:scale(1.09)}
+ .art svg,.acc-state:before,.go,.tab-art{transition:transform .25s}
+ #people button:hover .go{transform:translateX(4px)}
+ .ogrenci [data-stab]:hover .tab-art {transform:translateY(-6px) rotate(5deg)}
+ html:not(.calm) :is(.door,.tab-sec,.stage>section,.kid-head,dialog[open],details[open]>:not(summary)){animation:arrive .32s var(--ease)}
+}
+html.calm .school * {animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.school *{animation:none!important;transition:none!important}}
+}
+@media screen{
+ .school.veli .page-head,.school.ogretmen .page-head{margin-block:18px}
+ .index .login-help + .login-help{margin-top:0}
+ .index #people .who{min-width:0;overflow-wrap:anywhere}
+ .index #people button{min-width:0}
+ html[data-text] .index #people{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+ html[data-text] .index #access .access-opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+ @media(max-width:560px){
+  .school.ogretmen .topbar .wrap{gap:4px}
+  .school.ogretmen .topbar .btn{padding-inline:8px;min-width:42px}
+  .school.ogretmen .brand{font-size:1.2rem;gap:4px}
+  .school.ogretmen .brand:before{width:28px;height:28px}
+ }
+}
+@media screen{
+ #lesson-completion{accent-color:var(--action);flex:1;min-width:36px;max-width:340px;height:14px}
+ .ogrenci .ann:not(.is-open) .ann-text:has(+ .ann-more){-webkit-line-clamp:1}
+ @media(min-width:720px){
+  .ogrenci .ann .notice-body{grid-template-columns:1fr auto;align-items:center;column-gap:18px}
+  .ogrenci .ann .notice-body .btn{grid-column:2;grid-row:1/4}
+ }
+ @media(max-width:650px){#lesson-completion{display:none}}
+}

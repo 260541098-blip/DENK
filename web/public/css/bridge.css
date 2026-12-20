@@ -1,0 +1,79 @@
+#lang-bar:not([hidden]),#lang-bar a,#bridge header,#bridge-dict header,.db-tools,.db-audio,.db-soft,.db-coach,.db-answers button{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+#lang-bar:not([hidden]){margin:.55rem auto;justify-content:center;color:var(--text);font-size:.94rem}
+#lang-bar a,#lang-bar button,.db-link{color:var(--action);font:inherit;font-weight:650;background:none;text-decoration:underline;text-underline-offset:4px;border:0;cursor:pointer;padding:.4rem;min-height:44px}
+#lang-bar a{text-decoration:none}
+#bridge,#bridge-dict{color:var(--text);line-height:1.6;overflow-wrap:anywhere;--bd:color-mix(in srgb,var(--text) 21%,var(--surface));--pale:color-mix(in srgb,var(--action) 9%,var(--surface))}
+#bridge{max-width:900px;margin:auto;padding:0 0 2rem;text-align:start}
+#bridge header,#bridge-dict header,.db-coach{justify-content:space-between;margin-bottom:1rem}
+#bridge :is(h2,h3,p),#bridge-dict h2{margin:0;scroll-margin-top:6rem}
+#bridge h2,#bridge-dict h2{font-size:clamp(1.35rem,3.7vw,1.85rem)}
+#bridge h3{font-size:1.35rem;margin-bottom:.4rem}
+.db-controls{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1rem}
+.db-controls label{flex:1 1 185px;min-width:0;font-size:.92rem;font-weight:600}
+.db-controls label:first-child{flex:0 1 80px}
+.db-controls label:nth-child(2){flex:2 1 222px}
+#bridge select,#bridge-dict select,#lang-bar select{font:inherit;color:var(--text);background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 55%,var(--surface));border-radius:13px;min-height:44px;padding:.4rem .65rem;cursor:pointer;max-width:100%}
+#bridge select,#bridge-dict select{width:100%;margin-top:.22rem}
+.db-card,#bridge-dict{border-radius:22px;border:1px solid var(--bd);padding:clamp(.85rem,2.5vw,1.6rem);background:var(--surface);box-shadow:0 5px 22px #181b4710}
+.db-coach{font-size:.9rem;line-height:1.55;border-bottom:1px solid var(--bd);padding-bottom:.8rem}
+.db-coach>span:first-child{flex:1 1 240px}
+.db-coach svg{vertical-align:middle}
+.db-coach b,.db-coach svg{color:var(--action)}
+.db-coach b{margin-inline-end:.35rem}
+.db-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:1rem}
+.db-pair>div{text-align:start;min-width:0}
+.db-pair>div:nth-child(2){border-inline-start:2px solid var(--bd);padding-inline-start:1rem}
+.db-pair p{font-size:1.06rem}
+.db-tools{margin:.65rem 0}
+.db-audio,.db-soft,.db-answers button{font:inherit;font-size:.94rem;font-weight:600;cursor:pointer;color:var(--action);background:var(--pale);border:1px solid transparent;border-radius:14px;min-height:45px;padding:.42rem .8rem}
+.db-audio{background:transparent;border-color:var(--bd);margin-top:.5rem}
+.db-audio[aria-pressed=true]{color:var(--on-action);background:var(--action)}
+.db-audio[aria-pressed=true]::after{content:"■"}
+.db-q{border-top:1px solid var(--bd);padding:.85rem 0;font-weight:600;font-size:1.08rem}
+.db-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:.6rem}
+.db-answers button{background:var(--surface);border:2px solid var(--bd);flex-wrap:nowrap;color:var(--text);text-align:start;padding:.65rem}
+.db-answers b{display:grid;place-items:center;flex:none;border-radius:50%;background:var(--pale);color:var(--action);width:2rem;height:2rem}
+.db-answers bdi{display:block}
+.db-answers button:disabled{opacity:1;cursor:default}
+.db-answers :is(.right,.wrong){border-color:var(--action);background:var(--pale)}
+.db-answers button:enabled:hover,.db-soft:hover,.db-audio:hover{border-color:var(--action)}
+.db-result{margin-top:1rem;padding:1rem;border-radius:16px;background:var(--pale);scroll-margin-bottom:7rem}
+#db-next{margin-top:.75rem}
+#bridge-dict{width:min(94vw,540px);max-height:85dvh;text-align:start;margin:auto}
+#bridge-dict::backdrop{background:#10193977}
+.db-picture{text-align:center;font-size:2rem;padding:1rem;border-radius:16px;background:var(--pale);margin-top:1rem}
+#bridge-dict .db-tools{justify-content:center}
+#bridge-dict hr{border:0;border-top:1px solid var(--bd)}
+.db-local{display:none}
+.db-local:not([hidden]){display:inline}
+.db-original:has(+ .db-local:not([hidden])){display:none}
+[data-bridge=ar] :is(#stage,.quick-help-bar,#ann,#stu-tabs){letter-spacing:normal;line-height:1.65}
+[data-bridge=ar] :is(.q-text,.q-opt,.notice-body,.q-count,.lesson-body){text-align:start}
+@media(max-width:620px){
+ .db-pair>div:nth-child(2){border:0;padding:0}
+ .db-controls{gap:.5rem}
+ .db-controls label:first-child{flex-basis:65px}
+ .db-controls label:nth-child(2){flex-basis:155px}
+ #bridge header{gap:.45rem}
+ #bridge header .db-soft{font-size:.88rem}
+ #bridge h2{font-size:1.25rem}
+ #bridge{padding-bottom:6rem}
+}
+@media(forced-colors:active){.db-answers button,.db-audio,.db-soft{border:2px solid ButtonText}}
+
+body[data-bridge=ar] #stage .say-row .listen-btn{display:inline-flex}
+body.ogrenci #stage:has(#bridge){margin-inline:auto}
+#bridge h2{scroll-margin-top:9.5rem}
+#bridge .db-pair>div:nth-child(2){border:0}
+@media(min-width:680px){#bridge .db-pair:has(>div+div){gap:2rem;background:linear-gradient(var(--bd),var(--bd)) center/1px 100% no-repeat}}
+
+
+body[data-bridge=ar] #stage .review-item .listen-btn{display:inline-flex}
+
+#bridge-dict summary{cursor:pointer;color:var(--text);font-weight:600;min-height:44px;padding-block:.55rem}
+#bridge-dict .db-audio{min-width:0;max-width:100%}
+#bridge-dict .db-audio span,#bridge .db-answers span{min-width:0;overflow-wrap:anywhere}
+#bridge-dict .db-audio svg{flex-shrink:0}
+#bridge-dict details{border-block-start:1px solid var(--bd)}
+#bridge-dict section p{text-align:start}
+#bridge :is(.db-pair,.db-answers) [lang="ar"], #bridge-dict [lang="ar"]{letter-spacing:normal}

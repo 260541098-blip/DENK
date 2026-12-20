@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denklem Terazisi · Sanal Laboratuvar · Denk</title>
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tema.css">
+<script src="/js/a11y-boot.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="application/json" id="lab-meta">{"baslik": "Denklem Terazisi", "siniflar": "7-8. sınıf", "ders": "Matematik", "temalar": ["7. sınıf 2. Tema: İŞLEMLERLE CEBİRSEL DÜŞÜNME VE DEĞİŞİMLER", "8. sınıf Cebir: Doğrusal Denklemler"], "kazanimlar": [{"kod": "MAT.7.2.2", "metin": "Birinci dereceden bir bilinmeyenli denklem ve birinci dereceden bir bilinmeyenli eşitsizlik içeren gerçek yaşam problemlerini çözebilme"}, {"kod": "M.8.2.2.1", "metin": "Birinci dereceden bir bilinmeyenli denklemleri çözer."}], "gorevler": [{"id": "denge", "metin": "Yalnız bir kefeden bir şey çıkarıp dengenin bozulduğunu gör", "ipucu": "Sol kefeden bir birim ağırlığı dışarı sürükle."}, {"id": "d1", "metin": "2x + 3 = 11 denklemini çöz", "ipucu": "Önce iki taraftan 3 birim çıkar, sonra iki tarafı 2’ye böl."}, {"id": "d2", "metin": "3x + 4 = 13 denklemini çöz", "ipucu": "Birimleri azalt, sonra böl."}, {"id": "d3", "metin": "2x + 5 = x + 9 denklemini çöz", "ipucu": "İki taraftan önce bir x çıkar."}, {"id": "problem", "metin": "Defter problemini terazide çöz", "ipucu": "2 defter + 5 TL = 17 TL."}, {"id": "neden", "metin": "İki tarafa aynı işlem yapmanın nedenini seç", "ipucu": "Terazi neden dengede kalıyor?"}], "amac": "Denklemin iki tarafına aynı işlemi yapmanın eşitliği (terazinin dengesini) koruduğunu görerek birinci dereceden denklemleri çözmek.", "nasil": ["Kefedeki bir kutuyu ya da ağırlığı tutup dışarı sürükleyerek çıkar.", "Alttaki kutulardan yeni x ya da 1 birim alıp bir kefeye bırak.", "Paneldeki “iki tarafa aynı işlem” düğmeleri işlemi iki kefeye birden uygular.", "Bir tarafta yalnız bir x kalınca denklem çözülmüş olur."], "yardim": "Kutudan kefeye taşı. Çıkarmak için kefeden dışarı sürükle.", "ogretmen_onerisi": ["Denklemi önce terazide, sonra defterde sembollerle çözdürün; panelde biriken “çözüm adımları” listesini karşılaştırma için kullanın.", "Problem görevini çözdükten sonra öğrencilerden kendi problemlerini yazıp sınıf arkadaşlarına terazide çözdürmelerini isteyin.", "Geri al düğmesiyle yanlış adımların sonucunu tartışın."], "kavram_yanilgilari": ["Bir terimi karşı tarafa geçirirken işaretinin neden değiştiğini bilmeden ezber kural uygulama.", "Yalnızca bir tarafa işlem yapılabileceği düşüncesi.", "x’in her zaman tek bir harfle gösterilen “bilinmeyen sayı” değil, bir “nesne” olduğu düşüncesi."], "sinirliliklar": ["Terazi modeli yalnızca pozitif tam sayılı katsayılar ve çözümler için uygundur; negatif sayılar ve eşitsizlikler gösterilmez.", "MAT.7.2.2’deki eşitsizlik kısmı bu deneyde yer almaz."], "konusma_hizi": 1.0}</script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="ust">
+ <nav class="ust-nav" aria-label="Sayfa gezintisi">
+  <a class="geri" href="/lab/#rehber/denklem-terazisi">Rehberli deney</a>
+  <a class="geri ana-don" href="/ogrenci.html#deney">← Deneylere dön</a>
+  <a class="geri" href="/lab/">Laboratuvar</a>
+ </nav>
+ <h1 id="baslik"></h1>
+ <div class="rozetler" id="rozetler"></div>
+ <span class="bosluk"></span>
+ <div class="ust-araclar">
+  <button type="button" class="anahtar" id="help-open">Nasıl kullanılır?</button>
+  <button type="button" class="anahtar" id="sesBtn" aria-pressed="true">🔊 Sesli yönerge</button>
+  <button type="button" class="anahtar" id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+  <button type="button" class="anahtar" id="sifirlaBtn">↺ Sıfırla</button>
+ </div>
+</header>
+<div id="ekranOkuyucu" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<main class="deney-main" id="ana">
+ <section class="sahne-kutu" aria-label="3B deney alanı">
+  <div id="sahne" role="application" aria-label="Deney düzeneği" aria-roledescription="3B deney sahnesi" aria-describedby="yardimSerit"></div>
+  <div class="yukleniyor" id="yukleniyor">3B laboratuvar yükleniyor…</div>
+  <div class="sahne-ust" id="gorunumler" role="group" aria-label="Kamera görünümleri"></div>
+  <div class="bildirimler" id="bildirimler" aria-live="polite" aria-atomic="false"></div>
+  <div class="inset" id="inset" hidden><span id="insetBaslik"></span><div class="gizli-kapak">?</div></div>
+  <div class="yardim-serit" id="yardimSerit">Kutudan kefeye taşı. Çıkarmak için kefeden dışarı sürükle.</div>
+  <div class="katman" id="baslangic">
+   <div class="kart-dialog" role="region" aria-labelledby="bslBaslik">
+    <h2 id="bslBaslik"></h2>
+    <p id="bslAmac"></p>
+    <details id="bslYardim"><summary>Nasıl kullanılır?</summary><ul id="bslNasil"></ul></details>
+    <a class="btn" href="/lab/#rehber/denklem-terazisi">Rehberli deney</a>
+    <button type="button" class="btn ana" id="baslaBtn">Deneye başla ▶</button>
+   </div>
+  </div>
+  <div class="katman" id="bitis" hidden>
+   <div class="kart-dialog" role="dialog" aria-modal="true" aria-labelledby="btsBaslik">
+    <h2 id="btsBaslik">🎉 Tebrikler, tüm görevleri tamamladın!</h2>
+    <p id="btsOzet"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button type="button" class="btn ana" id="raporBtn2">🖨 Deney raporunu yazdır</button>
+     <a class="btn sari" href="../index.html">Başka deney seç</a>
+     <button type="button" class="btn" id="kalBtn">Deneyde kal</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <aside class="deney-panel" aria-label="Deney görevleri ve kontroller">
+  <section class="blok" aria-labelledby="gorevBaslik">
+   <h2 id="gorevBaslik">🎯 Görevler <span id="gorevSayac" style="margin-left:auto;font-size:.86rem;color:var(--muted)"></span></h2>
+   <div class="ilerleme" aria-hidden="true"><div id="gorevCubuk"></div></div>
+   <ol class="gorevler" id="gorevler"></ol>
+  </section>
+  <section class="blok" aria-labelledby="kontrolBaslik">
+   <h2 id="kontrolBaslik">🎛 Deney düzeneği</h2>
+   <div id="kontroller"></div>
+  </section>
+  <section class="blok" aria-labelledby="olcumBaslik" id="olcumBlok" hidden>
+   <h2 id="olcumBaslik">📏 Ölçümler <button type="button" class="btn kucuk" id="olcumOkuBtn" style="margin-left:auto" aria-label="Ölçümleri sesli dinle">🔊 Dinle</button></h2>
+   <dl class="olcumler" id="olcumler" aria-live="polite" aria-atomic="false"></dl>
+  </section>
+  <section class="blok" aria-labelledby="defterBaslik">
+   <h2 id="defterBaslik">📓 Gözlem defteri <button type="button" class="btn kucuk" id="raporBtn" style="margin-left:auto">🖨 Rapor</button></h2>
+   <ol class="defter" id="defter" aria-live="off"></ol>
+  </section>
+  <section class="blok">
+   <details class="ogretmen">
+    <summary>👩‍🏫 Öğretmen için</summary>
+    <p><b>Kazanımlar</b></p>
+    <ul class="kazanimlar" id="kazanimlar"></ul>
+    <div id="ogretmenNot"></div>
+   </details>
+  </section>
+ </aside>
+ <section class="rapor" id="rapor"></section>
+</main>
+<footer class="lab-alt">Denk · Sanal Laboratuvar · Tamamen çevrimdışı çalışır (yerel three.js + WebGL) · Modeller eğitim amaçlı sadeleştirilmiştir.</footer>
+<script>
+setTimeout(() => {
+  const y = document.getElementById('yukleniyor');
+  if (y && !window.LAB_HAZIR) {
+    y.textContent = '3B sahne açılamadı. Sesli metin için rehberli deneyi aç.';
+  }
+}, 12000);
+</script>
+<script type="module">
+import {start} from '../workbench.js'
+function KUR(W) {
+  const T = W.THREE, KOL_Y = 3.1, KANCA = 2.4, ZINCIR = 1.75;
+  W.laboratuvarKur({ zemin: 'ahsap', ahsapRenk: '#7d5132' });
+  const pirinc = new T.MeshStandardMaterial({ color: '#c9a24a', metalness: 1, roughness: .28 }), koyu = new T.MeshStandardMaterial({ color: '#3a3f48', metalness: .7, roughness: .4 });
+  const xDoku = W.doku(256, 256, (c, w, h) => { c.fillStyle = '#e7c48f'; c.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { c.strokeStyle = `rgba(120,70,20,${.05 + W.rnd() * .1})`; c.lineWidth = 2; c.beginPath(); const y = W.rnd() * h; c.moveTo(0, y); c.bezierCurveTo(w * .3, y + 8, w * .6, y - 8, w, y + 3); c.stroke(); } c.fillStyle = '#2b1a0c'; c.font = 'italic bold 170px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('x', w / 2, h / 2 - 12); });
+  const birDoku = W.doku(256, 256, (c, w, h) => { c.fillStyle = '#2563eb'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.font = 'bold 150px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('1', w / 2, h / 2 + 6); });
+  const xGeo = new W.RoundedBoxGeometry(.4, .4, .4, 4, .04), xMat = new T.MeshStandardMaterial({ map: xDoku, roughness: .6 });
+  const bGeo = new T.CylinderGeometry(.13, .13, .14, 32), bMat = [new T.MeshStandardMaterial({ color: '#1d4ed8', metalness: .5, roughness: .35 }), new T.MeshStandardMaterial({ map: birDoku, metalness: .3, roughness: .4 }), new T.MeshStandardMaterial({ color: '#1d4ed8', metalness: .5, roughness: .35 })];
+  const xKup = () => { const m = new T.Mesh(xGeo, xMat); m.castShadow = true; m.position.y = .2; const g = new T.Group(); g.add(m); g.userData.tur = 'x'; return g; };
+  const bir = () => { const m = new T.Mesh(bGeo, bMat); m.castShadow = true; m.position.y = .07; const g = new T.Group(); g.add(m); g.userData.tur = '1'; return g; };
+  // terazi
+  const tg = new T.Group(); W.ekle(tg);
+  const taban = new T.Mesh(new T.CylinderGeometry(1, 1.15, .25, 48), koyu); taban.position.y = .125; tg.add(taban);
+  const direk = new T.Mesh(new T.CylinderGeometry(.09, .12, KOL_Y - .2, 24), pirinc); direk.position.y = KOL_Y / 2; tg.add(direk);
+  const kol = new T.Group(); kol.position.y = KOL_Y; tg.add(kol); kol.add(new T.Mesh(new T.BoxGeometry(KANCA * 2 + .3, .1, .12), pirinc));
+  const mil = new T.Mesh(new T.CylinderGeometry(.16, .16, .2, 32), pirinc); mil.rotation.x = Math.PI / 2; kol.add(mil);
+  const ibre = new T.Mesh(new T.ConeGeometry(.05, .6, 12), koyu); ibre.position.y = .35; kol.add(ibre);
+  const kefeler = [-1, 1].map(s => { const k = new T.Group(); const p = [[0.001, 0], [1.08, 0], [1.2, .1], [1.17, .11], [1.04, .04], [0.001, .04]].map(a => new T.Vector2(...a)); k.add(new T.Mesh(new T.LatheGeometry(p, 64), pirinc));
+    for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + Math.PI / 6, alt = new T.Vector3(Math.cos(a) * 1.16, .1, Math.sin(a) * 1.16), ust = new T.Vector3(0, ZINCIR, 0), boy = alt.distanceTo(ust); const z = new T.Mesh(new T.CylinderGeometry(.012, .012, boy, 6), koyu); z.position.copy(alt.clone().add(ust).multiplyScalar(.5)); z.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), ust.clone().sub(alt).normalize()); k.add(z); }
+    k.userData.s = s; const icerik = new T.Group(); icerik.position.y = .04; k.add(icerik); k.userData.icerik = icerik; tg.add(k); return k; });
+  W.golge(tg);
+  const kefeKonum = () => { const a = kol.rotation.z; kefeler.forEach(k => { const s = k.userData.s; k.position.set(s * KANCA * Math.cos(a), KOL_Y + s * KANCA * Math.sin(a) - ZINCIR, 0); }); };
+  // kaynak kutuları
+  const kaynakKutu = (x, ad) => { const g = new T.Group(); const m = W.mat('#334155', { roughness: .5 }); [[0, .03, 0, 1.8, .06, 1.1], [-.9, .12, 0, .06, .24, 1.1], [.9, .12, 0, .06, .24, 1.1], [0, .12, -.55, 1.8, .24, .06], [0, .12, .55, 1.8, .24, .06]].forEach(([a, b, c, d, e, f]) => { const k = new T.Mesh(new T.BoxGeometry(d, e, f), m); k.position.set(a, b, c); g.add(k); }); g.position.set(x, 0, 2.6); W.golge(g); W.ekle(g); W.etiket(ad, [x, .5, 3.35], { sinif: 'kucuk koyu', tut:g }); return g; };
+  const xKaynak = kaynakKutu(-1.3, 'x kutuları'), bKaynak = kaynakKutu(1.3, '1 birimlik ağırlıklar');
+  for (let i = 0; i < 6; i++) { const k = xKup(); k.position.set(-.55 + (i % 3) * .55, .06 + Math.floor(i / 3) * .4, -.15 + Math.floor(i / 3) * .1); xKaynak.add(k); }
+  for (let i = 0; i < 14; i++) { const k = bir(); k.position.set(-.65 + (i % 5) * .32, .06 + Math.floor(i / 5) * .14, -.25 + (i % 3) * .25); bKaynak.add(k); }
+  // durum
+  let d = { sx: 2, su: 3, gx: 0, gu: 11 }, xDeger = 4, gecmis = [], seviye = 0, cozuldu = false, bozukGor = false;
+  const SEVIYE = [
+    { d: { sx: 2, su: 3, gx: 0, gu: 11 }, x: 4, ad: 'd1', baslik: '2x + 3 = 11' },
+    { d: { sx: 3, su: 4, gx: 0, gu: 13 }, x: 3, ad: 'd2', baslik: '3x + 4 = 13' },
+    { d: { sx: 2, su: 5, gx: 1, gu: 9 }, x: 4, ad: 'd3', baslik: '2x + 5 = x + 9' },
+    { d: { sx: 2, su: 5, gx: 0, gu: 17 }, x: 6, ad: 'problem', baslik: 'Elif 2 aynı defter ve 5 TL\'lik silgi aldı, 17 TL ödedi. Bir defter kaç TL?' },
+  ];
+  const ifade = (x, u) => { if (!x && !u) return '0'; const a = x ? (x === 1 ? 'x' : x + 'x') : ''; return a && u ? `${a} + ${u}` : a || String(u); };
+  const agirlik = (x, u) => x * xDeger + u;
+  const oDen = W.olcum('Denklem'), oDurum = W.olcum('Terazi');
+  const denkEt = W.etiket('', [0, KOL_Y + 1.1, 0], { sinif: 'buyuk' });
+  function diz() {
+    kefeler.forEach((k, i) => { const ic = k.userData.icerik; while (ic.children.length) { const c = ic.children.pop(); W.suruklemeBirak(c); }
+      const nx = i ? d.gx : d.sx, nu = i ? d.gu : d.su;
+      for (let j = 0; j < nx; j++) { const o = xKup(); o.position.set((j % 3 - 1) * .48, Math.floor(j / 3) * .4, -.45); o.userData.taraf = i; ic.add(o); suruklenebilir(o); }
+      for (let j = 0; j < nu; j++) { const o = bir(); const kat = Math.floor(j / 18), jj = j % 18; o.position.set((jj % 6 - 2.5) * .27, kat * .15, .02 + Math.floor(jj / 6) * .28); o.userData.taraf = i; ic.add(o); suruklenebilir(o); } });
+    const L = agirlik(d.sx, d.su), R = agirlik(d.gx, d.gu), esit = L === R;
+    const metin = `${ifade(d.sx, d.su)} ${esit ? '=' : '≠'} ${ifade(d.gx, d.gu)}`; oDen(metin); denkEt.yaz(metin); denkEt.sinif('buyuk ' + (esit ? 'mavi' : 'kirmizi'));
+    oDurum(esit ? '⚖ Dengede' : L > R ? 'Sol kefe ağır' : 'Sağ kefe ağır');
+    if (!esit && !bozukGor) { bozukGor = true; W.not('Sadece bir taraf değişince terazinin dengesi bozuldu: eşitlik korunmadı.'); W.gorevTamam('denge', 'Eşitliği korumak için iki tarafa aynı işlemi yapmalısın'); }
+    const yalnizX = (a, b, c, e) => a === 1 && b === 0 && c === 0;
+    if (esit && !cozuldu && ((yalnizX(d.sx, d.su, d.gx) && d.gx === 0) || (d.gx === 1 && d.gu === 0 && d.sx === 0))) { cozuldu = true; const n = d.sx === 1 ? d.gu : d.su; const s = SEVIYE[seviye]; const o = s.d; W.not(`Çözüm: x = ${n}. Kontrol: ${o.sx}·${n} + ${o.su} = ${o.sx * n + o.su} ve ${o.gx ? o.gx + '·' + n + ' + ' : ''}${o.gu} = ${o.gx * n + o.gu} ✔`); W.bildir(`🎉 x = ${n} buldun!`, 'basari'); if (s) W.gorevTamam(s.ad, 'x = ' + n); sonrakiBtn.disabled = false; }
+  }
+  let tasinan = null
+  const ref=new T.Vector3(0,1.5,2.45)
+  const rings=kefeler.map(k=>{
+    const rim=new T.Mesh(new T.TorusGeometry(1.17,.036,10,64),new T.MeshBasicMaterial({color:'#36e79d'}))
+    rim.rotation.x=Math.PI/2
+    rim.position.y=.13
+    k.add(rim)
+    rim.visible=false
+    return rim
+  })
+  // The pans move up and down as soon as an object is lifted.
+  // Compare screen distances to their current positions, not a fixed horizontal plane.
+  function target(ev) {
+    const point=new T.Vector2(ev.clientX,ev.clientY)
+    let choice=null, best=Infinity
+    kefeler.forEach((k,i)=>{
+      const center=W.ekran(k.localToWorld(new T.Vector3(0,.16,0)))
+      const radius=Math.max(23,center.distanceTo(W.ekran(k.localToWorld(new T.Vector3(1.28,.16,0)))))
+      const d=point.distanceTo(center)
+      if(d<=radius && d<best){choice=i;best=d}
+    })
+    return choice
+  }
+  function suruklenebilir(o) {
+    W.surukle(o,{
+      basla(){
+        tasinan={tur:o.userData.tur,taraf:o.userData.taraf??null,moved:false}
+        gecmis.push({...d})
+        if(tasinan.taraf!==null){
+          const key=(tasinan.taraf?'g':'s')+(tasinan.tur==='x'?'x':'u')
+          d[key]--
+          W.grup.attach(o)
+        }
+      },
+      gesture(dx,dy,ev){
+        tasinan.moved ||= Math.hypot(dx,dy)>5
+        const pos=W.izle(o,ev,ref)
+        // Lift near the table edge along the same camera ray, without moving away from the finger.
+        const eye=W.camera.position
+        if(pos.y<.28 && eye.y>.28)o.position.lerp(eye,(.28-pos.y)/(eye.y-pos.y))
+        const i=target(ev)
+        rings.forEach((r,n)=>r.visible=n===i)
+      },
+      birak(_,p,ev){
+        rings.forEach(r=>r.visible=false)
+        const i=tasinan.moved&&ev.type==='pointerup'?target(ev):tasinan.taraf
+        birakildi(o,i)
+      }
+    })
+  }
+  for(const [k,create] of [[xKaynak,xKup],[bKaynak,bir]]){
+    W.surukle(k,{uret(){
+      const o=create()
+      o.position.copy(k.position)
+      o.position.y=.72
+      W.ekle(o)
+      suruklenebilir(o)
+      return o
+    }})
+  }
+  function birakildi(o, hedef) {
+    if(hedef!==null && d[(hedef?'g':'s')+(tasinan.tur==='x'?'x':'u')] >= (tasinan.tur==='x'?9:30)) {
+      hedef=tasinan.taraf
+      W.bildir('Bu kefede yer kalmadı. Önce bir ağırlık çıkar.', 'uyari')
+    }
+    const tur = tasinan.tur, ad = tur === 'x' ? '1 x' : '1 birim', kef = i => i === 0 ? 'sol' : 'sağ';
+    if (hedef !== null) { if (hedef === 0) tur === 'x' ? d.sx++ : d.su++; else tur === 'x' ? d.gx++ : d.gu++; }
+    W.grup.remove(o); W.suruklemeBirak(o);
+    let msg; if (tasinan.taraf === null && hedef !== null) msg = `${kef(hedef)} kefeye ${ad} eklendi`; else if (tasinan.taraf !== null && hedef === null) msg = `${kef(tasinan.taraf)} kefeden ${ad} çıkarıldı`; else if (tasinan.taraf !== null && hedef !== tasinan.taraf) msg = `${ad} ${kef(tasinan.taraf)} kefeden ${kef(hedef)} kefeye taşındı`; else { gecmis.pop(); msg = null; }
+    if (msg) { adimlar.push(msg + ` → ${ifade(d.sx, d.su)} ${agirlik(d.sx, d.su) === agirlik(d.gx, d.gu) ? '=' : '≠'} ${ifade(d.gx, d.gu)}`); adimCiz(); }
+    tasinan = null; diz();
+  }
+  W.herKare((h, dt) => { const L = agirlik(d.sx, d.su), R = agirlik(d.gx, d.gu); const hedef = Math.max(-.22, Math.min(.22, (L - R) * .035)); const k = W.azalt() ? 1 : Math.min(1, dt * 4); kol.rotation.z += (hedef - kol.rotation.z) * k; kefeKonum(); });
+  // panel
+  const b0 = W.bolum('Denklem');
+  const baslikP = document.createElement('p'); baslikP.style.cssText = 'margin:0;font-weight:700;width:100%'; b0.appendChild(baslikP);
+  const sonrakiBtn = W.dugme(b0, 'Sonraki denklem ▶', () => yukle(seviye + 1), { sinif: 'ana' }); sonrakiBtn.disabled = true;
+  W.dugme(b0, '↶ Geri al', () => { if (!gecmis.length) return; d = gecmis.pop(); adimlar.pop(); adimCiz(); diz(); });
+  W.dugme(b0, '↺ Denklemi baştan kur', () => yukle(seviye));
+  const b1 = W.bolum('İki tarafa aynı işlem');
+  const islem = (ad, f, kosul) => W.dugme(b1, ad, () => { if (!kosul()) { W.bildir('Bu işlem şu an yapılamaz.', 'uyari'); return; } gecmis.push({ ...d }); f(); adimlar.push(`${ad} → ${ifade(d.sx, d.su)} ${agirlik(d.sx,d.su)===agirlik(d.gx,d.gu)?'=':'≠'} ${ifade(d.gx, d.gu)}`); adimCiz(); W.not(ad); diz(); }, { sinif: 'kucuk' });
+  islem('İki taraftan 1 birim çıkar', () => { d.su--; d.gu--; }, () => d.su > 0 && d.gu > 0);
+  islem('İki taraftan 1 x çıkar', () => { d.sx--; d.gx--; }, () => d.sx > 0 && d.gx > 0);
+  islem('İki tarafa 1 birim ekle', () => { d.su++; d.gu++; }, () => d.su < 30 && d.gu < 30);
+  const bolBtn = W.dugme(b1, 'İki tarafı böl…', () => { const g = [d.sx, d.su, d.gx, d.gu].filter(v => v > 0); const ebob = g.reduce((a, b) => { while (b) [a, b] = [b, a % b]; return a; },0); const k = Math.max(d.sx, d.gx); if (k > 1 && [d.sx, d.su, d.gx, d.gu].every(v => v % k === 0)) { gecmis.push({ ...d }); d = { sx: d.sx / k, su: d.su / k, gx: d.gx / k, gu: d.gu / k }; const m = `İki taraf ${k}'ye bölündü`; adimlar.push(`${m} → ${ifade(d.sx, d.su)} ${agirlik(d.sx,d.su)===agirlik(d.gx,d.gu)?'=':'≠'} ${ifade(d.gx, d.gu)}`); adimCiz(); W.not(m + '.'); diz(); } else W.bildir(ebob > 1 ? 'Önce bir tarafta yalnızca x\'ler kalsın.' : 'Kefeler eşit gruplara bölünemiyor. Önce birimleri azalt.', 'uyari'); }, { sinif: 'kucuk' });
+  const b2 = W.bolum('Çözüm adımların');
+  const adimOl = document.createElement('ol'); adimOl.className = 'defter'; adimOl.style.width = '100%'; b2.appendChild(adimOl); let adimlar = [];
+  function adimCiz() { adimOl.innerHTML = ''; adimlar.forEach(a => { const li = document.createElement('li'); li.textContent = a; adimOl.appendChild(li); }); }
+  const b3 = W.bolum('Düşün');
+  W.soru(b3, 'Denklemin iki tarafına neden aynı işlemi yaparız?', ['Eşitliğin (terazinin dengesinin) korunması için', 'Sayılar küçülsün diye', 'x\'in değeri değişsin diye'], 0, ok => { if (ok) W.gorevTamam('neden', 'Eşitliğin korunumu'); });
+  function yukle(i) {
+    if (i >= SEVIYE.length) { const x = 2 + Math.floor(W.rnd() * 5), a = 2 + Math.floor(W.rnd() * 3), b = 1 + Math.floor(W.rnd() * 6); const c = a * x + b; SEVIYE.push({ d: { sx: a, su: b, gx: 0, gu: c }, x, ad: 'serbest' + i, baslik: `${a}x + ${b} = ${c}` }); }
+    seviye = i; const s = SEVIYE[i]; d = { ...s.d }; xDeger = s.x; gecmis = []; adimlar = []; adimCiz(); cozuldu = false; sonrakiBtn.disabled = true;
+    baslikP.textContent = (i < 4 ? `${i + 1}. denklem: ` : 'Alıştırma: ') + s.baslik; W.not('Yeni denklem: ' + s.baslik); diz();
+  }
+  W.gorunum('Önden', [0, 5.2, 9], [0, 1.8, .8]); W.gorunum('Kefeler', [0, 4.4, 5.2], [0, 1.6, 0]); W.gorunum('Kutular', [0, 4, 7.5], [0, .3, 2.6]);
+  W.camera.position.set(0, 5.2, 9); W.controls.target.set(0, 1.8, .8);
+  yukle(0);
+}
+
+start(KUR)
+</script>
+</body>
+</html>

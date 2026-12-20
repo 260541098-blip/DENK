@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotosentez hızı · Denk</title>
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tema.css">
+<script src="/js/a11y-boot.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="application/json" id="lab-meta">{"baslik": "Fotosentez hızı", "siniflar": "8. sınıf", "ders": "Fen Bilimleri", "temalar": ["Fotosentez hızı"], "kazanimlar": [{"kod": "F.8.6.2.2", "metin": "Lambayı bitkiye yaklaştırıp uzaklaştır. Sudaki oksijen kabarcıklarını karşılaştır."}], "gorevler": [{"id": "near", "metin": "Lambayı bitkiye 15 cm yaklaştır.", "ipucu": "Lambayı sağa doğru sürükle."}, {"id": "far", "metin": "Lambayı en az 45 cm uzağa taşı.", "ipucu": "Lambayı sola doğru sürükle."}, {"id": "off", "metin": "Işığı kapat ve kabarcıkları gözle.", "ipucu": "Masanın üzerindeki düğmeye dokun."}, {"id": "warm", "metin": "Işığı aç ve suyu 40 °C’ye kadar ısıt.", "ipucu": "Su sıcaklığı sürgüsünü kullan."}], "amac": "Lambayı bitkiye yaklaştırıp uzaklaştır. Sudaki oksijen kabarcıklarını karşılaştır.", "nasil": ["Lambayı sağa sola, termometreyi yukarı aşağı sürükle. Düğmeyle ışığı aç veya kapat.", "Suyu ısıtmak için kavanozu yukarı, soğutmak için aşağı sürükle.", "Aynı işlemleri deney panelinden de yapabilirsin."], "yardim": "Lambayı sağa sola, termometreyi yukarı aşağı sürükle. Düğmeyle ışığı aç veya kapat.", "ogretmen_onerisi": "Her denemede tek bir değişkeni değiştir.", "sinirliliklar": "Görsel model ölçekli değildir. Ölçümler karşılaştırma amaçlıdır."}</script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="ust">
+ <nav class="ust-nav" aria-label="Sayfa gezintisi">
+  <a class="geri" href="/lab/#rehber/fotosentez">Rehberli deney</a>
+  <a class="geri ana-don" href="/ogrenci.html#deney">← Deneylere dön</a>
+  <a class="geri" href="/lab/">Laboratuvar</a>
+ </nav>
+ <h1 id="baslik"></h1>
+ <div class="rozetler" id="rozetler"></div>
+ <span class="bosluk"></span>
+ <div class="ust-araclar">
+  <button type="button" class="anahtar" id="help-open">Nasıl kullanılır?</button>
+  <button type="button" class="anahtar" id="sesBtn" aria-pressed="true">🔊 Sesli yönerge</button>
+  <button type="button" class="anahtar" id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+  <button type="button" class="anahtar" id="sifirlaBtn">↺ Sıfırla</button>
+ </div>
+</header>
+<div id="ekranOkuyucu" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<main class="deney-main" id="ana">
+ <section class="sahne-kutu" aria-label="3B deney alanı">
+  <div id="sahne" role="application" aria-label="Deney düzeneği" aria-roledescription="3B deney sahnesi" aria-describedby="yardimSerit"></div>
+  <div class="yukleniyor" id="yukleniyor">3B laboratuvar yükleniyor…</div>
+  <div class="sahne-ust" id="gorunumler" role="group" aria-label="Kamera görünümleri"></div>
+  <div class="bildirimler" id="bildirimler" aria-live="polite" aria-atomic="false"></div>
+  <div class="inset" id="inset" hidden><span id="insetBaslik"></span><div class="gizli-kapak">?</div></div>
+  <div class="yardim-serit" id="yardimSerit">Lambayı sağa sola, termometreyi yukarı aşağı sürükle. Düğmeyle ışığı aç veya kapat.</div>
+  <div class="katman" id="baslangic">
+   <div class="kart-dialog" role="region" aria-labelledby="bslBaslik">
+    <h2 id="bslBaslik"></h2>
+    <p id="bslAmac"></p>
+    <details id="bslYardim"><summary>Nasıl kullanılır?</summary><ul id="bslNasil"></ul></details>
+    <a class="btn" href="/lab/#rehber/fotosentez">Rehberli deney</a>
+    <button type="button" class="btn ana" id="baslaBtn">Deneye başla ▶</button>
+   </div>
+  </div>
+  <div class="katman" id="bitis" hidden>
+   <div class="kart-dialog" role="dialog" aria-modal="true" aria-labelledby="btsBaslik">
+    <h2 id="btsBaslik">🎉 Tebrikler, tüm görevleri tamamladın!</h2>
+    <p id="btsOzet"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button type="button" class="btn ana" id="raporBtn2">🖨 Deney raporunu yazdır</button>
+     <a class="btn sari" href="../index.html">Başka deney seç</a>
+     <button type="button" class="btn" id="kalBtn">Deneyde kal</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <aside class="deney-panel" aria-label="Deney görevleri ve kontroller">
+  <section class="blok" aria-labelledby="gorevBaslik">
+   <h2 id="gorevBaslik">🎯 Görevler <span id="gorevSayac" style="margin-left:auto;font-size:.86rem;color:var(--muted)"></span></h2>
+   <div class="ilerleme" aria-hidden="true"><div id="gorevCubuk"></div></div>
+   <ol class="gorevler" id="gorevler"></ol>
+  </section>
+  <section class="blok" aria-labelledby="kontrolBaslik">
+   <h2 id="kontrolBaslik">🎛 Deney düzeneği</h2>
+   <div id="kontroller"></div>
+  </section>
+  <section class="blok" aria-labelledby="olcumBaslik" id="olcumBlok" hidden>
+   <h2 id="olcumBaslik">📏 Ölçümler <button type="button" class="btn kucuk" id="olcumOkuBtn" style="margin-left:auto" aria-label="Ölçümleri sesli dinle">🔊 Dinle</button></h2>
+   <dl class="olcumler" id="olcumler" aria-live="polite" aria-atomic="false"></dl>
+  </section>
+  <section class="blok" aria-labelledby="defterBaslik">
+   <h2 id="defterBaslik">📓 Gözlem defteri <button type="button" class="btn kucuk" id="raporBtn" style="margin-left:auto">🖨 Rapor</button></h2>
+   <ol class="defter" id="defter" aria-live="off"></ol>
+  </section>
+  <section class="blok">
+   <details class="ogretmen">
+    <summary>👩‍🏫 Öğretmen için</summary>
+    <p><b>Kazanımlar</b></p>
+    <ul class="kazanimlar" id="kazanimlar"></ul>
+    <div id="ogretmenNot"></div>
+   </details>
+  </section>
+ </aside>
+ <section class="rapor" id="rapor"></section>
+</main>
+<footer class="lab-alt">Denk · Sanal Laboratuvar · Tamamen çevrimdışı çalışır (yerel three.js + WebGL) · Modeller eğitim amaçlı sadeleştirilmiştir.</footer>
+<script>
+setTimeout(() => {
+  const y = document.getElementById('yukleniyor');
+  if (y && !window.LAB_HAZIR) {
+    y.textContent = '3B sahne açılamadı. Sesli metin için rehberli deneyi aç.';
+  }
+}, 12000);
+</script>
+<script type="module" data-demo>
+import {start} from '../workbench.js'
+import {photosynthesis, texture, radial} from '/js/lesson-3d.js'
+import {calcFotosentez} from '../physics.js'
+function KUR(W){
+ const T=W.THREE
+ W.laboratuvarKur({zemin:'ahsap',ahsapRenk:'#ae754e'})
+ const kit={}
+ const animate=photosynthesis(W.grup,texture(radial),kit)
+ const {light,vessel}=kit
+ W.scene.environmentIntensity=.48
+ light.traverse(o=>{if(o.material?.transparent)o.userData.isinGecirir=true})
+ const p={light:70,temp:25,dist:35,co2:2}
+ let t=0,last=70,rate,dragging=false
+ for(const obj of [light,vessel])obj.traverse(m=>{
+   if(m.isMesh&&!m.material.transparent){m.castShadow=true;m.receiveShadow=true}
+ })
+ // The arm has two thin rails. Grabbing between them should also move the lamp.
+ const hold=new T.Mesh(new T.BoxGeometry(1.1,2.78,.55),new T.MeshBasicMaterial({visible:false}))
+ hold.position.set(-.08,1.58,0);light.add(hold)
+ const ruler=new T.Mesh(new W.RoundedBoxGeometry(4.5,.055,.39,3,.025),W.mat('#eec184'))
+ ruler.position.set(-1.42,.035,1.57);W.ekle(ruler)
+ for(let i=0;i<=40;i++){
+   const mark=new T.Mesh(new T.BoxGeometry(.016,.01,i%5?.13:.27),W.mat('#492d27'))
+   mark.position.set(-2+i*.1,.03,-.04);ruler.add(mark)
+ }
+ const button=new T.Mesh(new W.RoundedBoxGeometry(.71,.2,.58,3,.08),W.mat('#306f48'))
+ button.position.set(-.61,.11,.66);W.ekle(button)
+ // The temperature probe and the jar share a vertical drag target.
+ const sensor=new T.Group();sensor.position.set(2.88,.3,.56);W.ekle(sensor)
+ const tube=new T.Mesh(new T.CylinderGeometry(.112,.112,2.8,20),W.mat('#efeff5'))
+ tube.position.y=1.47;sensor.add(tube)
+ const column=new T.Mesh(new T.CylinderGeometry(.058,.058,1,14),W.mat('#d73738'))
+ column.position.z=.099;sensor.add(column)
+ const bulb=new T.Mesh(new T.SphereGeometry(.18,20,12),column.material)
+ bulb.position.set(0,.12,.07);sensor.add(bulb)
+ const handle=new T.Mesh(new T.CylinderGeometry(.19,.19,.13,24),W.mat('#255ac0'));sensor.add(handle)
+ for(let i=0;i<=8;i++){
+  const tick=new T.Mesh(new T.BoxGeometry(i%2?.1:.18,.022,.04),W.mat('#17294c'))
+  tick.position.set(-.11,.3+i*.29,.1);sensor.add(tick)
+ }
+ const clip=new T.Mesh(new W.RoundedBoxGeometry(.42,.14,.2,2,.03),W.mat('#407894'))
+ clip.position.set(-.14,2.97,0);sensor.add(clip)
+ const probe=W.etiket('',[.17,3.11,0],{ebeveyn:sensor,sinif:'mavi'})
+ const caption=W.etiket('',[0,0,0],{sinif:'mavi',tut:light})
+ const output=W.etiket('',[1.24,4.36,0],{sinif:'yesil'})
+ const distance=W.olcum('Lamba mesafesi'),flow=W.olcum('Oksijen'),heat=W.olcum('Su sıcaklığı')
+ const power=W.olcum('Işık şiddeti'),gas=W.olcum('CO₂ düzeyi')
+ const controls=W.bolum('Deney düzeneği')
+ const fields={}
+ function update(){
+  rate=calcFotosentez(p).rate
+  handle.position.y=.3+2.32*(p.temp-5)/40
+  column.scale.y=handle.position.y-.12
+  column.position.y=.12+column.scale.y*.5
+  probe.yaz(p.temp+' °C')
+  power(p.light+'%');gas(['','Düşük','Normal','Yüksek'][p.co2])
+  distance(p.dist+' cm');flow(rate+' kabarcık/dk');heat(p.temp+' °C')
+  caption.position.set(light.position.x,.36,1.7)
+  caption.yaz(p.dist+' cm');output.yaz(rate+' kabarcık/dk')
+  button.material.color.set(p.light?'#49c876':'#ee5740')
+  if(p.light&&p.dist<=15)W.gorevTamam('near')
+  if(p.light&&p.dist>=45)W.gorevTamam('far')
+  if(!p.light)W.gorevTamam('off')
+  if(p.light&&p.temp>=40)W.gorevTamam('warm')
+ }
+ for(const [k,etiket,min,max,adim,birim] of [['dist','Lamba mesafesi',10,50,1,' cm'],['light','Işık şiddeti',0,100,5,'%'],['temp','Su sıcaklığı',5,45,1,' °C'],['co2','CO₂ düzeyi',1,3,1,'']]){
+  fields[k]=W.kaydirici(controls,{etiket,min,max,adim,birim,deger:p[k],bicim:k==='co2'?v=>['','Düşük','Normal','Yüksek'][v]:undefined,degisti:v=>{p[k]=v;update()}})
+ }
+ const toggle=()=>{
+   if(p.light){last=p.light;p.light=0}else p.light=last
+   fields.light.deger=p.light;update()
+ }
+ W.tikla(button,toggle)
+ W.dugme(controls,'Işığı aç / kapat',toggle)
+ let oldTemp,startDist,axis
+ const temperature={
+   basla(){oldTemp=p.temp},
+   gesture(dx,dy){
+    p.temp=T.MathUtils.clamp(Math.round(oldTemp-dy/3),5,45)
+    fields.temp.deger=p.temp;update()
+   },
+   birak(){if(oldTemp!==p.temp)W.not(p.temp+' °C · '+rate+' kabarcık/dk')}
+ }
+ W.surukle(sensor,temperature)
+ // Use the vessel itself, excluding its floor shadow.
+ const jar=new T.Mesh(new T.CylinderGeometry(1.36,1.36,3.21,28),new T.MeshBasicMaterial({visible:false}))
+ jar.position.set(1.46,1.7,0);W.ekle(jar)
+ W.surukle(jar,temperature)
+ W.surukle(light,{
+   basla(){
+    dragging=true;startDist=p.dist
+    axis=W.ekran(new T.Vector3(-3.2,.2,0)).sub(W.ekran(new T.Vector3(-1.36,.2,0)))
+    if(axis.length()<32)axis.set(-46,0)
+   },
+   gesture(dx,dy){
+    const delta=new T.Vector2(dx,dy).dot(axis)/axis.lengthSq()
+    p.dist=T.MathUtils.clamp(Math.round(startDist+40*delta),10,50)
+    light.position.x=-1.36-(p.dist-10)*.046
+    fields.dist.deger=p.dist;update()
+   },
+   birak(){dragging=false;W.not(p.dist+' cm · '+rate+' kabarcık/dk')}
+ })
+ W.gorunum('Genel',[0,4.9,11.9],[-.26,1.6,0])
+ W.gorunum('Yakın',[3,3.7,5.8],[1.15,1.65,0])
+ W.gorunum('Üstten',[0,11.8,2],[-.25,0,0])
+ W.camera.position.set(0,4.9,11.9); W.controls.target.set(-.26,1.6,0)
+ update()
+ W.herKare((h,dt)=>{
+  t+=h
+  animate({...p,rate},t,dt,!dragging&&!W.azalt())
+  caption.position.x=light.position.x
+ })
+}
+
+start(KUR)
+</script>
+</body>
+</html>

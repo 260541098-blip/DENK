@@ -1,0 +1,32 @@
+[
+  {
+    "l": "tr",
+    "text": "Denk’e hoş geldin!",
+    "onlyTargetVoiceReady": true,
+    "spoken": "tr-TR"
+  },
+  {
+    "l": "ar",
+    "text": "أهلًا بك في Denk!",
+    "onlyTargetVoiceReady": false,
+    "spoken": "ar-SA"
+  },
+  {
+    "l": "de",
+    "text": "Willkommen bei Denk!",
+    "onlyTargetVoiceReady": false,
+    "spoken": "tr-TR"
+  },
+  {
+    "l": "en",
+    "text": "Welcome to Denk!",
+    "onlyTargetVoiceReady": false,
+    "spoken": "tr-TR"
+  },
+  {
+    "l": "fr",
+    "text": "Bienvenue sur Denk !",
+    "onlyTargetVoiceReady": false,
+    "spoken": "tr-TR"
+  }
+]

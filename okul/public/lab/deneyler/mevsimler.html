@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mevsimlerin Oluşumu · Sanal Laboratuvar · Denk</title>
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tema.css">
+<script src="/js/a11y-boot.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="application/json" id="lab-meta">{"baslik": "Mevsimlerin Oluşumu", "siniflar": "4-8. sınıf", "ders": "Fen Bilimleri", "temalar": ["8. sınıf Ünite 1: Mevsimler ve İklim", "4. sınıf Ünite 1: Yer Kabuğu ve Dünya’mızın Hareketleri"], "kazanimlar": [{"kod": "F.8.1.1.1", "metin": "Mevsimlerin oluşumuna yönelik tahminlerde bulunur."}, {"kod": "F.4.1.2.1", "metin": "Dünya’nın dönme ve dolanma hareketleri arasındaki farkı açıklar."}], "gorevler": [{"id": "gozle", "metin": "Dünya'yı yörüngede dolandırıp ölçümlerin değişimini izle", "ipucu": "Dünya'yı sürükle ya da 'Dünya'yı dolandır' düğmesine bas."}, {"id": "yaz", "metin": "21 Haziran'ı bul ve Ankara'daki ölçümleri incele", "ipucu": "Kuzey Kutbu Güneş’e doğru eğik olmalı."}, {"id": "kis", "metin": "21 Aralık'ı bul ve ölçümleri karşılaştır", "ipucu": "Kuzey Kutbu Güneş’ten uzağa eğik olmalı."}, {"id": "ekinoks", "metin": "Gece ile gündüzün eşit olduğu bir günü bul", "ipucu": "21 Mart ya da 23 Eylül."}, {"id": "eksen", "metin": "Eksen eğikliğini kaldırıp sonucu gözle", "ipucu": "Paneldeki 'Eksen eğikliğini kaldır' düğmesine bas."}, {"id": "uzaklik", "metin": "Dünya Güneş'e en yakınken Türkiye'de hangi mevsim olduğunu seç", "ipucu": "'3 Ocak' düğmesine basıp uzaklığa ve mevsime bak."}, {"id": "neden", "metin": "Mevsimlerin asıl nedenini seç", "ipucu": "Eksen eğikliği kaldırıldığında ne olmuştu?"}, {"id": "hareket", "metin": "Dönme ve dolanma hareketini ayırt et", "ipucu": "Dolanma Güneş etrafında, dönme kendi ekseni etrafında olur."}], "amac": "Dünya'nın eksen eğikliği ve Güneş etrafındaki dolanması sonucunda güneş ışınlarının geliş açısının ve gündüz süresinin değiştiğini, bunun mevsimleri oluşturduğunu keşfetmek.", "nasil": ["Dünya'yı tutup yörüngesinde sürükle; tarih ve ölçümler değişir.", "Yörüngeye veya tarih etiketine dokunarak Dünya’yı o güne taşı. Güneş’e dokunarak dolanmayı başlat veya durdur.", "Paneldeki yandan görünüş çiziminde Ankara'ya düşen ışın demetini izle.", "Eksen eğikliğini kaldırarak mevsimlerin ne olacağını dene."], "yardim": "Dünya’yı sürükle veya bir tarihe dokun. Dünya’ya dokunarak eksen eğikliğini değiştir.", "ogretmen_onerisi": ["8. sınıfta eksen eğikliği ve ışınların geliş açısı; 4. sınıfta yalnızca dönme–dolanma ayrımı ve son soru kullanılabilir.", "Öğrencilerden önce “mevsimler neden oluşur?” sorusuna yazılı tahmin vermelerini, deneyden sonra tahminlerini düzeltmelerini isteyin.", "El feneriyle kâğıda dik ve eğik ışık tutarak aydınlanan alanın büyüklüğünü karşılaştıran basit bir etkinlik ekleyin."], "kavram_yanilgilari": ["Yazın Dünya'nın Güneş'e daha yakın olduğu için sıcak olduğu düşüncesi.", "Dünya’nın ekseninin yıl içinde yön değiştirdiği düşüncesi.", "İki yarım kürede aynı anda aynı mevsimin yaşandığı düşüncesi."], "sinirliliklar": ["Dünya ve Güneş’in büyüklüğü ve aralarındaki uzaklık ölçekli değildir.", "Ankara için hesaplanan değerler atmosferdeki kırılma ihmal edilerek yaklaşık hesaplanmıştır (yaklaşık ±10 dakika).", "Yörüngenin basıklığı çizimde gösterilmez; uzaklık değeri hesaplanarak verilir."], "konusma_hizi": 0.92}</script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="ust">
+ <nav class="ust-nav" aria-label="Sayfa gezintisi">
+  <a class="geri" href="/lab/#rehber/mevsimler">Rehberli deney</a>
+  <a class="geri ana-don" href="/ogrenci.html#deney">← Deneylere dön</a>
+  <a class="geri" href="/lab/">Laboratuvar</a>
+ </nav>
+ <h1 id="baslik"></h1>
+ <div class="rozetler" id="rozetler"></div>
+ <span class="bosluk"></span>
+ <div class="ust-araclar">
+  <button type="button" class="anahtar" id="help-open">Nasıl kullanılır?</button>
+  <button type="button" class="anahtar" id="sesBtn" aria-pressed="true">🔊 Sesli yönerge</button>
+  <button type="button" class="anahtar" id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+  <button type="button" class="anahtar" id="sifirlaBtn">↺ Sıfırla</button>
+ </div>
+</header>
+<div id="ekranOkuyucu" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<main class="deney-main" id="ana">
+ <section class="sahne-kutu" aria-label="3B deney alanı">
+  <div id="sahne" role="application" aria-label="Deney düzeneği" aria-roledescription="3B deney sahnesi" aria-describedby="yardimSerit"></div>
+  <div class="yukleniyor" id="yukleniyor">3B laboratuvar yükleniyor…</div>
+  <div class="sahne-ust" id="gorunumler" role="group" aria-label="Kamera görünümleri"></div>
+  <div class="bildirimler" id="bildirimler" aria-live="polite" aria-atomic="false"></div>
+  <div class="inset" id="inset" hidden><span id="insetBaslik"></span><div class="gizli-kapak">?</div></div>
+  <div class="yardim-serit" id="yardimSerit">Dünya’yı sürükle veya bir tarihe dokun. Dünya’ya dokunarak eksen eğikliğini değiştir.</div>
+  <div class="katman" id="baslangic">
+   <div class="kart-dialog" role="region" aria-labelledby="bslBaslik">
+    <h2 id="bslBaslik"></h2>
+    <p id="bslAmac"></p>
+    <details id="bslYardim"><summary>Nasıl kullanılır?</summary><ul id="bslNasil"></ul></details>
+    <a class="btn" href="/lab/#rehber/mevsimler">Rehberli deney</a>
+    <button type="button" class="btn ana" id="baslaBtn">Deneye başla ▶</button>
+   </div>
+  </div>
+  <div class="katman" id="bitis" hidden>
+   <div class="kart-dialog" role="dialog" aria-modal="true" aria-labelledby="btsBaslik">
+    <h2 id="btsBaslik">🎉 Tebrikler, tüm görevleri tamamladın!</h2>
+    <p id="btsOzet"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button type="button" class="btn ana" id="raporBtn2">🖨 Deney raporunu yazdır</button>
+     <a class="btn sari" href="../index.html">Başka deney seç</a>
+     <button type="button" class="btn" id="kalBtn">Deneyde kal</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <aside class="deney-panel" aria-label="Deney görevleri ve kontroller">
+  <section class="blok" aria-labelledby="gorevBaslik">
+   <h2 id="gorevBaslik">🎯 Görevler <span id="gorevSayac" style="margin-left:auto;font-size:.86rem;color:var(--muted)"></span></h2>
+   <div class="ilerleme" aria-hidden="true"><div id="gorevCubuk"></div></div>
+   <ol class="gorevler" id="gorevler"></ol>
+  </section>
+  <section class="blok" aria-labelledby="kontrolBaslik">
+   <h2 id="kontrolBaslik">🎛 Deney düzeneği</h2>
+   <div id="kontroller"></div>
+  </section>
+  <section class="blok" aria-labelledby="olcumBaslik" id="olcumBlok" hidden>
+   <h2 id="olcumBaslik">📏 Ölçümler <button type="button" class="btn kucuk" id="olcumOkuBtn" style="margin-left:auto" aria-label="Ölçümleri sesli dinle">🔊 Dinle</button></h2>
+   <dl class="olcumler" id="olcumler" aria-live="polite" aria-atomic="false"></dl>
+  </section>
+  <section class="blok" aria-labelledby="defterBaslik">
+   <h2 id="defterBaslik">📓 Gözlem defteri <button type="button" class="btn kucuk" id="raporBtn" style="margin-left:auto">🖨 Rapor</button></h2>
+   <ol class="defter" id="defter" aria-live="off"></ol>
+  </section>
+  <section class="blok">
+   <details class="ogretmen">
+    <summary>👩‍🏫 Öğretmen için</summary>
+    <p><b>Kazanımlar</b></p>
+    <ul class="kazanimlar" id="kazanimlar"></ul>
+    <div id="ogretmenNot"></div>
+   </details>
+  </section>
+ </aside>
+ <section class="rapor" id="rapor"></section>
+</main>
+<footer class="lab-alt">Denk · Sanal Laboratuvar · Tamamen çevrimdışı çalışır (yerel three.js + WebGL) · Modeller eğitim amaçlı sadeleştirilmiştir.</footer>
+<script>
+setTimeout(() => {
+  const y = document.getElementById('yukleniyor');
+  if (y && !window.LAB_HAZIR) {
+    y.textContent = '3B sahne açılamadı. Sesli metin için rehberli deneyi aç.';
+  }
+}, 12000);
+</script>
+<script type="module">
+import {start} from '../workbench.js'
+function KUR(W) {
+  const T = W.THREE, R = 11, EPS = 23.44 * Math.PI / 180, ANKARA = 39.93;
+  W.uzayKur();
+  const gunes = W.gunesYap(1.9, 8.5); W.scene.add(gunes);
+  const isik = new T.PointLight('#fff6e6', 3.2, 0, 0); W.scene.add(isik, new T.AmbientLight('#8899bb', .06));
+  W.etiket('Güneş', [0, 3.5, 0], { sinif: 'koyu', tut: gunes.children[0] });
+  const pts = []; for (let i = 0; i <= 180; i++) { const a = i / 180 * Math.PI * 2; pts.push(new T.Vector3(Math.cos(a) * R, 0, -Math.sin(a) * R)); }
+  const yor = new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineDashedMaterial({ color: '#7c86a8', dashSize: .35, gapSize: .25 })); yor.computeLineDistances(); W.scene.add(yor);
+  const konum = n => { const th = 2 * Math.PI * (n - 80) / 365.25; return new T.Vector3(R * Math.cos(th), 0, -R * Math.sin(th)); };
+  const dates = [[80, '21 Mart'], [172, '21 Haziran'], [266, '23 Eylül'], [355, '21 Aralık']];
+  const dateLabels=[];
+  for (const [day, name] of dates) {
+    const p = konum(day);
+    const mark = new T.Mesh(new T.SphereGeometry(.22, 16, 8), new T.MeshBasicMaterial({ color: '#bbeafc' }));
+    mark.position.copy(p); W.scene.add(mark);
+    dateLabels.push(W.etiket(name, [p.x * .81, .1, p.z * .81], { sinif: 'kucuk koyu', tut:mark }));
+    W.tikla(mark, () => chooseDay(day));
+  }
+  // Dünya
+  const tut = new T.Group(); W.scene.add(tut);
+  const egik = new T.Group(); tut.add(egik); egik.rotation.x = EPS;
+  const dunya = W.dunyaYap(1.25); egik.add(dunya);
+  const kure = dunya.userData.kure;
+  const eksen = new T.Mesh(new T.CylinderGeometry(.025, .025, 3.6, 8), new T.MeshBasicMaterial({ color: '#e2e8f0' })); egik.add(eksen);
+  const north=W.etiket('K', [0, 1.95, 0], { ebeveyn: egik, sinif: 'kucuk', tut }); const south=W.etiket('G', [0, -1.95, 0], { ebeveyn: egik, sinif: 'kucuk', tut });
+  const ekvator = new T.Mesh(new T.TorusGeometry(1.27, .012, 6, 96), new T.MeshBasicMaterial({ color: '#fbbf24' })); ekvator.rotation.x = Math.PI / 2; egik.add(ekvator);
+  let city; const pin = new T.Group(); { const lat = ANKARA * Math.PI / 180, lon = 32.85; const u = (lon + 180) / 360, v = (90 - ANKARA) / 180, phi = u * 2 * Math.PI, th = v * Math.PI, r = 1.26; pin.position.set(-r * Math.cos(phi) * Math.sin(th), r * Math.cos(th), r * Math.sin(phi) * Math.sin(th)); const s = new T.Mesh(new T.SphereGeometry(.06, 12, 8), new T.MeshBasicMaterial({ color: '#ef4444' })); pin.add(s); kure.add(pin); city=W.etiket('Ankara', [0, .15, 0], { ebeveyn: pin, sinif: 'kucuk kirmizi', tut }); }
+  const vurus = new T.Mesh(new T.SphereGeometry(2, 16, 12), new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); tut.add(vurus);
+  const earthLabel=W.etiket('Dünya', [0, 3.75, 0], { ebeveyn: tut, sinif: 'mavi', tut });
+  W.herKare(() => {
+    const close=W.camera.position.distanceTo(tut.position)<17;
+    north.visible=south.visible=city.visible=close;
+    earthLabel.visible=!close;
+    const center=W.ekran(tut.position);
+    for(const label of dateLabels) label.visible=W.ekran(label.position).distanceTo(center)>40;
+  });
+  let gunDon = true; W.herKare(h => { if (gunDon) kure.rotation.y += h * .35; dunya.userData.bulut.rotation.y += h * .38; });
+  // hesaplar
+  const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'], GUNLER = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const tarih = n => { n = Math.min(365, Math.round(n)); let m = 0; while (n > GUNLER[m]) { n -= GUNLER[m]; m = (m + 1) % 12; } return n + ' ' + AYLAR[m]; };
+  const mevsim = n => (n = Math.round(n), n >= 80 && n < 172 ? 'İlkbahar' : n >= 172 && n < 266 ? 'Yaz' : n >= 266 && n < 355 ? 'Sonbahar' : 'Kış');
+  let n = 30, eps = EPS, toplam = 0, eksenDene = false;
+  const oTar = W.olcum('Tarih'), oMev = W.olcum('Mevsim (Kuzey Yarım Küre)'), oAci = W.olcum('Öğle güneşinin geliş açısı (Ankara)'), oGun = W.olcum('Gündüz süresi (Ankara)'), oUz = W.olcum('Dünya – Güneş uzaklığı');
+  const cizim = document.createElement('canvas'); cizim.className = 'grafik'; cizim.style.height = '170px'; cizim.setAttribute('role', 'img');
+  function hesap() { const th = 2 * Math.PI * (n - 80) / 365.25; const dek = Math.asin(Math.sin(eps) * Math.sin(th)); const phi = ANKARA * Math.PI / 180; const aci = 90 - ANKARA + dek * 180 / Math.PI; const ch = Math.max(-1, Math.min(1, -Math.tan(phi) * Math.tan(dek))); const gun = 2 * Math.acos(ch) * 180 / Math.PI / 15; const uz = 149.6 * (1 - .0167 * Math.cos(2 * Math.PI * (n - 3) / 365.25)); return { aci, gun, uz, dek }; }
+  function yerlestir(yeni, kaynak) {
+    yeni = ((yeni - 1) % 365 + 365) % 365 + 1; let d = Math.abs(yeni - n); if (d > 182) d = 365 - d; toplam += d; n = yeni;
+    tut.position.copy(konum(n)); const h = hesap();
+    oTar(tarih(n)); oMev(eps === 0 ? 'Mevsim farkı yok' : mevsim(n)); oAci(W.fmt(h.aci, 1) + '°'); oGun(Math.floor(Math.round(h.gun * 60) / 60) + ' sa ' + Math.round(h.gun * 60) % 60 + ' dk'); oUz(W.fmt(h.uz, 1) + ' milyon km');
+    if (kaynak !== 'k') kay.deger = Math.min(365, Math.round(n));
+    diyagram(h);
+    if (toplam >= 120) W.gorevTamam('gozle', 'Dünya dolandıkça Ankara\'da gündüz süresi ve güneş ışınlarının geliş açısı değişti');
+  }
+  function kontrol() {
+    if (eps === 0) return; const h = hesap(); const yakin = (a, t) => Math.abs(n - a) <= t;
+    if (yakin(172, 5)) { W.not(`21 Haziran civarı: Kuzey Yarım Küre Güneş'e doğru eğik. Ankara'da gündüz ${W.fmt(h.gun, 1)} saat, öğle güneşi ${W.fmt(h.aci, 1)}° ile en dik geliyor → yaz.`); W.gorevTamam('yaz'); }
+    if (yakin(355, 5)) { W.not(`21 Aralık civarı: Kuzey Yarım Küre Güneş'ten uzağa eğik. Ankara'da gündüz ${W.fmt(h.gun, 1)} saat, öğle güneşi ${W.fmt(h.aci, 1)}° ile en eğik geliyor → kış.`); W.gorevTamam('kis'); }
+    if (yakin(80, 4) || yakin(266, 4)) { W.not(`${tarih(n)}: Gece ve gündüz yaklaşık eşit (${W.fmt(h.gun, 1)} saat). Güneş ışınları öğle vakti Ekvator'a dik geliyor.`); W.gorevTamam('ekinoks'); }
+  }
+  function diyagram(h) {
+    const r = cizim.getBoundingClientRect(); if (!r.width) return; const dpr = Math.min(devicePixelRatio, 2); cizim.width = r.width * dpr; cizim.height = r.height * dpr; const c = cizim.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); const w = r.width, hh = r.height;
+    c.fillStyle = '#e0f2fe'; c.fillRect(0, 0, w, hh); c.fillStyle = '#65a30d'; c.fillRect(0, hh - 34, w, 34);
+    const a = h.aci * Math.PI / 180, x0 = w * .55, y0 = hh - 34, genis = 34, uz = 160;
+    const dx = Math.cos(a), dy = Math.sin(a); const nx = -dy, ny = dx;
+    c.fillStyle = 'rgba(250,204,21,.55)'; c.beginPath(); const L = (y0 - 50) / Math.sin(a); const ax = x0 - dx * L, ay = y0 - dy * L;
+    const p1 = [ax - nx * genis / 2, ay - ny * genis / 2], p2 = [ax + nx * genis / 2, ay + ny * genis / 2]; const yer = genis / Math.sin(a);
+    c.moveTo(...p1); c.lineTo(...p2); c.lineTo(x0 + yer / 2, y0); c.lineTo(x0 - yer / 2, y0); c.closePath(); c.fill();
+    c.fillStyle = '#facc15'; c.beginPath(); c.arc(ax, ay, 14, 0, 7); c.fill();
+    c.strokeStyle = '#b45309'; c.lineWidth = 4; c.beginPath(); c.moveTo(x0 - yer / 2, y0); c.lineTo(x0 + yer / 2, y0); c.stroke();
+    c.strokeStyle = '#334155'; c.lineWidth = 1.5; c.beginPath(); c.arc(x0, y0, 28, Math.PI, Math.PI + a, false); c.stroke();
+    c.fillStyle = '#0f172a'; c.font = 'bold 12px system-ui'; c.fillText(W.fmt(h.aci, 1) + '°', x0 - 74, y0 - 6);
+    c.font = '12px system-ui'; c.fillText('Aynı ışın demeti yere ' + (h.aci > 60 ? 'dar bir alana düşüyor → daha çok ısınır' : h.aci < 35 ? 'geniş bir alana yayılıyor → daha az ısınır' : 'orta genişlikte bir alana düşüyor'), 8, hh - 12);
+    const bar = w - 16, gun = h.gun / 24; c.fillStyle = '#1e293b'; c.fillRect(8, 8, bar, 14); c.fillStyle = '#fbbf24'; c.fillRect(8 + bar * (1 - gun) / 2, 8, bar * gun, 14); c.fillStyle = '#0f172a'; c.fillText(`Gündüz ${W.fmt(h.gun, 1)} sa / Gece ${W.fmt(24 - h.gun, 1)} sa`, 8, 36);
+    cizim.setAttribute('aria-label', `Ankara'da öğle güneşi ${W.fmt(h.aci, 1)} derece; gündüz ${W.fmt(h.gun, 1)} saat.`);
+  }
+  const dayAt = p => 80 + Math.atan2(-p.z, p.x) * 365.25 / (2 * Math.PI);
+  function manual() { if (oto) play.click(); }
+  function chooseDay(day) { manual(); yerlestir(day); kontrol(); }
+  let tapped;
+  W.surukle(tut, {
+    yukseklik: 0,
+    basla(_,e){manual();tapped=!fromPath;fromPath=false},
+
+    sinirla: p => p.copy(konum(dayAt(p))),
+    hareket: () => {tapped=false;yerlestir(dayAt(tut.position))},
+    birak() {
+      if(tapped){ tilt.click(); return; }
+      const near = dates.find(([day]) => Math.abs(day - n) <= 5);
+      chooseDay(near ? near[0] : Math.min(365, Math.round(n)));
+    }
+  });
+  const path = new T.Mesh(new T.RingGeometry(R-1, R+1, 128), new T.MeshBasicMaterial({visible:false,side:T.DoubleSide}));
+  path.rotation.x = -Math.PI/2; W.scene.add(path);
+  let fromPath=false;
+  W.surukle(path, { uret(point) { fromPath=true;manual(); yerlestir(dayAt(point)); return tut; } });
+  const b0 = W.bolum('Ankara\'da öğle vakti (yandan görünüş)'); b0.appendChild(cizim); new ResizeObserver(() => diyagram(hesap())).observe(cizim);
+  const b1 = W.bolum('Tarih');
+  const kay = W.kaydirici(b1, { etiket: 'Yılın günü', min: 1, max: 365, adim: 1, deger: n, bicim: v => tarih(v), degisti: v => { manual(); yerlestir(v, 'k'); kontrol(); } });
+  [['21 Mart', 80], ['21 Haziran', 172], ['23 Eylül', 266], ['21 Aralık', 355], ['3 Ocak', 3]].forEach(([a, g]) => W.dugme(b1, a, () => chooseDay(g), { sinif: 'kucuk' }));
+  let oto = false; const play = W.anahtar(b1, '⏵ Dünya\'yı dolandır', v => oto = v); W.herKare(h => { if (oto) { yerlestir(n + h * 20); } });
+  const b2 = W.bolum('Model');
+  const tilt = W.anahtar(b2, '📐 Eksen eğikliğini kaldır (0°)', v => { eps = v ? 0 : EPS; W.stopTween(egik.rotation); W.tw(egik.rotation, { x: eps }, .6); yerlestir(n); if (v) { eksenDene = true; const h = hesap(); W.not(`Eksen eğikliği 0° olsaydı: Ankara'da her gün gündüz ${W.fmt(h.gun, 1)} saat ve öğle güneşi hep ${W.fmt(h.aci, 1)}° olurdu → mevsimler oluşmazdı.`); W.gorevTamam('eksen'); } });
+  W.tikla(gunes.children[0], () => play.click());
+  W.anahtar(b2, '🌍 Dünya\'nın dönmesi', v => gunDon = v, true);
+  const b3 = W.bolum('Düşün');
+  W.soru(b3, 'Dünya Güneş\'e en yakın konumdayken (3 Ocak civarı) Türkiye\'de hangi mevsim yaşanır?', ['Yaz', 'Kış', 'İlkbahar'], 1, ok => { if (ok) { W.not('Dünya Güneş\'e en yakınken Türkiye\'de kış yaşanır: mevsimlerin nedeni uzaklık değildir.'); W.gorevTamam('uzaklik'); } });
+  W.soru(b3, 'Mevsimlerin oluşmasının asıl nedeni nedir?', ['Dünya ile Güneş arasındaki uzaklığın değişmesi', 'Dünya\'nın dönme ekseninin eğik olması ve Güneş etrafında dolanması', 'Güneş\'in bazı aylarda daha çok ısı yayması'], 1, ok => { if (ok) { W.not('Mevsimler, eksen eğikliği ve dolanma hareketi nedeniyle güneş ışınlarının geliş açısının ve gündüz süresinin yıl içinde değişmesiyle oluşur.'); W.gorevTamam('neden'); } });
+  W.soru(b3, 'Dünya\'nın Güneş etrafında bir tur atmasına ne ad verilir ve ne kadar sürer?', ['Dönme hareketi — 1 gün', 'Dolanma hareketi — yaklaşık 365 gün', 'Dolanma hareketi — 1 gün'], 1, ok => { if (ok) { W.not('Dolanma: Dünya\'nın Güneş etrafındaki hareketi (yaklaşık 365 gün 6 saat). Dönme: kendi ekseni etrafındaki hareketi (yaklaşık 24 saat).'); W.gorevTamam('hareket'); } });
+  W.gorunum('Eğik', [0, 24, 25], [0, 0, 1.7]); W.gorunum('Üstten', [0, 37, .5], [0, 0, 0]); W.gorunum('Dünya\'ya yakın', [0, 0, 0], [0, 0, 0]).onclick = () => { const p = tut.position; W.kamera([p.x * 1.45 + 2, 2.5, p.z * 1.45 + 3], [p.x, 0, p.z]); };
+  W.camera.position.set(0, 24, 25); W.controls.target.set(0, 0, 1.7); W.controls.maxDistance = 70;
+  yerlestir(30); toplam = 0;
+}
+
+start(KUR)
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ödevlerim · Denk</title>
+<link rel="preload" href="fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/a11y-4.css">
+<link rel="stylesheet" href="css/student-4.css">
+<link rel="stylesheet" href="css/denk.css">
+<link rel="stylesheet" href="css/yuz.css">
+<link rel="stylesheet" href="css/dil.css">
+<link rel="stylesheet" href="css/cocuk.css">
+<script src="js/a11y-boot.js"></script>
+<script type="module" src="js/ogrenci.js"></script>
+<script type="module" src="js/erisim.js"></script>
+<link rel="stylesheet" href="css/flow.css">
+<link rel="stylesheet" href="/css/guardian.css">
+<script type="module" src="/js/guardian.js"></script>
+<link rel="stylesheet" href="/css/workspace.css">
+<script type="module" src="/js/esitlik.js"></script>
+<script src="/bytes.js"></script><script src="/denk-demo.js"></script><link rel="icon" href="/img/logo.svg"><link rel="stylesheet" href="/css/skins.css">
+<link rel="stylesheet" href="/css/pets.css">
+<link rel="stylesheet" href="/css/colors.css">
+<link rel="stylesheet" href="/css/profile.css">
+<link rel="stylesheet" href="/css/bag.css">
+<link rel="stylesheet" href="/css/study-look.css">
+<link rel="stylesheet" href="/css/bridge.css">
+<link rel="stylesheet" href="/css/future.css">
+<link rel="stylesheet" href="/css/oer.css">
+<script type="module" src="/js/oer.js"></script>
+<link rel="stylesheet" href="/css/locales.css">
+</head>
+<body class="school ogrenci">
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/ogrenci.html">Denk</a>
+    <span id="conn-pill" class="conn-pill" role="status">Bağlı</span>
+    <button type="button" id="skin-open" class="btn btn-quiet" aria-haspopup="dialog" aria-label="Ödev kartı seç" disabled>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C6 2 2 6 2 12s4 10 10 10c2.6 0 3.4-1.5 2.3-3.5-1-2 .2-3.5 2.6-3.5H18c3 0 4-1.7 4-4 0-5-4.5-9-10-9Z" stroke="currentColor" stroke-width="1.8"/><circle cx="6.7" cy="12.5" r="1.65" fill="#159573"/><circle cx="9.2" cy="7.7" r="1.65" fill="#6166f1"/><circle cx="14.5" cy="6.9" r="1.65" fill="#ef6844"/><circle cx="18" cy="10.5" r="1.65" fill="#eca51d"/></svg>Ödev kartı
+    </button>
+    <button type="button" id="pet-open" class="btn btn-quiet" aria-haspopup="dialog" aria-label="Maskot seç" disabled>
+      <svg aria-hidden="true" class="pet-paw" height="23" width="23" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="4" cy="10" rx="2.4" ry="3"/><ellipse cx="9" cy="5.6" rx="2.4" ry="3.3"/><ellipse cx="15" cy="5.6" rx="2.4" ry="3.3"/><ellipse cx="20" cy="10" rx="2.4" ry="3"/><path d="M12 10C8 10 2 18 6 21Q8 22 12 20Q16 22 18 21C22 18 16 10 12 10Z"/></svg><img src="/img/pets/pati.webp" alt="" width="29" height="29">Maskot
+    </button>
+    <details class="more-menu">
+      <summary class="btn btn-quiet" aria-label="Daha fazla">Daha fazla</summary>
+      <div class="more-pop">
+        <button type="button" id="gl-top-open" class="btn btn-quiet"><span data-icon="book"></span>Sözlük</button>
+        <button type="button" id="help-open" class="btn btn-quiet"><span data-icon="help"></span>Nasıl kullanılır?</button>
+        <a class="btn btn-quiet" href="/kriz.html?rol=ogrenci" data-crisis><span data-icon="book"></span>Kriz modu</a>
+        <button type="button" id="off-save" class="btn btn-quiet"><span data-icon="upload"></span>Eğitim çantam</button>
+        <a class="btn btn-quiet" href="/?yeni=1" target="_blank" rel="noopener">Başka rol aç ↗</a>
+      </div>
+    </details>
+    <button type="button" id="a11y-open" class="btn btn-primary" aria-haspopup="dialog" aria-label="Ayarlar" title="Renk, okuma ve ses ayarları"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3l.5-1h5l.6 2.5 2 1.2 2.6-.7 2.2 4-1.9 2v2l1.9 2-2.2 4-2.6-.7-2 1.2-.6 2.5h-5l-.6-2.5-2-1.2-2.6.7-2.2-4L4 13v-2L2 9l2.2-4 2.6.7 2-1.2z"/><circle cx="12" cy="12" r="3.4"/></svg>Ayarlar</button>
+    <button type="button" id="logout" aria-label="Çıkış" class="btn btn-quiet"><span data-icon="logout"></span>Çıkış</button>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div id="ann" class="ann-area" aria-live="polite"></div>
+  <div id="live" class="live-area"></div>
+  <div id="new-act" class="new-act-area" aria-live="polite"></div>
+  <div class="page-head">
+    <h1 id="hello">Merhaba</h1>
+    <p class="status-line" id="status" role="status"><span class="loading">Durum yükleniyor…</span></p>
+    <a class="btn btn-primary no-print" id="student-mentor" href="#mentor">
+      <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3Z M19 1Q19 5 23 5Q19 5 19 9Q19 5 15 5Q19 5 19 1Z"/></svg>
+      Yapay zekâ mentörü
+    </a>
+  </div>
+  <div class="actions no-print" id="lesson-actions" hidden>
+    <a class="btn btn-primary" id="lesson-link" href="/ders/#learn">Derse katıl</a>
+  </div>
+  <nav class="tabs" id="stu-tabs" aria-label="Öğrenci bölümleri">
+    <a href="#" data-stab="odevler"><img class="tab-art" data-art="img/nesne-odev.webp" alt="" width="705" height="720" decoding="async"><span>Ödevlerim</span></a>
+    <a href="#sinav" data-stab="sinav"><img class="tab-art" data-art="img/nesne-soru.webp" alt="" width="697" height="720" decoding="async"><span>Soru çöz</span></a>
+    <a href="#deney" data-stab="deney"><img class="tab-art" data-art="img/nesne-deney.webp" alt="" width="610" height="720" decoding="async"><span>Deney yap</span></a>
+    <a href="#diger" data-stab="diger"><img class="tab-art" data-art="img/nesne-kesfet.webp" alt="" width="695" height="720" decoding="async"><span>Diğer</span></a>
+  </nav>
+  <p class="bridge-launch" id="lang-bar" hidden></p>
+  <section class="stage" id="stage" aria-labelledby="stage-h">
+    <h2 id="stage-h" class="visually-hidden">Ödevlerim</h2>
+  </section>
+</main>
+<footer class="quick-help-bar" aria-label="Öğretmenine hızlı mesaj">
+  <div class="wrap quick-help-inner">
+    <button type="button" class="btn btn-primary" data-qh="help"><span data-icon="help"></span>Yardıma ihtiyacım var</button>
+    <button type="button" class="btn btn-quiet" id="qh-toggle" aria-expanded="false" aria-controls="qh-presets" aria-label="Öğretmenine başka bir şey söyle"><span class="qh-long">Başka bir şey söyle</span><span class="qh-short" aria-hidden="true">Mesaj</span></button>
+    <div id="qh-presets" class="qh-presets" hidden>
+      <button type="button" class="btn btn-quiet" data-qh="repeat">Tekrar anlatır mısınız?</button>
+      <button type="button" class="btn btn-quiet" data-qh="slower">Daha yavaş ilerleyebilir miyiz?</button>
+      <button type="button" class="btn btn-quiet" data-qh="didnt_understand">Soruyu anlayamadım</button>
+      <button type="button" class="btn btn-quiet" data-qh="break">Kısa bir mola istiyorum</button>
+      <button type="button" class="btn btn-quiet" data-qh="understood">Anladım, devam edebilirim</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

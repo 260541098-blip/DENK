@@ -1,0 +1,60 @@
+/* Veli sayfası: Ahşap oyuncak dokunuşu + veli bileşen düzeltmeleri.
+   Koyu (html.dark) ve yüksek karşıtlık (html.hc) kendi belirteçlerini korur. */
+
+/* Yüksek karşıtlıkta eski mor book.svg yerine üç bloklu Denk logosu */
+html.hc .veli .brand::before {
+  background-image: url('../img/logo.svg');
+}
+
+/* Ahşap blok yüzeyi (açık tema) */
+@media screen {
+  html:not(.dark):not(.hc) .veli .kid-block {
+    border-radius: 20px;
+    box-shadow: var(--rest);
+  }
+  html:not(.dark):not(.hc) .veli .kid-block .note {
+    border-radius: 14px;
+  }
+  html:not(.dark):not(.hc) .veli .wk-stat {
+    border-radius: 12px;
+  }
+}
+
+/* Evde 10 dakika: sıralı adımlar .plain-list li kuralından etkilenmesin */
+.veli .plain-list .ft-steps {
+  margin: 0;
+  padding-inline-start: 1.5em;
+  display: grid;
+  gap: var(--s2);
+  list-style: decimal;
+}
+.veli .plain-list .ft-steps li {
+  display: list-item;
+  border-top: 0;
+  padding-block: 2px;
+}
+
+/* Haftalık gelişim özeti: kazanım rozetleri (teacher-4.css burada yüklenmez) */
+.veli .pref-chips {
+  list-style: none;
+  margin: var(--s2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.veli .pref-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 4px var(--s3);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--t-sm);
+  border: var(--border-w) solid var(--border);
+}
+html.hc .veli .pref-chips li {
+  background: var(--surface);
+  border-color: var(--border);
+}

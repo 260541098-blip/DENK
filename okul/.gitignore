@@ -1,0 +1,14 @@
+node_modules/
+data/db.json*
+data/media/
+data/tts-cache/
+tts/.venv/
+tts/__pycache__/
+tts/voices/*.onnx
+*.sqlite*
+.env*
+*.key
+*.pem
+.audit/
+
+!tts/voices/tr_TR-dfki-medium.onnx

@@ -1,0 +1,317 @@
+/* Adult reading surfaces. The child's palette stays in their own session. */
+@media screen {
+  html:not(.hc) .school:is(.ogretmen,.veli) {
+    --text:#172d39; --muted:#4d6570; --bg:#f1f5f7; --surface:#fff; --surface-2:#e6eff3;
+    --border:#d1dfe4; --border-strong:#70838d;
+    --action:#00665c; --on-action:white; --action-hover:#034f48; --action-subtle:#dcf3ee;
+    --focus:var(--action); --tag:#fff0ce; --tag-ink:#713f00;
+    --rest:0 1px 3px #25445409; --lift:0 6px 22px #25445415; --press:none;
+    --rail:#173747; --rail-ink:#f1fbfe; --rail-active:#b2f1dc;
+    --paint-blue: #11675e; --paint-green:#126549; --paint-red:#ac4027;
+  }
+  html:not(.hc) body.school.veli {
+    --action:#983c20; --action-hover:#78341d; --action-subtle:#fce5d6;
+    --text:#3b2d31; --muted:#6c5853; --bg:#faf6f2; --surface-2:#f2ece7;
+    --border:#e5d9cf; --border-strong:#90766a;
+    --rail:#593640; --rail-ink:#fff9ef; --rail-active:#ffd8ae;
+    --success:#23644a;
+  }
+  html.dark:not(.hc) .school.ogretmen {
+    --bg:#0f1c24; --surface:#192d39; --surface-2:#243d4b; --border:#375463;
+    --border-strong:#89acba; --text:#f4faff; --muted:#bbced8; --action:#8de3c9;
+    --action-hover:#b8f7e4; --on-action:#112f31; --action-subtle:#164844; --rail:#102733;
+  }
+  html.dark:not(.hc) .school.veli {
+    --bg:#1f1a20; --surface:#30272e; --surface-2:#40343d; --border:#594651;
+    --border-strong:#c4a59c; --text:#fff8f4; --muted:#dac6bf; --action:#ffbb96;
+    --action-hover:#ffd2b8; --on-action:#341f20; --action-subtle:#5e342a; --rail:#402732;
+  }
+  .school:is(.ogretmen,.veli) {
+    --r:12px; --r-sm:8px; --t-base:1rem; --t-sm:.9375rem; --t-lg:1.18rem;
+    overflow-wrap:anywhere;
+  }
+  .school .role-mark {
+    color:var(--muted);border-inline-start:1px solid var(--border-strong);
+    padding-inline-start:.8rem;margin-inline-start:.3rem;
+    font-size:.96rem;font-weight:500;letter-spacing:0;
+  }
+  .school .topbar .wrap {gap:.42rem;min-height:65px}
+  .school .topbar .btn {font-size:.91rem;padding-inline:.78rem}
+  .school:is(.veli,.ogretmen) .btn {border-radius:9px;box-shadow:none;line-height:1.38;min-width:0;white-space:normal}
+  .school:is(.veli,.ogretmen) #main .page-head h1::before {display:none}
+  .school:is(.veli,.ogretmen) #main .page-head h1{font-size:clamp(1.45rem,2.15vw,1.88rem);letter-spacing:-.026em}
+  .school:is(.veli,.ogretmen) #main .page-head {
+    margin:0 0 1.15rem;padding:0 0 1.15rem;gap:.85rem;
+    border-bottom:1px solid var(--border);border-radius:0;
+  }
+  .school .page-head .actions {gap:.5rem}
+  .school:is(.veli,.ogretmen) .page-head .btn{padding:.55rem .95rem;font-size:.94rem}
+  .school .btn.mini-route,.school .family-menu button[data-equal] {
+    background:transparent;color:var(--text);font-weight:500;
+  }
+  .school .btn.mini-route svg{flex:none}
+  .school .btn.mini-route:hover,.school .family-menu button[data-equal]:hover {background:var(--action-subtle);color:var(--action)}
+  .school .family-menu button,.school.ogretmen nav.tabs a {font-size:.96rem;gap:.7rem;border-radius:.56rem}
+  .school .tabs .count-badge,.school .family-menu .count-badge {font-size:.875rem;min-width:1.55rem;height:1.55rem;line-height:1;border-radius:.44rem;display:inline-flex;align-items:center;justify-content:center}
+  .school .tabs .count-badge.zero {display:none}
+  .school.ogretmen #lesson-flow:not([open]){padding:0 0 .72rem;margin:0 0 .68rem;border-bottom:1px solid var(--border);border-radius:0}
+  .school.ogretmen #lesson-flow summary {min-height:38px;gap:.75rem;align-items:center;flex-wrap:wrap}
+  .school.ogretmen #lesson-flow progress {accent-color:var(--action)}
+  .school.ogretmen #main #sec-sinif .eq-row{display:flex;flex-wrap:wrap;justify-content:start;gap:.5rem;margin-bottom:.85rem}
+  .school.ogretmen #sec-sinif #sinif-h{margin:0 auto 0 0}
+  .school.ogretmen #sec-sinif .eq-row .btn{border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.92rem;min-height:44px;padding:.55rem .75rem;font-weight:500}
+  .school.ogretmen #sec-sinif .eq-row .btn:hover{border-color:var(--action);background:var(--action-subtle);color:var(--action)}
+  .school.ogretmen .class-snapshot,.school.ogretmen #sinif-box>table{border-radius:14px}
+  .school.ogretmen .class-snapshot strong{letter-spacing:-.045em}
+  .school.ogretmen #sinif-box .view-toggle{padding:4px;gap:4px}
+  .school.ogretmen #sinif-box .view-toggle button{border-radius:8px;min-height:42px}
+  html:not(.hc) body.school.ogretmen #main nav.tabs{background:var(--rail);border:0;border-radius:15px;padding:.7rem;gap:.25rem}
+  html:not(.hc) .school.ogretmen #main nav.tabs :is(a,[data-tools]){color:var(--rail-ink);background:transparent;font-weight:500;min-height:48px}
+  html:not(.hc) .school.ogretmen #main nav.tabs [data-tools]{border-color:#ffffff40;margin-top:.35rem}
+  html:not(.hc) .school.ogretmen #main nav.tabs :is(a,[data-tools]):hover{background:#ffffff17}
+  html:not(.hc) .school.ogretmen #main nav.tabs a[aria-current=page]{background:var(--rail-active);color:#113b36;font-weight:600}
+  html:not(.hc) .school.ogretmen #main nav.tabs :focus-visible{outline:3px solid #ffdc88!important;outline-offset:1px}
+  .school.veli .family-menu{border-radius:14px}
+  .school.veli .family-menu button[data-equal]{border-top:1px solid var(--border);border-radius:0;padding-block-start:.85rem;margin-top:.45rem}
+  .school.veli .family-menu button[aria-pressed=true]{border-inline-start:4px solid var(--action)}
+  html:not(.hc) .school.veli .kid .kid-head{
+    color:var(--rail-ink);background:var(--rail);border:0;border-radius:14px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.5rem .75rem;
+  }
+  html:not(.hc) .school.veli .kid-head :is(h2,.muted,.result-line){color:inherit;margin:0}
+  html:not(.hc) .school.veli .kid-head .muted{font-size:.91rem;color:var(--rail-active)}
+  html:not(.hc) .school.veli .kid-head .result-line{grid-column:1/-1}
+  html:not(.hc) .school.veli .kid-head progress{grid-column:1/-1;accent-color:var(--rail-active);height:.6rem;background:#ffffff3a}
+  html:not(.hc) .school.veli .kid-head progress::-webkit-progress-bar{background:transparent}
+  html:not(.hc) .school.veli .kid-head progress::-webkit-progress-value{background:var(--rail-active)}
+  .school.veli #main .family-content>.kid-block{border-radius:14px;box-shadow:none}
+  .school.veli #main .note{padding:.88rem 0;margin:0}
+  .school.veli #main .note:last-child{padding-bottom:0}
+  .school.veli #main .note.is-new{border-top:2px solid var(--action)}
+  .school.veli #main .note p:not(.note-meta){font-size:1.04rem;line-height:var(--lh)}
+  .school.veli #main .reply-history{margin:.64rem 0}
+  .school.veli #main .reply-history summary,.school.veli #main .reply-box summary{font-size:.97rem;min-height:44px;padding-block:.62rem}
+  .school.veli .reply-history[open]{display:block;width:100%}
+  .school.veli .kid .kid-head,.school .family-menu,.school .family-content,.school .kid,.school .page-head,.school .class-heading,.school .class-state,.school .tab-sec>*,.school #main .actions,.school #main .eq-row{min-width:0}
+  html.hc .school button[aria-pressed=true]{outline:2px solid var(--text);outline-offset:-3px}
+  .school .topbar .btn:focus-visible,.school #main :is(button,a,summary):focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+  @media(min-width:761px){
+    body.school.ogretmen #main{width:min(94%,1300px);margin-inline:auto;grid-template-columns:clamp(218px,19vw,254px) minmax(0,1fr);column-gap:clamp(1rem,2vw,2rem)}
+    body.school.ogretmen #main .page-head .actions{margin-left:auto}
+    body.school.ogretmen #main nav.tabs{position:static;max-height:none}
+    .school.ogretmen .class-heading {gap:1.1rem}
+    .school.ogretmen .class-state{gap:.8rem}
+    body.school.veli #main,body.school.veli .topbar .wrap{width:min(94%,1160px)}
+  }
+  @media(max-width:1100px) {
+    .school .role-mark{display:none}
+    .school.ogretmen #sec-sinif #sinif-h{width:100%}
+  }
+  @media(max-width:760px){
+    .school:is(.ogretmen,.veli) #main{padding-top:1rem}
+    .school:is(.ogretmen,.veli) .topbar .wrap{gap:.25rem;min-height:56px}
+    .school .topbar .btn{min-height:44px;min-width:42px;padding-inline:.5rem}
+    .school.ogretmen #main .page-head .actions,.school.veli #main .page-head .actions,.school.ogretmen #main #sec-sinif .eq-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:.5rem}
+    .school.ogretmen #main:not(.has-lesson).away .page-head .actions{display:none}
+    .school.ogretmen #main .page-head .teacher-more{grid-column:auto}
+    .school.ogretmen #main .teacher-more[open]>div{width:min(90vw,18rem);left:0;right:auto}
+    .school.ogretmen #main #sec-sinif #sinif-h{grid-column:1/-1}
+    .school:is(.ogretmen,.veli) #main .page-head .actions .btn,
+    .school.ogretmen #sec-sinif .eq-row .btn{font-size:.9rem;padding:.45rem;min-height:44px;height:100%}
+    .school.ogretmen #sinif-box .view-toggle{display:flex;flex-wrap:wrap}
+    .school.ogretmen #sinif-box .view-toggle button{flex:auto;padding:.35rem}
+    .school.ogretmen main #sinif-box .class-snapshot>*{padding-inline:.25rem}
+    .school.ogretmen #main .class-snapshot strong{font-size:1.55rem}
+    .school.ogretmen #main .class-snapshot span{font-size:.92rem}
+    .school.veli .family-menu button{justify-content:flex-start;gap:.5rem;font-size:.9rem;min-width:0;padding:.5rem}
+    .school.veli .family-menu button[data-equal]{border:0;margin:0;padding:.5rem;border-radius:.56rem}
+    .school.veli #main .kid .kid-head{padding:.95rem 1.15rem}
+    .school.veli #main .kid-head .result-line br{display:none}
+    .school.veli #main .kid-head .result-line strong+br+strong{margin-inline-start:1rem}
+    .school.ogretmen #main .lesson-flow summary{white-space:normal}
+  }
+  @media(max-width:24rem){
+    .school.veli .family-menu button{gap:.3rem;padding:.4rem}
+    .school.veli .family-menu button>svg{display:none}
+    .school.ogretmen #sec-sinif .eq-row .btn svg{display:none}
+    .school.ogretmen #main .class-state{flex-wrap:wrap}
+  }
+  @media(max-width:520px){
+    html:is([data-text="3"],[data-text="4"],.spacing) .school #main :is(.family-menu,.mt-sum,.weekly-grid,.sum-cols,.class-snapshot){grid-template-columns:100%}
+    html:is([data-text="3"],[data-text="4"],.spacing) .school.ogretmen #main #sec-sinif .eq-row,
+    html:is([data-text="3"],[data-text="4"],.spacing) .school:is(.veli,.ogretmen) #main .page-head .actions{grid-template-columns:100%}
+    html:is([data-text="3"],[data-text="4"],.spacing) .school.veli #main .kid .kid-head{grid-template-columns:100%}
+  }
+}
+@media screen{
+  .school.veli .topbar .wrap{max-width:1100px!important}
+  .school.veli .kid .kid-head progress{border-radius:6px;overflow:hidden}
+  .school.veli #main .kid-block .note-list li.note{border-radius:0}
+  .school.veli .family-menu button[data-tools]{color:var(--text)}
+  .school.veli #main .actions .btn-primary{grid-column:auto}
+  .school:is(.veli,.ogretmen) .topbar .wrap{flex-wrap:wrap}
+  @media(max-width:760px){
+    .school.veli .family-menu button[data-equal]{background:transparent;color:var(--text)}
+    .school .btn.mini-route svg:only-child{display:inline-block}
+    html:is([data-text="3"],[data-text="4"],.spacing) .school.veli #main .kid-head .result-line br{display:block}
+    html:is([data-text="3"],[data-text="4"],.spacing) .school.veli #main .kid-head .result-line strong+br+strong{margin-inline-start:0}
+  }
+}
+@media screen {
+  .school.ogretmen #destek-box .sg-card {grid-template-columns:minmax(0,1fr)}
+  .school.ogretmen #destek-box .sg-card :is(.item-head,.field,.sg-intv-preview,.q-details,.input,fieldset,.sg-meta,.sg-students,.sg-actions,.sg-chip,.sg-conf,.sg-evidence,.sg-uncertainty){min-width:0;max-width:100%;white-space:normal}
+  .school.ogretmen #destek-box .sg-card :is(textarea,.input){width:100%}
+  .school.ogretmen #destek-box .sg-card textarea{white-space:pre-wrap}
+  .school.ogretmen #destek-box .sg-card .sg-actions button{max-width:100%}
+  @media(min-width:760px){
+    .school.ogretmen #sinif-box:has(.extra-cols input:not(:checked))>table{display:table;table-layout:fixed;width:100%}
+    .school.ogretmen #sinif-box:has(.extra-cols input:not(:checked))>table :is(th,td){padding:.75rem .58rem}
+    .school.ogretmen #sinif-box:has(.extra-cols input:not(:checked))>table .num{width:19%}
+    .school.ogretmen #sinif-box:has(.extra-cols input:not(:checked))>table tbody td:first-child{width:auto}
+    .school.ogretmen #sinif-box:has(.extra-cols input:checked)>table tbody td:first-child{width:auto}
+  }
+  @media(max-width:759px){
+    .school.ogretmen #sinif-box:has(.extra-cols input:not(:checked))>table .num{width:100%}
+    .school.ogretmen #sinif-box>.data-table td.first{display:block}
+    .school.ogretmen .dev-table td,.school.ogretmen .dev-table tr{min-width:0}
+    .school.ogretmen .dev-table td .st{white-space:normal}
+  }
+  @media(max-width:420px){
+    .school.ogretmen #mentor-box .mt-sum{grid-template-columns:100%;gap:.4rem}
+    .school.ogretmen #mentor-box .mt-sum li{display:flex;gap:.7rem;align-items:center;padding:.64rem .9rem;border-radius:9px}
+    .school.ogretmen #mentor-box .mt-sum li strong{font-size:1.4rem}
+    .school.ogretmen #destek-box .sg-card{padding-inline:.8rem}
+    .school.ogretmen .topbar #logout{font-size:0;gap:0;min-width:42px}
+    .school.ogretmen .topbar #logout svg{width:20px;height:20px}
+    .school.ogretmen .topbar .wrap .brand{font-size:1.08rem}
+    .school.ogretmen .topbar .wrap .btn:not(#cast-demo){min-width:38px;padding-inline:5px}
+  }
+}
+@media screen {
+  .school.ogretmen #destek-box .sg-evidence,
+  .school.ogretmen #destek-box .hyp-list{grid-template-columns:minmax(0,1fr)}
+  .school.ogretmen #destek-box .hyp-row{grid-template-columns:minmax(0,1.4fr) minmax(48px,2fr) auto}
+  .school.ogretmen .topbar #logout svg{flex:none}
+  @media(max-width:520px){
+    .school.ogretmen #destek-box .hyp-row{grid-template-columns:minmax(0,1fr) auto;gap:4px .8rem}
+    .school.ogretmen .hyp-track{grid-column:1/-1;grid-row:2}
+    .school.ogretmen #destek-box .hyp-list{gap:1rem}
+    .school.ogretmen .sg-card .sg-actions button{width:100%}
+  }
+}
+
+/* Parent screens retain the entrance palette without importing the child's artwork. */
+@media screen {
+ html:root:not(.hc) body.school.veli[data-parent-palette] {
+   --text:var(--family-ink); --muted:var(--family-sub);
+   --action:var(--family-accent); --on-action:var(--family-on);
+   --action-hover:color-mix(in srgb,var(--action) 82%,var(--text));
+   --surface:color-mix(in srgb,var(--family-card) 45%,white);
+   --bg:color-mix(in srgb,var(--family-start) 45%,white);
+   --surface-2:color-mix(in srgb,var(--surface) 60%,var(--family-start));
+   --border:color-mix(in srgb,var(--text) 20%,var(--surface));
+   --border-strong:color-mix(in srgb,var(--text) 60%,var(--surface));
+   --action-subtle:color-mix(in srgb,var(--action) 11%,var(--surface));
+   --rail:color-mix(in srgb,var(--family-ink) 75%,var(--action));
+   --rail-ink:white; --rail-active:color-mix(in srgb,var(--family-start) 45%,white);
+   --focus:var(--action); --focus-halo:var(--surface);
+   background:linear-gradient(150deg,var(--bg),color-mix(in srgb,var(--bg) 55%,var(--family-end))) fixed;
+   color:var(--text);min-height:100vh;
+ }
+ html:root:not(.hc) body.school.veli[data-parent-palette][data-parent-night] {
+   color-scheme:dark;--surface:var(--family-card);--bg:var(--family-start);
+   --rail:color-mix(in srgb,var(--family-card) 80%,black);--rail-active:var(--action);
+   --success:#9bf2ce;--success-subtle:#123f32;--warning:#ffe29e;--warning-subtle:#54371a;
+   --danger:#ffc3c9;--danger-subtle:#582033;--tag:#493718;--tag-ink:#ffe8af;
+ }
+ html:root:not(.hc) body.school.veli[data-parent-palette] :is(.family-content>.kid-block,.topbar,.family-menu,dialog) {
+   background-color:var(--surface);color:var(--text);
+ }
+ html:root:not(.hc) body.school.veli[data-parent-palette] .btn-primary {
+   color:var(--on-action);background:var(--action);
+ }
+ html:root:not(.hc) body.school.veli[data-parent-palette] .btn-primary:hover {background:var(--action-hover)}
+}
+
+/* Veli takip ekranı. Kişisel palet, ekran genişliği ve yüksek karşıtlık birlikte uygulanır. */
+@media screen {
+ body.school.veli .parent-color{position:relative;display:flex;align-items:center;max-width:12rem}
+ .veli .parent-color svg{position:absolute;inset-inline-start:12px;pointer-events:none;color:var(--action)}
+ .veli #parent-color{background:var(--surface);color:var(--text);font:inherit;font-size:.92rem;min-height:44px;border:1px solid var(--border);border-radius:14px;padding-inline:2.3rem .6rem;max-width:100%;cursor:pointer}
+ body.school.veli #main .page-head{border:0;margin:0 0 1rem;padding:0;align-items:center}
+ body.school.veli #main .actions .btn{border-radius:14px;min-height:44px}
+ body.school.veli #main .kid{display:grid;grid-template-columns:minmax(228px,25%) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:1.15rem 1.35rem;align-items:start;background:transparent}
+ body.school.veli #main .kid .kid-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 2.6rem;position:relative;overflow:hidden;padding:1.45rem 2rem;min-height:148px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:24px}
+ html:not(.hc) body.school.veli #main .kid .kid-head{background:linear-gradient(115deg,var(--surface),var(--surface-2) 65%,var(--family-start));border-color:color-mix(in srgb,var(--action) 14%,var(--surface))}
+ #main .family-name{display:flex;align-items:center;gap:1rem;flex:1 1 180px;min-width:0}
+ #main .family-name h2{font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.25;letter-spacing:-.02em;margin:0}
+ body.school.veli #main .family-name .muted{margin:.35rem 0 0;color:var(--muted)}
+ .family-initial{display:grid;place-items:center;flex:none;background:var(--action);color:var(--on-action);font-size:1.35rem;font-weight:600;border-radius:50%;width:3.8rem;height:3.8rem;box-shadow:0 0 0 5px var(--surface)}
+ #main .family-totals{display:flex;flex:1.35 1 320px;flex-wrap:wrap;gap:1.4rem}
+ .family-total{flex:1 1 125px;display:grid;grid-template-columns:1fr auto;align-items:center;font-size:.93rem;gap:.45rem}
+ .family-total bdi{font-weight:650}
+ body.school.veli #main .kid-head .family-total progress{width:100%;margin:0;border-radius:20px;border:none;background:var(--border);accent-color:var(--action);height:.55rem}
+ body.school.veli #main .family-total progress::-webkit-progress-value{background:var(--action);border-radius:20px}
+ .family-art{flex:none;margin-block:-1.1rem;width:clamp(120px,15vw,186px);height:auto}
+ .hc .family-art, .veli:has(.family-art) .family-art[hidden]{display:none}
+ body.school.veli #main .family-menu,body.school.veli #main .family-extras{grid-column:1;display:grid;grid-template-columns:minmax(0,1fr);background:var(--surface);border:1px solid var(--border);margin:0;padding:.65rem;border-radius:20px;gap:.25rem}
+ body.school.veli #main :is(.family-menu,.family-extras) button{min-width:0;min-height:46px;display:flex;justify-content:flex-start;gap:.68rem;align-items:center;border:0;background:transparent;text-align:start;font:inherit;font-size:.93rem;font-weight:500;padding:.65rem .78rem;border-radius:13px;cursor:pointer;color:var(--text);box-shadow:none}
+ body.school.veli #main .family-extras button{font-size:.91rem;color:var(--action)}
+ body.school.veli #main :is(.family-extras,.family-menu) button:hover{background:var(--action-subtle)}
+ body.school.veli #main .family-menu button[aria-pressed=true]{background:var(--action);color:var(--on-action)}
+ .veli .family-extras svg,.veli .family-menu svg{flex:none}
+ body.school.veli #main .family-content{grid-area:2/2/4/3;min-width:0}
+ body.school.veli #main .family-content>.kid-block{padding:clamp(1rem,2vw,1.55rem);border-radius:20px;margin:0 0 1.12rem;border:1px solid var(--border)}
+ body.school.veli #main .family-content>.kid-block>h3{font-size:1.21rem;display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:0 0 1.05rem}
+ .veli .week-panel .dev-code{margin-inline-start:auto;font-size:.9rem;color:var(--muted);font-weight:450}
+ .veli #main .weekly-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:.72rem}
+ .veli #main .wk-stat{grid-template-columns:auto 1fr;gap:.68rem;align-items:center;border-radius:16px;background:var(--surface-2);border:0;padding:1rem .85rem}
+ .veli #main .wk-stat strong{font-size:1.75rem;color:var(--text)}
+ .veli #main .wk-icon{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:11px;color:var(--action);background:var(--surface)}
+ html:not(.hc) .veli #main .wk-stat:nth-child(2) .wk-icon{color:#7245a8;background:#eee5ff}
+ html:not(.hc) .veli #main .wk-stat:nth-child(3) .wk-icon{color:#176344;background:#c9f4df}
+ html:not(.hc) .veli #main .wk-stat:nth-child(4) .wk-icon{color:#914524;background:#ffe4bd}
+ .veli #main .wk-stat span:last-child{grid-column:1/-1;font-size:.91rem;line-height:1.35;color:var(--text)}
+ .veli #main .family-outcomes summary{margin-top:.55rem;min-height:44px;padding:.7rem 0 .45rem;color:var(--action);cursor:pointer;font-weight:550}
+ .veli #main .sum-cols>div{background:var(--surface-2);border:none;padding:1rem;border-radius:16px}
+ .veli #main .sum-cols h4{color:var(--text)}
+ .veli #main .sum-note{margin-bottom:0}
+ .veli #main .kid-block .jr-steps{gap:.5rem}
+ .veli #main .kid-block .jr-steps li{font-size:.94rem}
+ .hc .veli #main .family-menu button[aria-pressed=true]{text-decoration:underline;outline:2px solid currentColor;outline-offset:-5px}
+ @media(max-width:990px){
+   .veli .family-art{display:none}
+   .veli #main .weekly-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ }
+ @media(max-width:800px){
+   body.school.veli #main .kid{grid-template-columns:100%;grid-template-rows:auto;gap:.9rem}
+   body.school.veli #main .family-content{grid-area:auto}
+   body.school.veli #main .family-extras{grid-row:4;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}
+   body.school.veli #main .family-menu{grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));padding:.48rem}
+   body.school.veli #main .family-menu button{padding:.38rem .5rem;font-size:.86rem;gap:.4rem;justify-content:center}
+   body.school.veli #main .family-menu button:last-child{grid-column:auto}
+   body.school.veli #main .kid .kid-head{padding:1.12rem 1.35rem;gap:1.1rem}
+   .veli .family-totals{gap:.85rem}
+   .veli .family-initial{height:3.1rem;width:3.1rem;font-size:1.12rem}
+   .veli #main .weekly-grid{gap:.55rem}
+   body.school.veli #main .family-content>.kid-block{margin-bottom:.9rem}
+ }
+ @media(max-width:650px){
+   .veli #parent-color{width:44px;appearance:none;color:transparent;padding:0}
+   .veli #parent-color option{color:var(--text)}
+   body.school.veli #main .page-head{gap:.7rem}
+   body.school.veli #main .page-head .actions{margin:0}
+   body.school.veli #main .page-head .actions .btn{padding-inline:.4rem;font-size:.87rem}
+   .veli #main .wk-stat{padding:.7rem;gap:.5rem}
+   .veli #main .family-totals{gap:.8rem}
+   .veli #main .family-total{font-size:.85rem;flex-basis:105px}
+   .veli #main .family-content .sum-cols{grid-template-columns:1fr}
+ }
+ @media(max-width:470px){
+   body.school.veli #main .family-menu button{justify-content:flex-start}
+   body.school.veli #main .family-menu button:last-child{grid-column:1/-1}
+ }
+ @media(max-width:550px){
+   html:is(.spacing,[data-text="3"],[data-text="4"]) body.school.veli #main :is(.weekly-grid,.family-menu){grid-template-columns:1fr}
+ }
+}

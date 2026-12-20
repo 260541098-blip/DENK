@@ -1,0 +1,32 @@
+#theme-toggle {
+  display:inline-grid;place-items:center;flex:none;width:42px;height:42px;padding:0;
+  border-radius:50%;cursor:pointer;color:var(--action,#344586);
+  background:var(--surface,#fff);border:1px solid var(--border,#ced7ed);
+}
+#theme-toggle:hover {border-color:currentColor}
+#theme-toggle:focus-visible {outline:3px solid currentColor;outline-offset:2px}
+html:not(.dark) #theme-toggle .sun, html.dark #theme-toggle .moon {display:none}
+html.dark:not(.hc) #theme-toggle {color:#ffd377;background:#262e46;border-color:#495574}
+html.dark:not(.hc) .school {
+  --bg:#0e1424;--surface:#182136;--surface-2:#222e48;--border:#364461;
+  --text:#f2f5ff;--muted:#b7c3de;--action:#b4b7ff;--action-hover:#d1d3ff;
+  --on-action:#131939;--action-subtle:#303962;--focus:#c4c6ff;--success:#7be0be;
+}
+@media(max-width:650px){
+  #theme-toggle{width:36px;height:36px}
+  .school .topbar #a11y-open{font-size:0;gap:0;padding:6px;min-width:36px}
+  .school .topbar #a11y-open svg{width:21px;height:21px}
+}
+@media print {#theme-toggle{display:none}}
+html:not(.dark):has(.simsek){color-scheme:light}
+html:not(.dark) .simsek {background:#f6f8ff;color:#172647}
+html:not(.dark) .simsek :is(header,section,form){background:white;border-color:#d4ddf1}
+html:not(.dark) .simsek :is(header a,header button,h2,.speech,.speech button,#log small){color:#354b7c}
+html:not(.dark) .simsek :is(#menu button,summary,#again,p:not(.me),header button[aria-pressed=true]){
+  background:#eef3ff;border-color:#d2ddf6;color:#23396a
+}
+html:not(.dark) .simsek textarea::placeholder{color:#566786}
+html:not(.dark) .simsek #edit{background:#101727;color:white}
+html:not(.dark) .simsek :is(#edit,dialog) h2{color:#c0d1ff}
+html:not(.dark) .simsek :focus-visible{outline-color:#5254d1}
+@media(max-width:420px){.simsek header button{padding:7px 4px;font-size:11px}.simsek header{gap:4px;padding:0 5px}}

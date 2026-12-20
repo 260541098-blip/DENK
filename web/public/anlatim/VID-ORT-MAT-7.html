@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denklem Bir Terazidir: Birinci Dereceden Denklem Çözme</title>
+<style>
+:root{--bg:#fbf7ef;--ink:#1d2a44;--muted:#5b6478;--accent:#2457c5;--ok:#1f7a3a;--bad:#b3261e;--card:#fff;--line:#d9d2c3}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:14px 20px 4px;max-width:1000px;margin:auto}
+h1{font-size:1.35rem;margin:0 0 2px}
+.meta{color:var(--muted);font-size:.9rem}
+main{max-width:1000px;margin:auto;padding:8px 20px 30px}
+.sahne-kutu{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+svg.sahne{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.sahne-kutu{display:flex;flex-direction:column}.ekran-yazisi{order:-1;position:relative;z-index:2;background:#2a2118;color:#fff;padding:8px 16px;font-weight:700;font-size:clamp(.95rem,2.2vw,1.25rem);text-align:center;min-height:2.3em}
+.altyazi{min-height:3.4em;margin-top:10px;background:#111;color:#fff;border-radius:10px;padding:10px 14px;font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.4;text-align:center}
+.altyazi[hidden]{display:none}
+.betimleme{margin-top:8px;padding:8px 12px;border-left:4px solid var(--accent);background:#eef3ff;font-size:.95rem}
+.betimleme[hidden]{display:none}
+.kontroller{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:#f0ece2}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ilerleme{flex:1 1 160px;height:10px;background:#e7e1d4;border-radius:99px;overflow:hidden;min-width:120px}
+.ilerleme>div{height:100%;width:0;background:var(--accent);transition:width .4s}
+.sayac{color:var(--muted);font-size:.9rem;min-width:7em}
+.uyari{font-size:.85rem;color:var(--muted);margin-top:10px}
+.baslat{position:absolute;inset:0;z-index:1;padding-top:3.2em;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(251,247,239,.94);gap:10px;text-align:center;padding:20px}
+.baslat button{font-size:1.3rem;padding:12px 26px;background:var(--ink);color:#fff}
+.quiz{margin-top:16px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 18px}
+.quiz h2{font-size:1.1rem;margin:0 0 8px}
+.quiz .soru{margin:12px 0 4px;font-weight:600}
+.quiz .secenek{display:block;width:100%;text-align:left;margin:6px 0}
+.quiz .secenek.dogru{border-color:var(--ok);background:#e6f4ea}
+.quiz .secenek.yanlis{border-color:var(--bad);background:#fbe9e7}
+.geri{margin-top:6px;font-size:.95rem}
+/* animasyonlar */
+.a{animation-duration:.9s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.fade{animation-name:fade}.pop{animation-name:pop;transform-box:fill-box;transform-origin:center}
+.up{animation-name:up}.drop{animation-name:drop}.left{animation-name:left}
+.uc{animation-name:uc}.solgun{animation-name:solgun}.sisir{animation-name:sisir;transform-box:fill-box;transform-origin:center bottom}
+.don{animation:don 16s linear infinite;transform-box:view-box}
+.terdon{animation:terdon 16s linear infinite;transform-box:fill-box;transform-origin:center}
+.yavasdon{animation:don 40s linear infinite;transform-box:view-box}
+.dol{animation:dol 3s linear both;transform-box:fill-box;transform-origin:left center}
+.yayil{animation-name:yayil;animation-duration:3s}
+.ak{animation-name:ak;animation-duration:2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-220px)}to{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+@keyframes uc{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-200px)}}
+@keyframes solgun{from{opacity:1}to{opacity:.18}}
+@keyframes sisir{from{transform:scale(.35)}to{transform:scale(1)}}
+@keyframes don{to{transform:rotate(-360deg)}}
+@keyframes terdon{to{transform:rotate(360deg)}}
+@keyframes dol{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes yayil{from{opacity:0;transform:translate(0,0)}to{opacity:1}}
+@keyframes ak{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+.hareket-az .a,.hareket-az .don,.hareket-az .terdon,.hareket-az .yavasdon,.hareket-az .dol{animation:none!important}
+.hareket-az .uc{opacity:0}.hareket-az .solgun{opacity:.18}
+@media (prefers-reduced-motion:reduce){.a,.don,.terdon,.yavasdon,.dol{animation:none!important}.uc{opacity:0}.solgun{opacity:.18}}
+.gorunmez{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<script src="/js/a11y-boot.js"></script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<header>
+<h1 id="baslik"></h1>
+<div class="meta" id="meta"></div>
+</header>
+<main>
+<div class="sahne-kutu" id="kutu">
+ <svg class="sahne" id="sahne" viewBox="0 0 800 450" role="img" aria-labelledby="sahne-betim"><title id="sahne-betim"></title></svg>
+ <div class="ekran-yazisi" id="ekranYazisi" aria-hidden="true"></div>
+ <div class="baslat" id="baslatKatman">
+  <p style="margin:0;font-size:1.1rem">Seslendirmeli animasyonlu konu anlatımı</p>
+  <button id="baslatBtn">▶ Başlat</button>
+ </div>
+</div>
+<div class="uyari" id="sesUyari" role="status"></div>
+<div class="altyazi" id="altyazi" aria-live="off"></div>
+<div class="betimleme" id="betimleme" hidden></div>
+<div class="kontroller" role="toolbar" aria-label="Oynatma kontrolleri">
+ <button id="geriBtn" aria-label="Önceki sahne">⏮ Önceki</button>
+ <button id="oynatBtn" aria-label="Oynat">▶ Oynat</button>
+ <button id="ileriBtn" aria-label="Sonraki sahne">Sonraki ⏭</button>
+ <div class="ilerleme" aria-hidden="true"><div id="cubuk"></div></div>
+ <span class="sayac" id="sayac" aria-live="polite"></span>
+</div>
+<div class="kontroller">
+ <button id="sesBtn" aria-pressed="true">🔊 Seslendirme</button>
+ <button id="altyaziBtn" aria-pressed="true">💬 Altyazı</button>
+ <button id="betimBtn" aria-pressed="false">👁 Sesli betimleme</button>
+ <button id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+</div>
+<section class="quiz" id="quiz" hidden aria-labelledby="quizBaslik">
+ <h2 id="quizBaslik">Kendini dene</h2>
+ <div id="quizIcerik"></div>
+</section>
+<p class="uyari">Kazanımlar: <span id="kazanimlar"></span><br>Bu anlatım yapay zekâ tarafından hazırlanmıştır; sınıfta kullanmadan önce öğretmen tarafından gözden geçirilmelidir. Klavye: Boşluk = oynat/duraklat, ← → = sahne değiştir.</p>
+</main>
+<script>
+const VERI = {"video_basligi": "Denklem Bir Terazidir: Birinci Dereceden Denklem Çözme", "ders": "Matematik", "sinif": "7", "tema_veya_unite": "2. Tema: İŞLEMLERLE CEBİRSEL DÜŞÜNME VE DEĞİŞİMLER", "kazanimlar": [{"kod": "MAT.7.2.2.", "metin": "Birinci dereceden bir bilinmeyenli denklem ve birinci dereceden bir bilinmeyenli eşitsizlik içeren gerçek yaşam problemlerini çözebilme"}], "kontrol_sorulari": [{"tip": "coktan_secmeli", "zorluk": "orta", "soru": "2x + 5 = 17 denkleminde x kaçtır?", "secenekler": ["11", "6", "7", "12"], "dogru_secenek_indeksi": 1, "dogru_cevap": "6", "aciklama": "2x = 12, x = 6.", "soru_bankasi_id": "ORT-MAT-7-04"}, {"tip": "coktan_secmeli", "soru": "3x − 4 = 11 denkleminde x kaçtır?", "secenekler": ["5", "7", "3", "15"], "dogru_secenek_indeksi": 0, "aciklama": "İki tarafa 4 eklenir: 3x = 15; iki taraf 3'e bölünür: x = 5.", "kaynak": "senaryoya_ozel"}], "sahneler": [{"ekran_yazisi": "2 defter + 5 TL = 17 TL", "sesli_betimleme": "Kasada iki defter ve bir silgi var. Fişte toplam on yedi lira yazıyor; defterin fiyatı soru işaretiyle gösteriliyor.", "altyazi": ["Elif iki aynı defter ve beş liralık bir silgi aldı; toplam on yedi lira ödedi.", "Bir defter kaç lira?", "Bunu bir denklemle bulabiliriz."]}, {"ekran_yazisi": "2x + 5 = 17", "sesli_betimleme": "Defterler x yazılı kutulara dönüşüyor; ekranda iki x artı beş eşittir on yedi denklemi yazıyor.", "altyazi": ["Bir defterin fiyatına x diyelim.", "İki defter iki x eder.", "Silgiyle birlikte iki x artı beş, on yediye eşittir."]}, {"ekran_yazisi": "Eşitlik = Denge", "sesli_betimleme": "Dengede bir terazinin sol kefesinde iki x kutusu ve beş birim ağırlık, sağ kefesinde on yedi birim ağırlık var.", "altyazi": ["Denklemi bir terazi gibi düşünelim.", "Eşittir işareti, terazinin dengede olduğunu söyler.", "Dengeyi bozmamak için iki kefeye de her zaman aynı işlemi yapmalıyız."]}, {"ekran_yazisi": "2x + 5 − 5 = 17 − 5  →  2x = 12", "sesli_betimleme": "İki kefeden de beşer ağırlık kaldırılıyor; terazi dengede kalıyor. Ekranda iki x eşittir on iki yazıyor.", "altyazi": ["Sol kefedeki beşten kurtulmak için iki kefeden de beş birim alalım.", "Terazi hâlâ dengede.", "Artık iki x, on ikiye eşit."]}, {"ekran_yazisi": "x = 6", "sesli_betimleme": "Kefelerdeki miktarlar ikiye bölünüyor; bir x kutusu altı birim ağırlıkla dengede kalıyor.", "altyazi": ["İki x on ikiye eşitse, bir x on ikinin yarısına eşittir.", "İki tarafı da ikiye bölelim: x eşittir altı.", "Bir defter altı liraymış."]}, {"ekran_yazisi": "2 · 6 + 5 = 17 ✓ (doğru)", "sesli_betimleme": "x yerine altı yazılıyor; işlem on yediyi veriyor ve yanında doğru yazısı beliriyor.", "altyazi": ["Cevabımızı kontrol edelim.", "İki çarpı altı on iki, artı beş on yedi.", "Doğru!"]}, {"ekran_yazisi": "Kur · Dengele · Kontrol et", "sesli_betimleme": "Ekranda üç adım yazıyor: Kur, dengele, kontrol et.", "altyazi": ["Denklem çözerken teraziyi hatırla: iki tarafa da aynı işlemi yap, sonra bulduğun", "değeri yerine koyarak kontrol et."]}], "konusma_hizi": 0.97};
+const CIZ = {};
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||28}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'#1d2a44'}" ${o.c?`class="a ${o.c}" style="animation-delay:${o.d||0}s"`:''}>${s}</text>`;
+const G=(c,d,inner,extra='')=>`<g class="a ${c}" style="animation-delay:${d}s" ${extra}>${inner}</g>`;
+const DESEN=`<defs>
+<pattern id="tarama" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#3b4256"/><line x1="0" y1="0" x2="0" y2="8" stroke="#6b7390" stroke-width="3"/></pattern>
+<pattern id="cizgili" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#2f62b0"/><line x1="0" y1="3" x2="6" y2="3" stroke="#bcd0ee" stroke-width="2"/></pattern>
+<pattern id="nokta" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e8873a"/><circle cx="5" cy="5" r="2" fill="#fff3e6"/></pattern>
+<marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a100"/></marker>
+</defs>`;
+
+const xKutu=(x,y,d)=>`<g ${d!==undefined?`class="a pop" style="animation-delay:${d}s"`:''}><rect x="${x-18}" y="${y-18}" width="36" height="36" rx="5" fill="url(#nokta)" stroke="#a85a14" stroke-width="2"/><rect x="${x-11}" y="${y-11}" width="22" height="22" rx="3" fill="#fff"/><text x="${x}" y="${y+7}" font-size="20" font-weight="800" text-anchor="middle" fill="#1d2a44">x</text></g>`;
+const bir=(x,y,cls='',d=0)=>`<g ${cls?`class="a ${cls}" style="animation-delay:${d}s"`:''}><circle cx="${x}" cy="${y}" r="13" fill="#c9cdd6" stroke="#4a5160" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="13" font-weight="700" text-anchor="middle">1</text></g>`;
+function terazi(sol, sag){ // sol/sag: html dizileri
+  return `<rect x="392" y="140" width="16" height="250" fill="#5c6b8a"/><path d="M340 400 h120 l-20 -18 h-80z" fill="#5c6b8a"/>
+  <line x1="130" y1="140" x2="670" y2="140" stroke="#1d2a44" stroke-width="10" stroke-linecap="round"/><circle cx="400" cy="140" r="12" fill="#1d2a44"/>
+  <line x1="200" y1="140" x2="140" y2="250" stroke="#4a5160" stroke-width="2"/><line x1="200" y1="140" x2="260" y2="250" stroke="#4a5160" stroke-width="2"/>
+  <line x1="600" y1="140" x2="520" y2="250" stroke="#4a5160" stroke-width="2"/><line x1="600" y1="140" x2="680" y2="250" stroke="#4a5160" stroke-width="2"/>
+  <path d="M110 250 h180 q-10 30 -90 30 q-80 0 -90 -30z" fill="#e7e1d4" stroke="#1d2a44" stroke-width="3"/>
+  <path d="M490 250 h220 q-10 30 -110 30 q-100 0 -110 -30z" fill="#e7e1d4" stroke="#1d2a44" stroke-width="3"/>
+  ${T(400,128,'=',{s:30,f:'#fff'})}${sol}${sag}`; }
+const yigin=(n,x0,y0,kol,cls,dsec,baslangic=0)=>[...Array(n)].map((_,i)=>bir(x0+(i%kol)*28,y0-Math.floor(i/kol)*28,cls(i),dsec(i))).join('');
+CIZ[0]=()=>`<rect x="0" y="330" width="800" height="120" fill="#d9c3a1"/>`+G('drop',.2,`<rect x="150" y="200" width="90" height="120" rx="6" fill="#2457c5" stroke="#1d2a44" stroke-width="3"/><rect x="250" y="200" width="90" height="120" rx="6" fill="#2457c5" stroke="#1d2a44" stroke-width="3"/>`)+T(245,300,'? TL  ? TL',{s:22,f:'#fff'})
+ +G('drop',.8,`<rect x="380" y="270" width="70" height="40" rx="8" fill="#f4b6c2" stroke="#1d2a44" stroke-width="3"/>`)+T(415,297,'5 TL',{s:18})
+ +G('up',1.6,`<rect x="540" y="90" width="180" height="230" fill="#fff" stroke="#1d2a44" stroke-width="2"/><path d="M540 320 l15 12 l15 -12 l15 12 l15 -12 l15 12 l15 -12 l15 12 l15 -12 l15 12 l15 -12 l15 12 l15 -12" fill="none" stroke="#1d2a44" stroke-width="2"/>`)+T(630,130,'FİŞ',{s:22,c:'fade',d:2})+T(630,180,'2 defter',{s:20,w:500,c:'fade',d:2.2})+T(630,215,'1 silgi',{s:20,w:500,c:'fade',d:2.4})+T(630,280,'TOPLAM 17 TL',{s:22,c:'pop',d:2.8});
+CIZ[1]=()=>xKutu(230,225,.3)+xKutu(290,225,.6)+T(345,240,'+',{s:44,c:'fade',d:1})+T(400,240,'5',{s:44,c:'pop',d:1.3})+T(460,240,'=',{s:44,c:'fade',d:1.8})+T(530,240,'17',{s:44,c:'pop',d:2.1})+T(400,330,'2x + 5 = 17',{s:40,f:'#2457c5',c:'up',d:3})+T(400,380,'x = bir defterin fiyatı',{s:22,w:500,c:'fade',d:3.6});
+const solTam=()=>xKutu(160,232)+xKutu(200,232)+yigin(5,140,205,5,()=>'',()=>0).replace(/205/g,'205');
+CIZ[2]=()=>terazi(G('fade',.3,xKutu(150,232)+xKutu(190,232))+G('fade',.6,yigin(5,225,236,3,()=>'',()=>0)),G('fade',.9,yigin(17,515,236,7,()=>'',()=>0)))+T(400,60,'2x + 5 = 17',{s:34})+T(200,320,'sol kefe',{s:18,w:500})+T(600,320,'sağ kefe',{s:18,w:500});
+CIZ[3]=()=>terazi(xKutu(150,232)+xKutu(190,232)+yigin(5,225,236,3,()=>'uc',i=>1+i*.1),yigin(17,515,236,7,i=>i>=12?'uc':'',i=>1+(i-12)*.1))+T(400,60,'2x + 5 − 5 = 17 − 5',{s:30,f:'#5b6478'})+T(150,420,'2x = 12',{s:40,f:'#2457c5',c:'pop',d:2.6});
+CIZ[4]=()=>terazi(xKutu(150,232)+`<g class="a solgun" style="animation-delay:1.2s">${xKutu(190,232)}</g>`,yigin(12,515,236,6,i=>i>=6?'solgun':'',()=>1.2))+T(400,60,'2x ÷ 2 = 12 ÷ 2',{s:30,f:'#5b6478'})+T(150,420,'x = 6',{s:44,f:'#1f7a3a',c:'pop',d:2.4});
+CIZ[5]=()=>T(400,170,'2 · x + 5 = 17',{s:40,f:'#5b6478',c:'fade'})+T(400,250,'2 · 6 + 5 = 17',{s:46,c:'pop',d:1})+T(400,330,'12 + 5 = 17 ✓ doğru',{s:40,f:'#1f7a3a',c:'up',d:2.2});
+CIZ[6]=()=>[['1','Denklemi kur','2x + 5 = 17'],['2','İki tarafa aynı işlemi yap','2x = 12 → x = 6'],['3','Yerine koyup kontrol et','2 · 6 + 5 = 17 ✓']].map(([n,a,b],i)=>G('left',i*.8,`<rect x="120" y="${80+i*110}" width="560" height="90" rx="14" fill="#fff" stroke="#1d2a44" stroke-width="3"/><circle cx="170" cy="${125+i*110}" r="26" fill="#2457c5"/>${T(170,135+i*110,n,{s:28,f:'#fff'})}${T(220,118+i*110,a,{s:24,a:'start'})}${T(220,152+i*110,b,{s:20,w:500,a:'start',f:'#5b6478'})}`)).join('');
+
+// ---------- oynatıcı
+const $=id=>document.getElementById(id);
+let betimOkundu=false, sahne=0, parca=0, oynuyor=false, sesAcik=true, zamanlayici=null, tokenSayac=0, ses=null;
+const sesHazir=import('/js/speech.js').then(({reader})=>ses=reader).catch(()=>null);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&oynuyor)duraklat()});
+function sahneGoster(i){
+  const s=VERI.sahneler[i]; if(window._ara){ clearInterval(window._ara); window._ara=null; }
+  $('sahne').innerHTML = `<title id="sahne-betim">${s.sesli_betimleme}</title>` + DESEN + (CIZ[i] ? CIZ[i]() : '');
+  $('ekranYazisi').textContent = s.ekran_yazisi || '';
+  $('betimleme').textContent = 'Betimleme: ' + s.sesli_betimleme;
+  $('sayac').textContent = `Sahne ${i+1} / ${VERI.sahneler.length}`;
+  $('cubuk').style.width = ((i+1)/VERI.sahneler.length*100)+'%';
+  if(CIZ[i] && CIZ[i].sonra) CIZ[i].sonra();
+}
+function durdur(){ tokenSayac++; clearTimeout(zamanlayici); ses?.stop(); }
+function konus(metin, bitti){
+  const tok=++tokenSayac;
+  const sure = Math.max(1800, metin.length*70);
+  if(sesAcik){
+    let bittiMi=false; const t0=performance.now(); const son=()=>{ if(bittiMi||tok!==tokenSayac) return; bittiMi=true; clearTimeout(zamanlayici); const kalan=Math.max(0, metin.length*45-(performance.now()-t0)); zamanlayici=setTimeout(()=>{ if(tok===tokenSayac) bitti(); }, kalan); };
+    const oku=reader=>{
+      if(tok!==tokenSayac)return;
+      const hata=()=>{if(tok===tokenSayac){$('sesUyari').textContent='Ses açılamadı. Anlatım altyazıyla devam ediyor.';son()}};
+      if(!reader)return hata();
+      $('sesUyari').textContent='';
+      reader.speak(metin,{lang:'tr',rate:VERI.konusma_hizi||0.95,onend:son,onerror:hata});
+    };
+    if(ses)oku(ses);else sesHazir.then(oku);
+  } else zamanlayici=setTimeout(()=>{ if(tok===tokenSayac) bitti(); }, sure);
+}
+function adim(){
+  if(!oynuyor) return;
+  const s=VERI.sahneler[sahne];
+  if($('betimBtn').getAttribute('aria-pressed')==='true' && !betimOkundu){ betimOkundu=true; $('altyazi').textContent='[Betimleme] '+s.sesli_betimleme; konus(s.sesli_betimleme, adim); return; }
+  if(parca < s.altyazi.length){ const idx=parca; $('altyazi').textContent=s.altyazi[idx]; konus(s.altyazi[idx], ()=>{ parca=idx+1; adim(); }); }
+  else if(sahne < VERI.sahneler.length-1){ sahne++; parca=0; betimOkundu=false; sahneGoster(sahne); zamanlayici=setTimeout(adim, 500); }
+  else { oynuyor=false; oynatDurum(); $('quiz').hidden=false; $('quiz').scrollIntoView({behavior: azalt()? 'auto':'smooth'}); $('altyazi').textContent='Anlatım bitti. Aşağıdaki soruları çözebilirsin.'; }
+}
+function azalt(){ return document.body.classList.contains('hareket-az') || matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function oynatDurum(){ $('oynatBtn').textContent = oynuyor ? '⏸ Duraklat' : '▶ Oynat'; $('oynatBtn').setAttribute('aria-label', oynuyor?'Duraklat':'Oynat'); }
+function oynat(){ oynuyor=true; oynatDurum(); adim(); }
+function duraklat(){ oynuyor=false; durdur(); oynatDurum(); }
+function git(i){ durdur(); sahne=Math.max(0,Math.min(VERI.sahneler.length-1,i)); parca=0; betimOkundu=false; sahneGoster(sahne); $('altyazi').textContent=VERI.sahneler[sahne].altyazi[0]; if(oynuyor) adim(); }
+$('baslatBtn').onclick=()=>{ $('baslatKatman').remove(); oynat(); };
+$('oynatBtn').onclick=()=> oynuyor?duraklat():oynat();
+$('geriBtn').onclick=()=>git(sahne-1); $('ileriBtn').onclick=()=>git(sahne+1);
+function anahtar(btn, f){ btn.onclick=()=>{ const v=btn.getAttribute('aria-pressed')!=='true'; btn.setAttribute('aria-pressed', v); f(v); }; }
+anahtar($('sesBtn'), v=>{ sesAcik=v; if(!v) ses?.stop(); if(oynuyor){ durdur(); adim(); } });
+anahtar($('altyaziBtn'), v=>{ $('altyazi').hidden=!v; });
+anahtar($('betimBtn'), v=>{ $('betimleme').hidden=!v; });
+anahtar($('hareketBtn'), v=>{ document.body.classList.toggle('hareket-az', v); sahneGoster(sahne); });
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){ $('hareketBtn').setAttribute('aria-pressed','true'); document.body.classList.add('hareket-az'); }
+document.addEventListener('keydown', e=>{ if(e.target.tagName==='BUTTON' && e.key===' ') return;
+  if(e.key===' '){ e.preventDefault(); if($('baslatKatman')) $('baslatBtn').click(); else $('oynatBtn').click(); }
+  if(e.key==='ArrowRight') git(sahne+1); if(e.key==='ArrowLeft') git(sahne-1); });
+// başlık, kazanımlar, sorular
+$('baslik').textContent=VERI.video_basligi; document.title=VERI.video_basligi;
+$('meta').textContent=`${VERI.sinif}. sınıf · ${VERI.ders} · ${VERI.tema_veya_unite}`;
+$('kazanimlar').textContent=VERI.kazanimlar.map(k=>k.kod+' '+k.metin).join(' · ');
+VERI.kontrol_sorulari.filter(q=>q.secenekler).forEach((q,qi)=>{
+  const d=document.createElement('div'); d.innerHTML=`<p class="soru" id="s${qi}">${qi+1}. ${q.soru}</p>`;
+  const geri=document.createElement('p'); geri.className='geri'; geri.setAttribute('aria-live','polite');
+  q.secenekler.forEach((sec,i)=>{ const b=document.createElement('button'); b.className='secenek'; b.textContent=String.fromCharCode(65+i)+') '+sec;
+    b.setAttribute('aria-describedby','s'+qi);
+    b.onclick=()=>{ const dogru=i===q.dogru_secenek_indeksi; d.querySelectorAll('.secenek').forEach((x,j)=>{x.classList.remove('dogru','yanlis'); if(j===q.dogru_secenek_indeksi&&dogru) x.classList.add('dogru');});
+      b.classList.add(dogru?'dogru':'yanlis'); geri.textContent=(dogru?'✔ Doğru! ':'✘ Tekrar dene. ')+(dogru?q.aciklama:''); };
+    d.appendChild(b); });
+  d.appendChild(geri); $('quizIcerik').appendChild(d); });
+sahneGoster(0); $('altyazi').textContent=VERI.sahneler[0].altyazi[0];
+</script>
+</body>
+</html>

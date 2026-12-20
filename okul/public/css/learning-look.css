@@ -1,0 +1,132 @@
+/* Student palettes on standalone views. Never recolour instructional objects. */
+@media screen {
+ html:not(.hc):not([data-theme=contrast]) body[data-learning]:not([data-learning=guide]){
+  --bg:var(--cx-start);--surface:var(--cx-card);--panel:var(--cx-card);--card:var(--cx-card);
+  --text:var(--cx-ink);--ink:var(--text);--muted:var(--cx-sub);--sub:var(--muted);
+  --surface-2:color-mix(in srgb,var(--surface) 78%,var(--bg));
+  --border:color-mix(in srgb,var(--text) 20%,var(--surface));
+  --border-strong:color-mix(in srgb,var(--text) 60%,var(--surface));
+  --action:var(--cx-accent);--on-action:var(--cx-on);--on:var(--cx-on);
+  --action-subtle:color-mix(in srgb,var(--action) 12%,var(--surface));
+  --accent:var(--action);--primary:var(--action);--ring:var(--action);
+  --primary-hover:color-mix(in srgb,var(--action) 89%,var(--text));
+  --edge:var(--border-strong);--line:var(--border);--soft:var(--action-subtle);
+  --focus:var(--action);--focus-halo:var(--surface);
+  --rest:0 3px 11px #10234610;--press:0 1px 4px #1023461a;--lift:0 8px 22px #10234624;
+  min-height:100vh;isolation:isolate;
+  background:linear-gradient(var(--cx-start),var(--cx-end)) fixed;color:var(--text);
+ }
+ html:not(.hc):not([data-theme=contrast]) body[data-learning][data-night]{color-scheme:dark}
+ html[data-theme=contrast] #study-scenery,html[data-theme=contrast] #theme-mark,
+ html.hc #theme-mark,html.simple #theme-mark,html.simple #study-scenery{display:none}
+ body[data-learning=clip] #study-scenery{display:none}
+ #theme-mark{display:inline-flex;pointer-events:none;width:46px;height:42px;flex:none;align-items:center}
+ #theme-mark .companion{display:block;width:100%;height:100%;margin:0}
+ #theme-mark .study-scene{display:block;width:100%;height:100%}
+ [data-learning=clip] #theme-mark{float:right}
+ [data-learning=guide] nav .brand{flex-wrap:wrap}
+ [data-learning=guide] #theme-mark{padding-inline-start:4px}
+ [data-learning=guide] .intro{align-items:center}
+ [data-learning=guide][data-simple] .bookart{display:none}
+ @media(max-width:530px){
+  #theme-mark{width:36px;height:34px}
+  [data-learning=guide] nav{gap:.2rem}
+ }
+ html:not(.hc) body:is([data-learning=free],[data-learning=play]){
+  --paint-green:var(--action);--paint-blue:var(--action);--paint-green-hover:var(--primary-hover);--paint-wood:var(--action)
+ }
+ html:not(.hc) body[data-learning] :is(.ust,.oyun-ust){background:var(--surface-2)}
+ html:not(.hc) body[data-learning] .ust a.geri.ana-don,
+ html:not(.hc) body[data-learning] .oyun-geri,
+ html:not(.hc) body[data-learning] .ust .anahtar[aria-pressed=true],
+ html:not(.hc) body[data-learning] :is(.btn.ana,.btn[aria-pressed=true],.arac-btn[aria-pressed=true],.msg.me p),
+ html:not(.hc) body[data-learning] :is(form.soru-form .gonder-btn,#edit #save,#edit #tabs .active,#edit .opts .active,#edit .worlds button.active,#nextQ,#mixBox #pick){
+  background:var(--action);color:var(--on-action);border-color:transparent
+ }
+ html:not(.hc) body[data-learning] :is(.ust a.geri.ana-don,.btn.ana,.oyun-geri):hover{background:var(--primary-hover)}
+ html:not(.hc) body[data-learning] .kaydirici output{color:var(--text)}
+ html:not(.hc) body[data-learning=free] ol.gorevler :is(.ipucu-btn,.ipucu){color:inherit}
+ body[data-learning=free] ol.gorevler .ipucu-btn{min-height:44px;padding-inline:8px}
+ [data-learning=free] .katman{background:rgb(15 25 49 / .62)}
+ [data-learning=free] .kart-dialog .btn{margin-block:.25rem}
+ [data-learning=free] .kart-dialog p,[data-learning=free] .kart-dialog li{overflow-wrap:anywhere}
+ [data-learning=free] :is(.ust-nav,.ust h1,.ust-araclar){max-width:100%;overflow-wrap:anywhere}
+ [data-learning=free] :is(.ust .anahtar,.ust a.geri){min-height:44px;max-width:100%}
+ [data-learning=free] .olcumler{grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow-wrap:anywhere}
+ [data-learning=free] .blok{overflow-wrap:anywhere}
+ @media(max-width:520px){
+  [data-learning=free] .sahne-kutu:has(#baslangic:not([hidden])){min-height:min(69dvh,510px)}
+  [data-learning=free] .kart-dialog{padding:14px}
+  [data-learning=free] .katman{padding:8px}
+ }
+ html.hc body[data-learning=clip]{
+  --bg:black;--ink:white;--accent:yellow;--on-action:black;--muted:white;--card:black;--surface:black;--text:white;--line:white;--action-subtle:black
+ }
+ body[data-learning=clip] :is(.quiz,.baslat,.betimleme,button){background:var(--surface);color:var(--text)}
+ body[data-learning=clip] .baslat{overflow:auto;justify-content:safe center}
+ body[data-learning=clip] .baslat .uyari{color:var(--muted)}
+ body[data-learning=clip] button:hover{background:var(--action-subtle)}
+ body[data-learning=clip] :is(.baslat button,button[aria-pressed=true]){background:var(--accent);color:var(--on-action);border-color:var(--accent)}
+ body[data-learning=clip] .quiz .secenek:is(.dogru,.yanlis){color:#192346}
+ body[data-learning=clip] .ilerleme{background:var(--action-subtle)}
+ body[data-learning=clip] svg.sahne{background:white}
+ body[data-learning=clip] .quiz .geri{color:var(--text)!important}
+ body[data-learning=clip] .quiz .secenek.dogru{background:#d9f5dd}
+ body[data-learning=clip] .quiz .secenek.yanlis{background:#ffddd7}
+ body[data-learning=clip] button{min-height:44px}
+}
+@media print{#theme-mark,#study-scenery{display:none}}
+
+@media screen{
+ body[data-learning] input::placeholder,body[data-learning] textarea::placeholder{color:var(--muted);opacity:1}
+ [data-learning=free] #sahne{isolation:isolate}
+ [data-learning=free] .sahne-kutu{width:100%;min-width:0}
+ [data-learning=free] .kart-dialog{min-width:0;max-width:min(100%,600px)}
+ [data-learning=free] :is(select,textarea,input){min-width:0;max-width:100%}
+ [data-learning=free] :is(.kart-dialog h2,.kart-dialog h3,.kart-dialog .btn){overflow-wrap:anywhere}
+ [data-learning=free] .sahne-kutu:has(.katman:not([hidden])) :is(.sahne-ust,.yardim-serit,#bildirimler){visibility:hidden}
+ [data-learning=free] .blok select{white-space:normal}
+}
+@media screen{
+ [data-learning=clip] .baslat{z-index:6;justify-content:flex-start;overflow:auto;padding:14px 16px}
+ [data-learning=clip] .baslat>*{flex:none;margin:0}
+ [data-learning=clip] .baslat>:first-child{margin-block-start:auto}
+ [data-learning=clip] .baslat>:last-child{margin-block-end:auto}
+ [data-learning=clip] .sahne-kutu:has(.baslat){min-height:16rem}
+ [data-learning=clip] .sahne-kutu:has(.baslat) .ekran-yazisi{visibility:hidden}
+ [data-learning=free] .sahne-kutu:has(.katman:not([hidden])) .etiket-katman{visibility:hidden}
+ [data-learning=free] .kart-dialog h2:focus{outline-offset:-1px}
+ @media(max-width:710px){
+  [data-learning=play] #switch{top:8px;bottom:auto;right:8px;left:auto;max-width:calc(100% - 16px);min-height:44px}
+ }
+}
+@media screen and (max-width:710px){
+ [data-learning=play] #stage #switch{min-width:44px;justify-content:center}
+ [data-learning=play] #switch #switchLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ [data-learning=play] .sahne-kontrol button{min-height:44px;min-width:44px}
+}
+@media screen{
+ [data-learning=free] #bslYardim summary{cursor:pointer;color:var(--text);padding-block:.65rem;font-weight:600}
+ [data-learning=free] .kart-dialog[role=region]:focus{outline-offset:-3px;outline-width:2px}
+ [data-learning=free] #sahne:focus{outline-offset:-4px}
+ [data-learning=free] .kart-dialog .btn{margin-inline-end:.3rem}
+ @media(max-width:560px){[data-learning=free] .kart-dialog .btn{width:100%;margin-inline:0}}
+}
+
+@media screen {
+ html:not(.hc):not([data-theme=contrast]) body[data-role=parent][data-parent-palette]{
+   --bg:color-mix(in srgb,var(--family-start) 45%,white);
+   --panel:color-mix(in srgb,var(--family-card) 45%,white);
+   --ink:var(--family-ink);--sub:var(--family-sub);
+   --primary:var(--family-accent);--on:var(--family-on);
+   --ring:var(--primary);--primary-hover:color-mix(in srgb,var(--primary) 82%,var(--ink));
+   --line:color-mix(in srgb,var(--ink) 20%,var(--panel));
+   --edge:color-mix(in srgb,var(--ink) 60%,var(--panel));
+   --soft:color-mix(in srgb,var(--primary) 11%,var(--panel));
+   min-height:100vh;color:var(--ink);
+   background:linear-gradient(150deg,var(--bg),color-mix(in srgb,var(--bg) 55%,var(--family-end))) fixed;
+ }
+ html:not(.hc):not([data-theme=contrast]) body[data-role=parent][data-parent-palette][data-parent-night]{
+   color-scheme:dark;--panel:var(--family-card);--bg:var(--family-start);
+ }
+}

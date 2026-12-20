@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katı mı, Sıvı mı, Gaz mı? Maddenin Hâlleri</title>
+<style>
+:root{--bg:#fbf7ef;--ink:#1d2a44;--muted:#5b6478;--accent:#2457c5;--ok:#1f7a3a;--bad:#b3261e;--card:#fff;--line:#d9d2c3}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:14px 20px 4px;max-width:1000px;margin:auto}
+h1{font-size:1.35rem;margin:0 0 2px}
+.meta{color:var(--muted);font-size:.9rem}
+main{max-width:1000px;margin:auto;padding:8px 20px 30px}
+.sahne-kutu{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+svg.sahne{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.sahne-kutu{display:flex;flex-direction:column}.ekran-yazisi{order:-1;position:relative;z-index:2;background:#2a2118;color:#fff;padding:8px 16px;font-weight:700;font-size:clamp(.95rem,2.2vw,1.25rem);text-align:center;min-height:2.3em}
+.altyazi{min-height:3.4em;margin-top:10px;background:#111;color:#fff;border-radius:10px;padding:10px 14px;font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.4;text-align:center}
+.altyazi[hidden]{display:none}
+.betimleme{margin-top:8px;padding:8px 12px;border-left:4px solid var(--accent);background:#eef3ff;font-size:.95rem}
+.betimleme[hidden]{display:none}
+.kontroller{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:#f0ece2}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ilerleme{flex:1 1 160px;height:10px;background:#e7e1d4;border-radius:99px;overflow:hidden;min-width:120px}
+.ilerleme>div{height:100%;width:0;background:var(--accent);transition:width .4s}
+.sayac{color:var(--muted);font-size:.9rem;min-width:7em}
+.uyari{font-size:.85rem;color:var(--muted);margin-top:10px}
+.baslat{position:absolute;inset:0;z-index:1;padding-top:3.2em;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(251,247,239,.94);gap:10px;text-align:center;padding:20px}
+.baslat button{font-size:1.3rem;padding:12px 26px;background:var(--ink);color:#fff}
+.quiz{margin-top:16px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 18px}
+.quiz h2{font-size:1.1rem;margin:0 0 8px}
+.quiz .soru{margin:12px 0 4px;font-weight:600}
+.quiz .secenek{display:block;width:100%;text-align:left;margin:6px 0}
+.quiz .secenek.dogru{border-color:var(--ok);background:#e6f4ea}
+.quiz .secenek.yanlis{border-color:var(--bad);background:#fbe9e7}
+.geri{margin-top:6px;font-size:.95rem}
+/* animasyonlar */
+.a{animation-duration:.9s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.fade{animation-name:fade}.pop{animation-name:pop;transform-box:fill-box;transform-origin:center}
+.up{animation-name:up}.drop{animation-name:drop}.left{animation-name:left}
+.uc{animation-name:uc}.solgun{animation-name:solgun}.sisir{animation-name:sisir;transform-box:fill-box;transform-origin:center bottom}
+.don{animation:don 16s linear infinite;transform-box:view-box}
+.terdon{animation:terdon 16s linear infinite;transform-box:fill-box;transform-origin:center}
+.yavasdon{animation:don 40s linear infinite;transform-box:view-box}
+.dol{animation:dol 3s linear both;transform-box:fill-box;transform-origin:left center}
+.yayil{animation-name:yayil;animation-duration:3s}
+.ak{animation-name:ak;animation-duration:2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-220px)}to{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+@keyframes uc{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-200px)}}
+@keyframes solgun{from{opacity:1}to{opacity:.18}}
+@keyframes sisir{from{transform:scale(.35)}to{transform:scale(1)}}
+@keyframes don{to{transform:rotate(-360deg)}}
+@keyframes terdon{to{transform:rotate(360deg)}}
+@keyframes dol{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes yayil{from{opacity:0;transform:translate(0,0)}to{opacity:1}}
+@keyframes ak{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+.hareket-az .a,.hareket-az .don,.hareket-az .terdon,.hareket-az .yavasdon,.hareket-az .dol{animation:none!important}
+.hareket-az .uc{opacity:0}.hareket-az .solgun{opacity:.18}
+@media (prefers-reduced-motion:reduce){.a,.don,.terdon,.yavasdon,.dol{animation:none!important}.uc{opacity:0}.solgun{opacity:.18}}
+.gorunmez{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<script src="/js/a11y-boot.js"></script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<header>
+<h1 id="baslik"></h1>
+<div class="meta" id="meta"></div>
+</header>
+<main>
+<div class="sahne-kutu" id="kutu">
+ <svg class="sahne" id="sahne" viewBox="0 0 800 450" role="img" aria-labelledby="sahne-betim"><title id="sahne-betim"></title></svg>
+ <div class="ekran-yazisi" id="ekranYazisi" aria-hidden="true"></div>
+ <div class="baslat" id="baslatKatman">
+  <p style="margin:0;font-size:1.1rem">Seslendirmeli animasyonlu konu anlatımı</p>
+  <button id="baslatBtn">▶ Başlat</button>
+ </div>
+</div>
+<div class="uyari" id="sesUyari" role="status"></div>
+<div class="altyazi" id="altyazi" aria-live="off"></div>
+<div class="betimleme" id="betimleme" hidden></div>
+<div class="kontroller" role="toolbar" aria-label="Oynatma kontrolleri">
+ <button id="geriBtn" aria-label="Önceki sahne">⏮ Önceki</button>
+ <button id="oynatBtn" aria-label="Oynat">▶ Oynat</button>
+ <button id="ileriBtn" aria-label="Sonraki sahne">Sonraki ⏭</button>
+ <div class="ilerleme" aria-hidden="true"><div id="cubuk"></div></div>
+ <span class="sayac" id="sayac" aria-live="polite"></span>
+</div>
+<div class="kontroller">
+ <button id="sesBtn" aria-pressed="true">🔊 Seslendirme</button>
+ <button id="altyaziBtn" aria-pressed="true">💬 Altyazı</button>
+ <button id="betimBtn" aria-pressed="false">👁 Sesli betimleme</button>
+ <button id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+</div>
+<section class="quiz" id="quiz" hidden aria-labelledby="quizBaslik">
+ <h2 id="quizBaslik">Kendini dene</h2>
+ <div id="quizIcerik"></div>
+</section>
+<p class="uyari">Kazanımlar: <span id="kazanimlar"></span><br>Bu anlatım yapay zekâ tarafından hazırlanmıştır; sınıfta kullanmadan önce öğretmen tarafından gözden geçirilmelidir. Klavye: Boşluk = oynat/duraklat, ← → = sahne değiştir.</p>
+</main>
+<script>
+const VERI = {"video_basligi": "Katı mı, Sıvı mı, Gaz mı? Maddenin Hâlleri", "ders": "Fen Bilimleri", "sinif": "3", "tema_veya_unite": "4. Tema: MADDEYİ TANIYALIM, KARIŞTIRIP AYIRALIM", "kazanimlar": [{"kod": "FB.3.4.1.", "metin": "Çevresindeki maddeleri hâllerine göre sınıflandırabilme"}, {"kod": "FB.3.4.2.", "metin": "Günlük yaşamda karşılaştığı karışımların ayrılmasında kullanılabilecek uygun yöntemleri kullanarak deney yapabilme"}], "kontrol_sorulari": [{"tip": "coktan_secmeli", "zorluk": "kolay", "soru": "Hangisi sıvı hâldedir?", "secenekler": ["Buz", "Taş", "Süt", "Kalem"], "dogru_secenek_indeksi": 2, "dogru_cevap": "Süt", "aciklama": "Sıvılar akar ve konuldukları kabın şeklini alır.", "soru_bankasi_id": "ILK-FEN-3-02"}, {"tip": "coktan_secmeli", "zorluk": "orta", "soru": "Kum ve demir tozu karışımı en kolay hangi yöntemle ayrılır?", "secenekler": ["Yıkama ile", "Süzme ile", "Mıknatısla", "Buharlaştırma ile"], "dogru_secenek_indeksi": 2, "dogru_cevap": "Mıknatısla", "aciklama": "Mıknatıs demir tozunu çeker, kumu çekmez.", "soru_bankasi_id": "ILK-FEN-3-03"}], "sahneler": [{"ekran_yazisi": "Buz, su, buhar: Hepsi su!", "sesli_betimleme": "Masada buz küpü, su dolu bardak ve buhar çıkaran bir çaydanlık var.", "altyazi": ["Merhaba!", "Masada bir buz küpü, bir bardak su ve çaydanlıktan yükselen buhar var.", "Üçü de aslında sudan oluşuyor.", "Ama neden birbirlerinden bu kadar farklı görünüyorlar?"]}, {"ekran_yazisi": "KATI: Belirli bir şekli vardır.", "sesli_betimleme": "Taş, kalem ve buz farklı kaplara konuyor ama şekilleri hiç değişmiyor.", "altyazi": ["Taş, kalem ve buz katıdır.", "Katıların belirli bir şekli vardır.", "Onları başka bir kaba koysak da şekilleri değişmez."]}, {"ekran_yazisi": "SIVI: Akar, kabın şeklini alır.", "sesli_betimleme": "Süt önce uzun bir bardağa, sonra yayvan bir kâseye dökülüyor ve her seferinde kabın şeklini alıyor.", "altyazi": ["Süt, su ve meyve suyu sıvıdır.", "Sıvılar akar ve konuldukları kabın şeklini alır.", "Bardakta uzun, kâsede yayvan görünür."]}, {"ekran_yazisi": "GAZ: Her yere yayılır.", "sesli_betimleme": "Bir balon havayla şişiyor. Çaydanlıktan çıkan buhar noktalar hâlinde odaya yayılıyor.", "altyazi": ["Balonun içindeki hava ve çaydanlıktan çıkan buhar gazdır.", "Gazlar bulundukları yerin her yanına yayılır.", "Çoğunu göremeyiz ama balonu şişirdiklerini görürüz."]}, {"ekran_yazisi": "Katı · Sıvı · Gaz", "sesli_betimleme": "Nesneler üç kutuya ayrılıyor: kalem ve taş katı kutusuna, meyve suyu ve süt sıvı kutusuna, balondaki hava gaz kutusuna.", "altyazi": ["Şimdi sınıflandıralım!", "Kalem katı.", "Meyve suyu sıvı.", "Balondaki hava gaz.", "Taş katı.", "Süt sıvı.", "Harika!"]}, {"ekran_yazisi": "Mıknatıs demiri çeker.", "sesli_betimleme": "Pırıl mıknatısı kum ve demir tozu karışımına yaklaştırıyor; demir tozları mıknatısa yapışıyor, kum tepside kalıyor.", "altyazi": ["Maddeleri tanımak, karışımları ayırmamıza da yardım eder.", "Kum ile demir tozunu mıknatısla ayırabiliriz çünkü mıknatıs demiri çeker, kumu", "çekmez."]}, {"ekran_yazisi": "Katı – Sıvı – Gaz", "sesli_betimleme": "Kare, damla ve bulut simgeleri yan yana; altlarında katı, sıvı ve gaz yazıyor.", "altyazi": ["Unutma: Katıların şekli belirlidir, sıvılar kabın şeklini alır, gazlar her yere", "yayılır."]}], "konusma_hizi": 0.9};
+const CIZ = {};
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||28}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'#1d2a44'}" ${o.c?`class="a ${o.c}" style="animation-delay:${o.d||0}s"`:''}>${s}</text>`;
+const G=(c,d,inner,extra='')=>`<g class="a ${c}" style="animation-delay:${d}s" ${extra}>${inner}</g>`;
+const DESEN=`<defs>
+<pattern id="tarama" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#3b4256"/><line x1="0" y1="0" x2="0" y2="8" stroke="#6b7390" stroke-width="3"/></pattern>
+<pattern id="cizgili" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#2f62b0"/><line x1="0" y1="3" x2="6" y2="3" stroke="#bcd0ee" stroke-width="2"/></pattern>
+<pattern id="nokta" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e8873a"/><circle cx="5" cy="5" r="2" fill="#fff3e6"/></pattern>
+<marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a100"/></marker>
+</defs>`;
+
+const ikon={katı:(x,y)=>`<rect x="${x-14}" y="${y-14}" width="28" height="28" fill="#5c6b8a" stroke="#1d2a44" stroke-width="2"/>`,
+ sıvı:(x,y)=>`<path d="M${x} ${y-18} C${x+16} ${y} ${x+14} ${y+16} ${x} ${y+16} C${x-14} ${y+16} ${x-16} ${y} ${x} ${y-18}z" fill="#3a83d6" stroke="#1d2a44" stroke-width="2"/>`,
+ gaz:(x,y)=>`<path d="M${x-20} ${y+8} a10 10 0 0 1 4-18 a13 13 0 0 1 24-4 a10 10 0 0 1 12 16z" fill="#fff" stroke="#1d2a44" stroke-width="2"/>`};
+const etiket=(t,x,y,d)=>G('pop',d,ikon[t](x-46,y-9)+T(x+10,y,t.toUpperCase(),{s:26}));
+const masa=`<rect x="0" y="330" width="800" height="120" fill="#c9a77c"/>`;
+const buz=(x,y)=>`<rect x="${x-30}" y="${y-30}" width="60" height="60" rx="6" fill="#d8f0ff" stroke="#3a83d6" stroke-width="3"/><path d="M${x-18} ${y-18} l12 0" stroke="#fff" stroke-width="4"/>`;
+const bardak=(x,y,h=110,dolu=true)=>`<path d="M${x-35} ${y-h} h70 l-8 ${h} h-54z" fill="#eef7ff" stroke="#5b6478" stroke-width="3"/>`+(dolu?`<path d="M${x-31} ${y-h*0.65} h62 l-6 ${h*0.65-3} h-50z" fill="#7fb6ef"/>`:'');
+const caydanlik=(x,y)=>`<path d="M${x-50} ${y} q0 -70 50 -70 q50 0 50 70z" fill="#c0392b" stroke="#5a1a12" stroke-width="3"/><path d="M${x+45} ${y-35} l40 -25" stroke="#5a1a12" stroke-width="8"/>`;
+const buhar=(x,y,d)=>[0,1,2,3,4,5].map(i=>`<circle cx="${x+i*14-30}" cy="${y-i*18}" r="${5+i}" fill="#fff" stroke="#9aa3b5" class="a fade" style="animation-delay:${d+i*.25}s"/>`).join('');
+CIZ[0]=()=>masa+G('pop',.2,buz(200,300))+G('pop',.6,bardak(400,330))+G('pop',1,caydanlik(600,330))+buhar(690,250,1.5)+T(200,385,'buz',{s:24})+T(400,385,'su',{s:24})+T(600,385,'buhar',{s:24});
+const tas=(x,y)=>`<path d="M${x-40} ${y} q-5 -40 30 -45 q45 -5 50 30 q2 18 -10 15z" fill="#8e8a84" stroke="#4a4640" stroke-width="3"/>`;
+const kalem=(x,y)=>`<g transform="rotate(-20 ${x} ${y})"><rect x="${x-60}" y="${y-8}" width="110" height="16" fill="#f2c200" stroke="#1d2a44" stroke-width="2"/><path d="M${x+50} ${y-8} l20 8 l-20 8z" fill="#f1c9a5" stroke="#1d2a44" stroke-width="2"/></g>`;
+CIZ[1]=()=>masa+G('drop',.2,tas(180,320))+G('drop',.6,kalem(400,300))+G('drop',1,buz(620,300))+etiket('katı',180,390,1.6)+etiket('katı',400,390,1.9)+etiket('katı',620,390,2.2)+`<rect x="560" y="240" width="120" height="120" fill="none" stroke="#1d2a44" stroke-dasharray="8 6" stroke-width="2" class="a fade" style="animation-delay:2.6s"/>`;
+CIZ[2]=()=>masa+`<g transform="translate(250 330)"><path d="M-35 -150 h70 l-8 150 h-54z" fill="#eef7ff" stroke="#5b6478" stroke-width="3"/><rect x="-30" y="-100" width="60" height="97" fill="#fdfdf8" stroke="#cfcfc4" class="a ak" style="transform-origin:0 0;transform-box:fill-box;animation-delay:.6s"/></g>`
+ +`<g transform="translate(540 330)"><path d="M-110 -60 q110 90 220 0z" fill="#eef7ff" stroke="#5b6478" stroke-width="3"/><path d="M-90 -45 q90 65 180 0z" fill="#fdfdf8" stroke="#cfcfc4" class="a fade" style="animation-delay:2.2s"/></g>`
+ +etiket('sıvı',250,395,1.6)+etiket('sıvı',540,395,2.8)+T(250,160,'uzun bardak',{s:22,w:600})+T(540,240,'yayvan kâse',{s:22,w:600});
+CIZ[3]=()=>masa+`<g class="a sisir" style="animation-duration:3s"><ellipse cx="230" cy="200" rx="70" ry="85" fill="#e85d75" stroke="#7a1a2c" stroke-width="3"/><path d="M230 285 l-8 14 h16z" fill="#7a1a2c"/></g><path d="M230 299 q-10 30 5 50" stroke="#1d2a44" fill="none" stroke-width="2"/>`
+ +caydanlik(560,330)+[...Array(14)].map((_,i)=>`<circle cx="${560+((i*53)%220)-60}" cy="${240-((i*37)%180)}" r="6" fill="#fff" stroke="#9aa3b5" class="a fade" style="animation-delay:${.5+i*.2}s"/>`).join('')
+ +etiket('gaz',230,395,1)+etiket('gaz',560,395,2);
+const kutu=(x,t)=>`<rect x="${x-115}" y="150" width="230" height="250" rx="14" fill="#fff" stroke="#1d2a44" stroke-width="3"/>`+ikon[t](x-45,190)+T(x+15,200,t.toUpperCase(),{s:28});
+const dus=(svg,d)=>`<g class="a drop" style="animation-delay:${d}s;animation-duration:1.2s">${svg}</g>`;
+const kucukKalem=(x,y)=>`<rect x="${x-35}" y="${y-7}" width="60" height="14" fill="#f2c200" stroke="#1d2a44" stroke-width="2"/><path d="M${x+25} ${y-7} l14 7 l-14 7z" fill="#f1c9a5" stroke="#1d2a44" stroke-width="2"/>`;
+CIZ[4]=()=>kutu(145,'katı')+kutu(400,'sıvı')+kutu(655,'gaz')
+ +dus(kucukKalem(100,290),.5)+T(100,335,'kalem',{s:17,c:'fade',d:1.5})
+ +dus(`<rect x="335" y="255" width="42" height="58" rx="4" fill="#f39c12" stroke="#1d2a44" stroke-width="2"/>`,2)+T(356,335,'meyve suyu',{s:17,c:'fade',d:3})
+ +dus(`<ellipse cx="655" cy="280" rx="26" ry="32" fill="#e85d75" stroke="#7a1a2c" stroke-width="2"/><path d="M655 312 l-5 9 h10z" fill="#7a1a2c"/>`,3.5)+T(655,345,'balondaki hava',{s:17,c:'fade',d:4.5})
+ +dus(`<path d="M168 310 q-4 -28 22 -32 q32 -4 36 22 q2 12 -8 10z" fill="#8e8a84" stroke="#4a4640" stroke-width="2"/>`,5)+T(195,335,'taş',{s:17,c:'fade',d:6})
+ +dus(`<rect x="430" y="258" width="34" height="55" rx="4" fill="#fdfdf8" stroke="#1d2a44" stroke-width="2"/><rect x="430" y="258" width="34" height="14" fill="#3a83d6"/>`,6.5)+T(447,335,'süt',{s:17,c:'fade',d:7.3});
+CIZ[5]=()=>masa+`<rect x="180" y="300" width="440" height="40" rx="8" fill="#e9d8b5" stroke="#8a6d3b" stroke-width="3"/>`
+ +[...Array(40)].map((_,i)=>`<circle cx="${200+(i*97)%400}" cy="${310+(i*13)%22}" r="3" fill="#c8a165"/>`).join('')
+ +[...Array(18)].map((_,i)=>`<rect x="${210+(i*61)%380}" y="${308+(i*7)%20}" width="6" height="6" fill="#2b2b2b" class="a uc" style="animation-delay:${2+i*.08}s;animation-duration:1.4s"/>`).join('')
+ +G('left',.3,`<path d="M360 90 v90 a40 40 0 0 0 80 0 v-90 h-25 v90 a15 15 0 0 1 -30 0 v-90z" fill="#c0392b" stroke="#5a1a12" stroke-width="3"/><rect x="360" y="90" width="25" height="22" fill="#d9d9d9"/><rect x="415" y="90" width="25" height="22" fill="#d9d9d9"/>`)
+ +T(400,60,'MIKNATIS',{s:22,c:'fade',d:.6})+T(400,400,'kum tepside kalır',{s:24,c:'fade',d:3.5});
+CIZ[6]=()=>[[200,'katı','Şekli belirli'],[400,'sıvı','Kabın şeklini alır'],[600,'gaz','Her yere yayılır']].map(([x,t,a],i)=>G('pop',i*.5,`<circle cx="${x}" cy="200" r="70" fill="#fff" stroke="#1d2a44" stroke-width="3"/><g transform="translate(${x} 200) scale(2.2) translate(${-x} -200)">${ikon[t](x,200)}</g>`)+T(x,305,t.toUpperCase(),{s:30,c:'fade',d:i*.5+.4})+T(x,340,a,{s:20,w:600,c:'fade',d:i*.5+.6})).join('');
+
+// ---------- oynatıcı
+const $=id=>document.getElementById(id);
+let betimOkundu=false, sahne=0, parca=0, oynuyor=false, sesAcik=true, zamanlayici=null, tokenSayac=0, ses=null;
+const sesHazir=import('/js/speech.js').then(({reader})=>ses=reader).catch(()=>null);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&oynuyor)duraklat()});
+function sahneGoster(i){
+  const s=VERI.sahneler[i]; if(window._ara){ clearInterval(window._ara); window._ara=null; }
+  $('sahne').innerHTML = `<title id="sahne-betim">${s.sesli_betimleme}</title>` + DESEN + (CIZ[i] ? CIZ[i]() : '');
+  $('ekranYazisi').textContent = s.ekran_yazisi || '';
+  $('betimleme').textContent = 'Betimleme: ' + s.sesli_betimleme;
+  $('sayac').textContent = `Sahne ${i+1} / ${VERI.sahneler.length}`;
+  $('cubuk').style.width = ((i+1)/VERI.sahneler.length*100)+'%';
+  if(CIZ[i] && CIZ[i].sonra) CIZ[i].sonra();
+}
+function durdur(){ tokenSayac++; clearTimeout(zamanlayici); ses?.stop(); }
+function konus(metin, bitti){
+  const tok=++tokenSayac;
+  const sure = Math.max(1800, metin.length*70);
+  if(sesAcik){
+    let bittiMi=false; const t0=performance.now(); const son=()=>{ if(bittiMi||tok!==tokenSayac) return; bittiMi=true; clearTimeout(zamanlayici); const kalan=Math.max(0, metin.length*45-(performance.now()-t0)); zamanlayici=setTimeout(()=>{ if(tok===tokenSayac) bitti(); }, kalan); };
+    const oku=reader=>{
+      if(tok!==tokenSayac)return;
+      const hata=()=>{if(tok===tokenSayac){$('sesUyari').textContent='Ses açılamadı. Anlatım altyazıyla devam ediyor.';son()}};
+      if(!reader)return hata();
+      $('sesUyari').textContent='';
+      reader.speak(metin,{lang:'tr',rate:VERI.konusma_hizi||0.95,onend:son,onerror:hata});
+    };
+    if(ses)oku(ses);else sesHazir.then(oku);
+  } else zamanlayici=setTimeout(()=>{ if(tok===tokenSayac) bitti(); }, sure);
+}
+function adim(){
+  if(!oynuyor) return;
+  const s=VERI.sahneler[sahne];
+  if($('betimBtn').getAttribute('aria-pressed')==='true' && !betimOkundu){ betimOkundu=true; $('altyazi').textContent='[Betimleme] '+s.sesli_betimleme; konus(s.sesli_betimleme, adim); return; }
+  if(parca < s.altyazi.length){ const idx=parca; $('altyazi').textContent=s.altyazi[idx]; konus(s.altyazi[idx], ()=>{ parca=idx+1; adim(); }); }
+  else if(sahne < VERI.sahneler.length-1){ sahne++; parca=0; betimOkundu=false; sahneGoster(sahne); zamanlayici=setTimeout(adim, 500); }
+  else { oynuyor=false; oynatDurum(); $('quiz').hidden=false; $('quiz').scrollIntoView({behavior: azalt()? 'auto':'smooth'}); $('altyazi').textContent='Anlatım bitti. Aşağıdaki soruları çözebilirsin.'; }
+}
+function azalt(){ return document.body.classList.contains('hareket-az') || matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function oynatDurum(){ $('oynatBtn').textContent = oynuyor ? '⏸ Duraklat' : '▶ Oynat'; $('oynatBtn').setAttribute('aria-label', oynuyor?'Duraklat':'Oynat'); }
+function oynat(){ oynuyor=true; oynatDurum(); adim(); }
+function duraklat(){ oynuyor=false; durdur(); oynatDurum(); }
+function git(i){ durdur(); sahne=Math.max(0,Math.min(VERI.sahneler.length-1,i)); parca=0; betimOkundu=false; sahneGoster(sahne); $('altyazi').textContent=VERI.sahneler[sahne].altyazi[0]; if(oynuyor) adim(); }
+$('baslatBtn').onclick=()=>{ $('baslatKatman').remove(); oynat(); };
+$('oynatBtn').onclick=()=> oynuyor?duraklat():oynat();
+$('geriBtn').onclick=()=>git(sahne-1); $('ileriBtn').onclick=()=>git(sahne+1);
+function anahtar(btn, f){ btn.onclick=()=>{ const v=btn.getAttribute('aria-pressed')!=='true'; btn.setAttribute('aria-pressed', v); f(v); }; }
+anahtar($('sesBtn'), v=>{ sesAcik=v; if(!v) ses?.stop(); if(oynuyor){ durdur(); adim(); } });
+anahtar($('altyaziBtn'), v=>{ $('altyazi').hidden=!v; });
+anahtar($('betimBtn'), v=>{ $('betimleme').hidden=!v; });
+anahtar($('hareketBtn'), v=>{ document.body.classList.toggle('hareket-az', v); sahneGoster(sahne); });
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){ $('hareketBtn').setAttribute('aria-pressed','true'); document.body.classList.add('hareket-az'); }
+document.addEventListener('keydown', e=>{ if(e.target.tagName==='BUTTON' && e.key===' ') return;
+  if(e.key===' '){ e.preventDefault(); if($('baslatKatman')) $('baslatBtn').click(); else $('oynatBtn').click(); }
+  if(e.key==='ArrowRight') git(sahne+1); if(e.key==='ArrowLeft') git(sahne-1); });
+// başlık, kazanımlar, sorular
+$('baslik').textContent=VERI.video_basligi; document.title=VERI.video_basligi;
+$('meta').textContent=`${VERI.sinif}. sınıf · ${VERI.ders} · ${VERI.tema_veya_unite}`;
+$('kazanimlar').textContent=VERI.kazanimlar.map(k=>k.kod+' '+k.metin).join(' · ');
+VERI.kontrol_sorulari.filter(q=>q.secenekler).forEach((q,qi)=>{
+  const d=document.createElement('div'); d.innerHTML=`<p class="soru" id="s${qi}">${qi+1}. ${q.soru}</p>`;
+  const geri=document.createElement('p'); geri.className='geri'; geri.setAttribute('aria-live','polite');
+  q.secenekler.forEach((sec,i)=>{ const b=document.createElement('button'); b.className='secenek'; b.textContent=String.fromCharCode(65+i)+') '+sec;
+    b.setAttribute('aria-describedby','s'+qi);
+    b.onclick=()=>{ const dogru=i===q.dogru_secenek_indeksi; d.querySelectorAll('.secenek').forEach((x,j)=>{x.classList.remove('dogru','yanlis'); if(j===q.dogru_secenek_indeksi&&dogru) x.classList.add('dogru');});
+      b.classList.add(dogru?'dogru':'yanlis'); geri.textContent=(dogru?'✔ Doğru! ':'✘ Tekrar dene. ')+(dogru?q.aciklama:''); };
+    d.appendChild(b); });
+  d.appendChild(geri); $('quizIcerik').appendChild(d); });
+sahneGoster(0); $('altyazi').textContent=VERI.sahneler[0].altyazi[0];
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# 02 · Üç rolü birleştiren ilk ders | 4–10. saat
+
+UYGULA. docs/03_OGRENCI.md, 04_OGRETMEN.md, 05_VELI.md ve 08_ENTEGRASYON.md içindeki ana akışı uygula. Öğretmen bir kesir sorusunu başlatsın, dört öğrenci oturumu alsın. Yanıt ve özel yardım talebi sunucuya gidip öğretmene yansısın. Ders bitince öğretmen bir veli taslağını düzenleyip yayımlasın. Veli başka bir oturumdan yalnız kendi çocuğunun özetini görsün. Bu aşamada elle hazırlanmış soruyu açıkça hazır içerik olarak göster. Önce T02, T03, T07, T08, T20, T22, T24, T27 ve T28'ü doğrula. Entegrasyonu sona bırakma. Alıcı seçimiyle sürüm kontrolünü uygula. Ortak ve özel olay sayaçlarını ayır. Bu işlemleri 03 öncesi doğrula.

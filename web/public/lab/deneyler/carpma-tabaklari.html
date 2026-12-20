@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çarpma Tabakları · Sanal Laboratuvar · Denk</title>
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tema.css">
+<script src="/js/a11y-boot.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="application/json" id="lab-meta">{"baslik": "Çarpma Tabakları", "siniflar": "2. sınıf", "ders": "Matematik", "temalar": ["3. Tema: İŞLEMLERDEN CEBİRSEL DÜŞÜNMEYE"], "kazanimlar": [{"kod": "MAT.2.2.4", "metin": "Çarpma ve bölme işlemlerini toplama ve çıkarma işlemlerine dayalı olarak çözümleyebilme"}, {"kod": "MAT.2.2.5", "metin": "Çarpma ve bölme işlemlerinin sonuçlarını tahminde bulunarak ve zihinden işlem yaparak muhakeme edebilme"}], "gorevler": [{"id": "g1", "metin": "3 tabağa 4'er elma koy", "ipucu": "Üç tabak seç, her birine dört elma koy. Diğer tabaklar boş kalsın."}, {"id": "g2", "metin": "2 tabağa 5'er elma koy", "ipucu": "Önce tabakları boşaltabilirsin."}, {"id": "g3", "metin": "4 tabağa 2'şer elma koy", "ipucu": "Dört tabak, her birinde iki elma."}, {"id": "g4", "metin": "5 × 3 işlemini tabaklarla göster", "ipucu": "5 tabak, her birinde 3 elma."}, {"id": "soru", "metin": "4 + 4 + 4 toplamını çarpma ile yaz", "ipucu": "Kaç tane 4 var?"}, {"id": "tahmin", "metin": "6 tabakta 2’şer elma olsaydı kaç elma olurdu, tahmin et", "ipucu": "İkişer say: 2, 4, 6…"}], "amac": "Eşit gruplar oluşturarak çarpma işleminin tekrarlı toplama olduğunu keşfetmek.", "nasil": ["Sepetteki elmalardan birini tutup bir tabağa sürükle.", "Tabaktaki bir elmayı dışarı sürükleyerek çıkarabilirsin.", "Paneldeki + ve − düğmeleriyle de elma ekleyip çıkarabilirsin.", "Üstteki yazı, tabaklardaki elmaların toplama ve çarpma ile yazılışını gösterir."], "yardim": "Sepetten tabağa sürükle veya boş tabağa dokun. Elmayı geri almak için sepete taşı.", "ogretmen_onerisi": ["Gerçek tabak ve sayma pullarıyla yapılan etkinliğin ardından tahtada sınıfça kullanın.", "Görevleri tamamlayan öğrenciler tabak sayısını ve elma sayısını yer değiştirerek (3 × 4 ve 4 × 3) toplamın aynı kaldığını keşfedebilir.", "Ses açıkken görevler sesli okunur; okuma güçlüğü olan öğrenciler için uygundur."], "kavram_yanilgilari": ["3 × 4’ün “3 + 4” olduğu düşüncesi.", "Gruplar eşit olmadan da çarpma yazılabileceği düşüncesi."], "sinirliliklar": ["Bir tabağa en fazla 6 elma, en fazla 5 tabak kullanılabilir.", "Bölme işlemi bu deneyde yer almaz."], "konusma_hizi": 0.92}</script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="ust">
+ <nav class="ust-nav" aria-label="Sayfa gezintisi">
+  <a class="geri" href="/lab/#rehber/carpma-tabaklari">Rehberli deney</a>
+  <a class="geri ana-don" href="/ogrenci.html#deney">← Deneylere dön</a>
+  <a class="geri" href="/lab/">Laboratuvar</a>
+ </nav>
+ <h1 id="baslik"></h1>
+ <div class="rozetler" id="rozetler"></div>
+ <span class="bosluk"></span>
+ <div class="ust-araclar">
+  <button type="button" class="anahtar" id="help-open">Nasıl kullanılır?</button>
+  <button type="button" class="anahtar" id="sesBtn" aria-pressed="true">🔊 Sesli yönerge</button>
+  <button type="button" class="anahtar" id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+  <button type="button" class="anahtar" id="sifirlaBtn">↺ Sıfırla</button>
+ </div>
+</header>
+<div id="ekranOkuyucu" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<main class="deney-main" id="ana">
+ <section class="sahne-kutu" aria-label="3B deney alanı">
+  <div id="sahne" role="application" aria-label="Deney düzeneği" aria-roledescription="3B deney sahnesi" aria-describedby="yardimSerit"></div>
+  <div class="yukleniyor" id="yukleniyor">3B laboratuvar yükleniyor…</div>
+  <div class="sahne-ust" id="gorunumler" role="group" aria-label="Kamera görünümleri"></div>
+  <div class="bildirimler" id="bildirimler" aria-live="polite" aria-atomic="false"></div>
+  <div class="inset" id="inset" hidden><span id="insetBaslik"></span><div class="gizli-kapak">?</div></div>
+  <div class="yardim-serit" id="yardimSerit">Sepetten tabağa sürükle veya boş tabağa dokun. Elmayı geri almak için sepete taşı.</div>
+  <div class="katman" id="baslangic">
+   <div class="kart-dialog" role="region" aria-labelledby="bslBaslik">
+    <h2 id="bslBaslik"></h2>
+    <p id="bslAmac"></p>
+    <details id="bslYardim"><summary>Nasıl kullanılır?</summary><ul id="bslNasil"></ul></details>
+    <a class="btn" href="/lab/#rehber/carpma-tabaklari">Rehberli deney</a>
+    <button type="button" class="btn ana" id="baslaBtn">Deneye başla ▶</button>
+   </div>
+  </div>
+  <div class="katman" id="bitis" hidden>
+   <div class="kart-dialog" role="dialog" aria-modal="true" aria-labelledby="btsBaslik">
+    <h2 id="btsBaslik">🎉 Tebrikler, tüm görevleri tamamladın!</h2>
+    <p id="btsOzet"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button type="button" class="btn ana" id="raporBtn2">🖨 Deney raporunu yazdır</button>
+     <a class="btn sari" href="../index.html">Başka deney seç</a>
+     <button type="button" class="btn" id="kalBtn">Deneyde kal</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <aside class="deney-panel" aria-label="Deney görevleri ve kontroller">
+  <section class="blok" aria-labelledby="gorevBaslik">
+   <h2 id="gorevBaslik">🎯 Görevler <span id="gorevSayac" style="margin-left:auto;font-size:.86rem;color:var(--muted)"></span></h2>
+   <div class="ilerleme" aria-hidden="true"><div id="gorevCubuk"></div></div>
+   <ol class="gorevler" id="gorevler"></ol>
+  </section>
+  <section class="blok" aria-labelledby="kontrolBaslik">
+   <h2 id="kontrolBaslik">🎛 Deney düzeneği</h2>
+   <div id="kontroller"></div>
+  </section>
+  <section class="blok" aria-labelledby="olcumBaslik" id="olcumBlok" hidden>
+   <h2 id="olcumBaslik">📏 Ölçümler <button type="button" class="btn kucuk" id="olcumOkuBtn" style="margin-left:auto" aria-label="Ölçümleri sesli dinle">🔊 Dinle</button></h2>
+   <dl class="olcumler" id="olcumler" aria-live="polite" aria-atomic="false"></dl>
+  </section>
+  <section class="blok" aria-labelledby="defterBaslik">
+   <h2 id="defterBaslik">📓 Gözlem defteri <button type="button" class="btn kucuk" id="raporBtn" style="margin-left:auto">🖨 Rapor</button></h2>
+   <ol class="defter" id="defter" aria-live="off"></ol>
+  </section>
+  <section class="blok">
+   <details class="ogretmen">
+    <summary>👩‍🏫 Öğretmen için</summary>
+    <p><b>Kazanımlar</b></p>
+    <ul class="kazanimlar" id="kazanimlar"></ul>
+    <div id="ogretmenNot"></div>
+   </details>
+  </section>
+ </aside>
+ <section class="rapor" id="rapor"></section>
+</main>
+<footer class="lab-alt">Denk · Sanal Laboratuvar · Tamamen çevrimdışı çalışır (yerel three.js + WebGL) · Modeller eğitim amaçlı sadeleştirilmiştir.</footer>
+<script>
+setTimeout(() => {
+  const y = document.getElementById('yukleniyor');
+  if (y && !window.LAB_HAZIR) {
+    y.textContent = '3B sahne açılamadı. Sesli metin için rehberli deneyi aç.';
+  }
+}, 12000);
+</script>
+<script type="module" data-demo>
+import {start} from '../workbench.js'
+function KUR(W) {
+  const T = W.THREE;
+  W.laboratuvarKur({ zemin: 'ahsap', ahsapRenk: '#b5824e', arka: '#e9dfcf' });
+  // elma
+  const pts = []; for (let i = 0; i <= 32; i++) { const t = i / 32, a = t * Math.PI; let r = .3 * Math.sin(a) * (1 + .07 * Math.sin(2 * a)); let y = -.28 * Math.cos(a); if (t > .88) y -= (t - .88) * .75; if (t < .08) y += (.08 - t) * .6; pts.push(new T.Vector2(Math.max(r, .001), y)); }
+  const elmaGeo = new T.LatheGeometry(pts, 40);
+  const elmaMat = new T.MeshPhysicalMaterial({ map: W.doku(256, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#5e0b0b'); g.addColorStop(.25, '#b0141c'); g.addColorStop(.7, '#c8202a'); g.addColorStop(1, '#d7b03a'); c.fillStyle = g; c.fillRect(0, 0, w, h); for (let i = 0; i < 260; i++) { c.strokeStyle = `rgba(${W.rnd() < .5 ? '240,200,90' : '90,0,10'},${.08 + W.rnd() * .12})`; c.lineWidth = 1 + W.rnd() * 2; const x = W.rnd() * w; c.beginPath(); c.moveTo(x, h * W.rnd()); c.lineTo(x + (W.rnd() - .5) * 8, h * W.rnd()); c.stroke(); } }), roughness: .38, clearcoat: .7, clearcoatRoughness: .25 });
+  const sapGeo = new T.CylinderGeometry(.015, .02, .18, 8), sapMat = W.mat('#4a3018', { roughness: .8 }), yGeo = new T.SphereGeometry(1, 12, 8), yMat = W.mat('#3f7a2a', { roughness: .6 });
+  const elma = () => { const g = new T.Group(); const m = new T.Mesh(elmaGeo, elmaMat); m.scale.set(.95, 1.12, .95); m.castShadow = true; g.add(m); const s = new T.Mesh(sapGeo, sapMat); s.position.y = .3; s.rotation.z = .25; g.add(s); const y = new T.Mesh(yGeo, yMat); y.scale.set(.11, .02, .05); y.position.set(.08, .33, 0); y.rotation.z = -.5; g.add(y); g.rotation.y = W.rnd() * 6; return g; };
+  // tabaklar
+  const tp = [[0.001, 0], [.62, 0], [.67, .02], [.98, .11], [1.04, .14], [1.01, .15], [.65, .05], [0.001, .05]].map(a => new T.Vector2(...a));
+  const tabakGeo = new T.LatheGeometry(tp, 64), tabakMat = new T.MeshPhysicalMaterial({ color: '#fbfbf8', roughness: .12, clearcoat: 1, clearcoatRoughness: .08 });
+  const YER = Array.from({length:6},(_,i)=>{
+    const a=i*Math.PI/3
+    return new T.Vector3(.59*Math.sin(a),.34,-.59*Math.cos(a))
+  })
+  const tabaklar = [-4.4, -2.2, 0, 2.2, 4.4].map((x, i) => { const t = new T.Mesh(tabakGeo, tabakMat.clone()); t.position.set(x, 0, 0); t.receiveShadow = true; t.castShadow = true; W.ekle(t); const g = new T.Group(); g.position.set(x, 0, 0); W.ekle(g); const et = W.etiket('0', [x, .15, 1.35], { sinif: 'buyuk' }); return { x, g, elmalar: [], et, i, t }; });
+  // sepet
+  const bp = []; for (let i = 0; i <= 16; i++) { const t = i / 16; bp.push(new T.Vector2(.7 + .45 * Math.sin(t * Math.PI / 2), t * .65)); } bp.unshift(new T.Vector2(.001, 0));
+  const sepetMat = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .85, map: W.doku(512, 256, (c, w, h) => { c.fillStyle = '#8a5a2b'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) for (let x = 0; x < w; x += 32) { c.fillStyle = ((x / 32 + y / 16) % 2) ? '#b07a3c' : '#9b6a32'; c.fillRect(x + 2, y + 2, 28, 12); } }, { tekrar: [3, 1] }), bumpMap: W.gurultu(128, 128, .6), bumpScale: 2 });
+  const sepet = new T.Group(); sepet.add(new T.Mesh(new T.LatheGeometry(bp, 48), sepetMat)); for (let i = 0; i < 9; i++) { const e = elma(); e.position.set((i % 3 - 1) * .42, .42 + Math.floor(i / 3) * .12, (Math.floor(i / 3) - 1) * .38); sepet.add(e); }
+  sepet.position.set(0, 0, 2.9); W.golge(sepet); W.ekle(sepet); W.etiket('Sepetten bir elma al', [0, .15, 4.35], { sinif: 'koyu', tut:sepet });
+  const ifadeEt = W.etiket('', [0, 2.1, -.6], { sinif: 'buyuk' });
+  const oT = W.olcum('Toplama ile'), oC = W.olcum('Çarpma ile'), oG = W.olcum('Toplam elma');
+  // görev sırası
+  const HEDEF = [{ id: 'g1', t: 3, n: 4, m: "3 tabağa 4'er elma koy" }, { id: 'g2', t: 2, n: 5, m: "2 tabağa 5'er elma koy" }, { id: 'g3', t: 4, n: 2, m: "4 tabağa 2'şer elma koy" }, { id: 'g4', t: 5, n: 3, m: '5 × 3 işlemini tabaklarla göster' }];
+  let hedefNo = 0;
+  function yerlestirTabak(tb) { tb.elmalar.forEach((e, i) => { const y = tb.elmalar.length===1 ? new T.Vector3(0,.33,0) : YER[Math.floor(i*6/tb.elmalar.length)]; W.stopTween(e.position); W.tw(e.position, { x: y.x, y: y.y + Math.floor(i / 6) * .5, z: y.z }, .25, 0, 'out'); }); }
+  // Aim at the visible plate, independently of the viewing angle and the apple's lift.
+  const here = new T.Vector3(0,.9,1)
+  function nearest(ev) {
+    const pt=new T.Vector2(ev.clientX,ev.clientY)
+    let best=null, distance=Infinity
+    for(const tb of tabaklar){
+      const center=W.ekran(new T.Vector3(tb.x,.15,0))
+      const radius=center.distanceTo(W.ekran(new T.Vector3(tb.x,.15,0).addScaledVector(new T.Vector3().setFromMatrixColumn(W.camera.matrixWorld,0),1.08)))
+      const d=pt.distanceTo(center)
+      if(d<Math.max(21,radius+3)&&d<distance){best=tb;distance=d}
+    }
+    return best
+  }
+  function highlight(target) {
+    for(const tb of tabaklar)tb.t.material.color.set(tb===target?(tb.elmalar.length===6?'#ffb39c':'#71e6ad'):'#fbfbf8')
+  }
+  function drag(e,origin) {
+    W.surukle(e,{
+      basla(){
+        W.stopTween(e.position)
+        if(origin){
+          origin.elmalar.splice(origin.elmalar.indexOf(e),1)
+          W.grup.attach(e)
+          yerlestirTabak(origin)
+          guncelle(false)
+        }
+      },
+      gesture(dx,dy,ev){
+        const pos=W.izle(e,ev,here)
+        // Lift near the table edge along the same camera ray, without moving away from the finger.
+        const eye=W.camera.position
+        if(pos.y<.48 && eye.y>.48)e.position.lerp(eye,(.48-pos.y)/(eye.y-pos.y))
+        highlight(nearest(ev))
+      },
+      birak(_,p,ev){
+        highlight(null)
+        W.suruklemeBirak(e)
+        const point=new T.Vector2(ev.clientX,ev.clientY)
+        const basket=W.ekran(new T.Vector3(0,.48,2.9))
+        const returned=point.distanceTo(basket)<Math.max(22,basket.distanceTo(W.ekran(new T.Vector3(1,.48,2.9))))
+        const tb=ev.type==='pointerup'?nearest(ev):null
+        if(!(tb && ekleElma(tb,e))){
+          if(origin && (tb || !returned || ev.type!=='pointerup'))ekleElma(origin,e)
+          else W.grup.remove(e)
+        }
+        guncelle(true)
+      }
+    })
+  }
+  function ekleElma(tb,e){
+    if(tb.elmalar.length>=6){W.bildir('Bir tabağa en fazla 6 elma sığar.', 'uyari');return false}
+    if(!e){e=elma();e.position.set(0,1.5,0);tb.g.add(e)}
+    else tb.g.attach(e)
+    tb.elmalar.push(e)
+    drag(e,tb)
+    yerlestirTabak(tb)
+    return true
+  }
+  W.surukle(sepet,{uret(){
+    const e=elma()
+    e.position.set(0,.9,2.9)
+    W.ekle(e)
+    drag(e,null)
+    return e
+  }})
+  tabaklar.forEach(tb=>W.tikla(tb.t,()=>{ekleElma(tb);guncelle(true)}))
+  function guncelle(bitti) {
+    const s = tabaklar.map(t => t.elmalar.length); tabaklar.forEach(t => { t.et.yaz(String(t.elmalar.length)); t.et.sinif('buyuk' + (t.elmalar.length ? ' mavi' : '')); });
+    const dolu = s.filter(x => x > 0), top = dolu.reduce((a, b) => a + b, 0); const esit = dolu.length >= 1 && dolu.every(x => x === dolu[0]);
+    const topMetin = dolu.length ? dolu.join(' + ') + ' = ' + top : '–'; const carpMetin = dolu.length && esit ? `${dolu.length} × ${dolu[0]} = ${top}` : dolu.length ? 'Gruplar eşit değil' : '–';
+    oT(topMetin); oC(carpMetin); oG(String(top));
+    ifadeEt.yaz(dolu.length ? (esit ? `${topMetin}   →   ${carpMetin}` : `${topMetin}   (gruplar eşit değil)`) : 'Tabaklar boş'); ifadeEt.sinif('buyuk ' + (dolu.length && esit && dolu.length > 1 ? 'yesil' : ''));
+    const h = HEDEF[hedefNo];
+    if (bitti && h && dolu.length === h.t && esit && dolu[0] === h.n) {
+      W.not(`${h.t} tabakta ${h.n}'er elma: ${Array(h.t).fill(h.n).join(' + ')} = ${top} yani ${h.t} × ${h.n} = ${top}.`); W.gorevTamam(h.id, `${h.t} × ${h.n} = ${top}`); hedefNo++; hedefYaz();
+    }
+  }
+  // panel
+  const b0 = W.bolum('Şimdiki görev'); const hp = document.createElement('p'); hp.style.cssText = 'margin:0;font-size:1.05rem;font-weight:700;width:100%;color:var(--text)'; b0.appendChild(hp);
+  function hedefYaz() { const h = HEDEF[hedefNo]; hp.textContent = h ? '🍎 ' + h.m : '✔ Tüm tabak görevleri bitti! Kendi çarpma işlemini kurabilirsin.'; }
+  hedefYaz();
+  const b1 = W.bolum('Tabaklar (klavyeyle de kullanılabilir)');
+  tabaklar.forEach((t, i) => { const s = document.createElement('div'); s.style.cssText = 'display:flex;align-items:center;gap:4px;width:100%'; const a = document.createElement('span'); a.textContent = `${i + 1}. tabak`; a.style.flex = '1'; s.appendChild(a); W.dugme(s, '−', () => { const e = t.elmalar.pop(); if (e) { W.suruklemeBirak(e); t.g.remove(e); } guncelle(true); }, { sinif: 'kucuk', aria: `${i + 1}. tabaktan elma al` }); W.dugme(s, '+', () => { ekleElma(t); guncelle(true); }, { sinif: 'kucuk', aria: `${i + 1}. tabağa elma koy` }); b1.appendChild(s); });
+  W.dugme(b1, '🧹 Tabakları boşalt', () => { tabaklar.forEach(t => { t.elmalar.splice(0).forEach(e => { W.suruklemeBirak(e); t.g.remove(e); }); }); guncelle(false); });
+  const b2 = W.bolum('Düşün');
+  W.soru(b2, '4 + 4 + 4 toplamını çarpma ile nasıl yazarız?', ['3 × 4', '4 + 3', '4 × 4'], 0, ok => { if (ok) { W.not('Aynı sayıyı tekrar tekrar toplamak çarpmadır: 4 + 4 + 4 = 3 × 4.'); W.gorevTamam('soru'); } });
+  W.soru(b2, 'Tahmin et: 6 tabakta 2\'şer elma olsaydı toplam kaç elma olurdu?', ['8', '12', '14'], 1, ok => { if (ok) { W.not('Zihinden: 6 × 2 = 2 + 2 + 2 + 2 + 2 + 2 = 12.'); W.gorevTamam('tahmin'); } });
+  W.gorunum('Önden', [0, 8.6, 12.4], [0, .3, 1]); W.gorunum('Üstten', [0, 14, 1.6], [0, 0, 1.35]);
+  W.camera.position.set(0, 8.6, 12.4); W.controls.target.set(0, .3, 1);
+  guncelle(false);
+}
+
+start(KUR)
+</script>
+</body>
+</html>

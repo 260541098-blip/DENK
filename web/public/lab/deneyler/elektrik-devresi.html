@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektrik Devresi Kurma · Sanal Laboratuvar · Denk</title>
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tema.css">
+<script src="/js/a11y-boot.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="application/json" id="lab-meta">{"baslik": "Elektrik Devresi Kurma", "siniflar": "4-5-6. sınıf", "ders": "Fen Bilimleri", "temalar": ["4. sınıf Ünite 7: Basit Elektrik Devreleri", "5. sınıf 6. Tema: YAŞAMIMIZDAKİ ELEKTRİK", "6. sınıf 6. Tema: ELEKTRİĞİN İLETİMİ VE DİRENÇ"], "kazanimlar": [{"kod": "F.4.7.1.1", "metin": "Basit elektrik devresini oluşturan devre elemanlarını işlevleri ile tanır."}, {"kod": "F.4.7.1.2", "metin": "Çalışan bir elektrik devresi kurar."}, {"kod": "FB.5.6.2", "metin": "Şemasını çizdiği elektrik devresine uygun deney yapabilme"}, {"kod": "FB.5.6.3", "metin": "Bir elektrik devresindeki ampul parlaklığını etkileyen değişkenlerin neler olduğuna ilişkin hipotez oluşturabilme"}, {"kod": "FB.6.6.1", "metin": "Maddelerin elektriği iletme durumlarını gösteren deney yapabilme"}, {"kod": "FB.6.6.2", "metin": "Elektrik devresindeki ampulün parlaklığının bağlı olduğu değişkenleri belirlemeye yönelik deney yapabilme"}, {"kod": "FB.6.6.3", "metin": "Ayarlanabilir direncin ampulün parlaklığına etkilerine yönelik bilimsel çıkarım yapabilme"}], "gorevler": [{"id": "kur", "metin": "Ampulü yakan bir devre kur", "ipucu": "En az bir pil ve bir ampul koy; diğer yuvalara kablo koy."}, {"id": "anahtar", "metin": "Anahtarla devreyi aç ve kapat", "ipucu": "Anahtarı bir yuvaya koy, sonra üzerine tıkla."}, {"id": "iletken", "metin": "En az 4 farklı maddeyi devrede dene", "ipucu": "Bir kablonun yerine kaşık, tahta, folyo gibi maddeleri koy."}, {"id": "parlak", "metin": "Ampulü daha parlak yak", "ipucu": "Pil sayısını artır."}, {"id": "seri", "metin": "İki ampulü aynı devreye bağlayıp parlaklığı karşılaştır", "ipucu": "İki ampul ve bir pil kullan."}, {"id": "direnc", "metin": "Ayarlanabilir dirençle parlaklığı değiştir", "ipucu": "Direnci bir yuvaya koy ve panelde kaydırıcıyı oynat."}, {"id": "soru", "metin": "Ampul parlaklığının nelere bağlı olduğunu seç", "ipucu": "Görev 4, 5 ve 6’da neleri değiştirdin?"}], "amac": "Çalışan bir elektrik devresi kurmak; maddelerin elektriği iletme durumunu ve ampul parlaklığını etkileyen değişkenleri deneyle belirlemek.", "nasil": ["Tepsideki parçaya dokunarak sıradaki yuvaya tak veya istediğin yuvaya sürükle. Takılı parçaya dokunarak çıkar.", "Yuvadaki anahtara tıklayarak aç/kapat.", "Klavyeyle çalışmak için paneldeki seçim kutularını kullan.", "Ayarlanabilir direnci panelde kaydırıcıyla değiştir."], "yardim": "Pil, ampul, anahtar ve iki kabloya dokun. Anahtarı kapat.", "ogretmen_onerisi": ["4. sınıfta yalnızca ilk iki görevi; 5. sınıfta parlaklık görevlerini; 6. sınıfta iletkenlik ve direnç görevlerini öne çıkarın.", "Öğrencilerden devreyi kurmadan önce şemasını çizmelerini isteyin, sonra modelde deneyip karşılaştırsınlar.", "Gerçek devre malzemesiyle (cep feneri pili, ampul) güvenli bir deneyle pekiştirin."], "kavram_yanilgilari": ["Elektriğin pilden ampule tek bir kabloyla gittiği, dönüş yoluna gerek olmadığı düşüncesi.", "Bütün metallerin aynı derecede ilettiği ya da hiçbir metal olmayan maddenin iletmediği düşüncesi (grafit iletkendir).", "Ampulün akımı tükettiği düşüncesi."], "sinirliliklar": ["Akımı gösteren noktalar temsilîdir; elektronların gerçek hızını ya da yönünü göstermez.", "Parlaklık basit bir dirençli model ile hesaplanır; ampulün ısınınca değişen direnci hesaba katılmaz.", "Kısa devre uyarısı eğitim amaçlıdır; gerçek pillerle kısa devre yapılmamalıdır."], "konusma_hizi": 0.92}</script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="ust">
+ <nav class="ust-nav" aria-label="Sayfa gezintisi">
+  <a class="geri" href="/lab/#rehber/elektrik-devresi">Rehberli deney</a>
+  <a class="geri ana-don" href="/ogrenci.html#deney">← Deneylere dön</a>
+  <a class="geri" href="/lab/">Laboratuvar</a>
+ </nav>
+ <h1 id="baslik"></h1>
+ <div class="rozetler" id="rozetler"></div>
+ <span class="bosluk"></span>
+ <div class="ust-araclar">
+  <button type="button" class="anahtar" id="help-open">Nasıl kullanılır?</button>
+  <button type="button" class="anahtar" id="sesBtn" aria-pressed="true">🔊 Sesli yönerge</button>
+  <button type="button" class="anahtar" id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+  <button type="button" class="anahtar" id="sifirlaBtn">↺ Sıfırla</button>
+ </div>
+</header>
+<div id="ekranOkuyucu" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<main class="deney-main" id="ana">
+ <section class="sahne-kutu" aria-label="3B deney alanı">
+  <div id="sahne" role="application" aria-label="Deney düzeneği" aria-roledescription="3B deney sahnesi" aria-describedby="yardimSerit"></div>
+  <div class="yukleniyor" id="yukleniyor">3B laboratuvar yükleniyor…</div>
+  <div class="sahne-ust" id="gorunumler" role="group" aria-label="Kamera görünümleri"></div>
+  <div class="bildirimler" id="bildirimler" aria-live="polite" aria-atomic="false"></div>
+  <div class="inset" id="inset" hidden><span id="insetBaslik"></span><div class="gizli-kapak">?</div></div>
+  <div class="yardim-serit" id="yardimSerit">Pil, ampul, anahtar ve iki kabloya dokun. Anahtarı kapat.</div>
+  <div class="katman" id="baslangic">
+   <div class="kart-dialog" role="region" aria-labelledby="bslBaslik">
+    <h2 id="bslBaslik"></h2>
+    <p id="bslAmac"></p>
+    <details id="bslYardim"><summary>Nasıl kullanılır?</summary><ul id="bslNasil"></ul></details>
+    <a class="btn" href="/lab/#rehber/elektrik-devresi">Rehberli deney</a>
+    <button type="button" class="btn ana" id="baslaBtn">Deneye başla ▶</button>
+   </div>
+  </div>
+  <div class="katman" id="bitis" hidden>
+   <div class="kart-dialog" role="dialog" aria-modal="true" aria-labelledby="btsBaslik">
+    <h2 id="btsBaslik">🎉 Tebrikler, tüm görevleri tamamladın!</h2>
+    <p id="btsOzet"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button type="button" class="btn ana" id="raporBtn2">🖨 Deney raporunu yazdır</button>
+     <a class="btn sari" href="../index.html">Başka deney seç</a>
+     <button type="button" class="btn" id="kalBtn">Deneyde kal</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <aside class="deney-panel" aria-label="Deney görevleri ve kontroller">
+  <section class="blok" aria-labelledby="gorevBaslik">
+   <h2 id="gorevBaslik">🎯 Görevler <span id="gorevSayac" style="margin-left:auto;font-size:.86rem;color:var(--muted)"></span></h2>
+   <div class="ilerleme" aria-hidden="true"><div id="gorevCubuk"></div></div>
+   <ol class="gorevler" id="gorevler"></ol>
+  </section>
+  <section class="blok" aria-labelledby="kontrolBaslik">
+   <h2 id="kontrolBaslik">🎛 Deney düzeneği</h2>
+   <div id="kontroller"></div>
+  </section>
+  <section class="blok" aria-labelledby="olcumBaslik" id="olcumBlok" hidden>
+   <h2 id="olcumBaslik">📏 Ölçümler <button type="button" class="btn kucuk" id="olcumOkuBtn" style="margin-left:auto" aria-label="Ölçümleri sesli dinle">🔊 Dinle</button></h2>
+   <dl class="olcumler" id="olcumler" aria-live="polite" aria-atomic="false"></dl>
+  </section>
+  <section class="blok" aria-labelledby="defterBaslik">
+   <h2 id="defterBaslik">📓 Gözlem defteri <button type="button" class="btn kucuk" id="raporBtn" style="margin-left:auto">🖨 Rapor</button></h2>
+   <ol class="defter" id="defter" aria-live="off"></ol>
+  </section>
+  <section class="blok">
+   <details class="ogretmen">
+    <summary>👩‍🏫 Öğretmen için</summary>
+    <p><b>Kazanımlar</b></p>
+    <ul class="kazanimlar" id="kazanimlar"></ul>
+    <div id="ogretmenNot"></div>
+   </details>
+  </section>
+ </aside>
+ <section class="rapor" id="rapor"></section>
+</main>
+<footer class="lab-alt">Denk · Sanal Laboratuvar · Tamamen çevrimdışı çalışır (yerel three.js + WebGL) · Modeller eğitim amaçlı sadeleştirilmiştir.</footer>
+<script>
+setTimeout(() => {
+  const y = document.getElementById('yukleniyor');
+  if (y && !window.LAB_HAZIR) {
+    y.textContent = '3B sahne açılamadı. Sesli metin için rehberli deneyi aç.';
+  }
+}, 12000);
+</script>
+<script type="module" data-demo>
+import {start} from '../workbench.js'
+function KUR(W) {
+  const T = W.THREE, YH = .17;
+  W.laboratuvarKur({ arka: '#cdd5de' });
+  // devre tahtası
+  const tahta = new T.Mesh(new W.RoundedBoxGeometry(8, .16, 4.6, 3, .05), W.mat('#fff', { map: W.ahsap('#c79a63', [1, 1]), roughness: .6 })); tahta.position.set(0, .08, -.8); tahta.receiveShadow = true; tahta.castShadow = true; W.ekle(tahta);
+  const bakir = new T.MeshStandardMaterial({ color: '#c8794a', metalness: 1, roughness: .3 });
+  const pirinc = new T.MeshStandardMaterial({ color: '#c9a24a', metalness: 1, roughness: .3 });
+  const P = (x, z) => new T.Vector3(x, YH + .05, z);
+  const segler = [[-3, .8, -3, -.2], [-3, -1.4, -3, -2.4], [-3, -2.4, -1.8, -2.4], [-.6, -2.4, .6, -2.4], [1.8, -2.4, 3, -2.4], [3, -2.4, 3, -1.4], [3, -.2, 3, .8], [3, .8, .6, .8], [-.6, .8, -3, .8]];
+  segler.forEach(([a, b, c, d]) => { const t = new T.Mesh(new T.TubeGeometry(new T.LineCurve3(P(a, b), P(c, d)), 4, .035, 10), bakir); t.castShadow = true; W.ekle(t); });
+  [[-3, .8], [-3, -2.4], [3, -2.4], [3, .8]].forEach(([x, z]) => { const s = new T.Mesh(new T.SphereGeometry(.05, 12, 8), bakir); s.position.copy(P(x, z)); W.ekle(s); });
+  const YUVA = [{ p: [-3, -.8], eksen: 'z' }, { p: [-1.2, -2.4], eksen: 'x' }, { p: [1.2, -2.4], eksen: 'x' }, { p: [3, -.8], eksen: 'z' }, { p: [0, .8], eksen: 'x' }].map((y, i) => ({ ...y, i, parca: null }));
+  YUVA.forEach(y => { const d = y.eksen === 'x' ? [1, 0] : [0, 1]; [-1, 1].forEach(s => { const k = new T.Mesh(new T.CylinderGeometry(.08, .09, .22, 16), pirinc); k.position.set(y.p[0] + d[0] * s * .6, YH + .1, y.p[1] + d[1] * s * .6); k.castShadow = true; W.ekle(k); }); const ip = new T.Mesh(new T.RingGeometry(.5, .56, 40), new T.MeshBasicMaterial({ color: '#0f766e', transparent: true, opacity: .55, side: T.DoubleSide })); ip.rotation.x = -Math.PI / 2; ip.position.set(y.p[0], YH + .01, y.p[1]); W.ekle(ip); y.halka = ip; });
+  // tepsi
+  const tepsi = new T.Mesh(new W.RoundedBoxGeometry(11, .1, 2.9, 3, .04), W.mat('#e5e7eb', { roughness: .6 })); tepsi.position.set(0, .05, 3.15); tepsi.receiveShadow = true; W.ekle(tepsi);
+  W.etiket('Bir parçaya dokun veya yuvaya sürükle', [0, .2, 4.75], { sinif: 'koyu kucuk' });
+  // parça üreticileri
+  const etiketDoku = (m, a, r) => W.yazi(m, { w: 256, h: 128, boyut: 52, arka: a, renk: r });
+  function pil() { const g = new T.Group(); const govde = new T.Mesh(new T.CylinderGeometry(.17, .17, .82, 32), [new T.MeshStandardMaterial({ map: etiketDoku('1,5 V  +', '#1f3b8a', '#fff'), roughness: .4 }), new T.MeshStandardMaterial({ color: '#c0c6ce', metalness: 1, roughness: .3 }), new T.MeshStandardMaterial({ color: '#c0c6ce', metalness: 1, roughness: .3 })]); govde.rotation.z = -Math.PI / 2; govde.position.y = .17; g.add(govde); const uc = new T.Mesh(new T.CylinderGeometry(.06, .06, .06, 16), new T.MeshStandardMaterial({ color: '#d4d8dd', metalness: 1, roughness: .2 })); uc.rotation.z = -Math.PI / 2; uc.position.set(.44, .17, 0); g.add(uc); [-1, 1].forEach(s => { const t = new T.Mesh(new T.CylinderGeometry(.015, .015, .3, 8), bakir); t.rotation.z = Math.PI / 2; t.position.set(s * .55, .1, 0); g.add(t); }); return g; }
+  function ampul() { const g = new T.Group(); const t = new T.Mesh(new W.RoundedBoxGeometry(.75, .12, .45, 2, .03), W.mat('#2d3340', { roughness: .5 })); t.position.y = .06; g.add(t); const duy = new T.Mesh(new T.CylinderGeometry(.11, .12, .22, 24), W.mat('#b8bec6', { metalness: 1, roughness: .35 })); duy.position.y = .23; g.add(duy); const cam = new T.Mesh(new T.SphereGeometry(.21, 32, 24), new T.MeshPhysicalMaterial({ color: '#fff', transmission: .92, roughness: .05, thickness: .05, emissive: '#ffcf66', emissiveIntensity: 0 })); cam.position.y = .5; cam.scale.y = 1.15; g.add(cam); const fil = new T.Mesh(new T.TorusGeometry(.06, .012, 8, 24), new T.MeshStandardMaterial({ color: '#555', emissive: '#ffb347', emissiveIntensity: 0 })); fil.position.y = .48; g.add(fil); const isik = new T.PointLight('#ffd27a', 0, 6, 2); isik.position.y = .5; g.add(isik); [-1, 1].forEach(s => { const k = new T.Mesh(new T.CylinderGeometry(.015, .015, .3, 8), bakir); k.rotation.z = Math.PI / 2; k.position.set(s * .5, .08, 0); g.add(k); }); g.userData.parla = b => { const v = Math.min(b, 2.5); cam.material.emissiveIntensity = v * 1.6; fil.material.emissiveIntensity = v * 6; isik.intensity = v * 5; }; return g; }
+  function anahtarP() { const g = new T.Group(); const t = new T.Mesh(new W.RoundedBoxGeometry(1, .1, .4, 2, .03), W.mat('#f1efe8', { roughness: .4 })); t.position.y = .05; g.add(t); [-.38, .38].forEach(x => { const v = new T.Mesh(new T.CylinderGeometry(.06, .06, .1, 16), pirinc); v.position.set(x, .14, 0); g.add(v); }); const kol = new T.Group(); kol.position.set(-.38, .17, 0); const cubuk = new T.Mesh(new T.BoxGeometry(.8, .035, .1), W.mat('#c0c6ce', { metalness: 1, roughness: .25 })); cubuk.position.x = .4; kol.add(cubuk); const tut = new T.Mesh(new T.SphereGeometry(.07, 16, 12), W.mat('#111827', { roughness: .4 })); tut.position.set(.75, .05, 0); kol.add(tut); g.add(kol); g.userData.ayarla = acik => { W.tw(kol.rotation, { z: acik ? .55 : 0 }, .25); }; g.userData.ayarla(true); return g; }
+  function kablo() { const g = new T.Group(); const egri = new T.CatmullRomCurve3([new T.Vector3(-.55, .08, 0), new T.Vector3(-.3, .3, .12), new T.Vector3(.3, .3, -.12), new T.Vector3(.55, .08, 0)]); g.add(new T.Mesh(new T.TubeGeometry(egri, 24, .045, 10), W.mat('#dc2626', { roughness: .45 }))); [-1, 1].forEach(s => { const u = new T.Mesh(new T.CylinderGeometry(.025, .025, .14, 8), bakir); u.rotation.z = Math.PI / 2; u.position.set(s * .6, .08, 0); g.add(u); }); return g; }
+  function direnc() { const g = new T.Group(); const c = new T.Mesh(new T.CylinderGeometry(.16, .16, .9, 24), W.mat('#e8e1d2', { roughness: .7 })); c.rotation.z = Math.PI / 2; c.position.y = .2; g.add(c); for (let i = 0; i < 22; i++) { const r = new T.Mesh(new T.TorusGeometry(.165, .012, 6, 24), bakir); r.rotation.y = Math.PI / 2; r.position.set(-.4 + i * .038, .2, 0); g.add(r); } const ray = new T.Mesh(new T.BoxGeometry(.95, .03, .04), W.mat('#9ca3af', { metalness: 1, roughness: .3 })); ray.position.y = .45; g.add(ray); const surgu = new T.Mesh(new T.BoxGeometry(.12, .12, .16), W.mat('#111827', { roughness: .4 })); surgu.position.set(0, .4, 0); g.add(surgu); [-1, 1].forEach(s => { const a = new T.Mesh(new T.BoxGeometry(.05, .45, .2), W.mat('#4b5563')); a.position.set(s * .48, .2, 0); g.add(a); }); g.userData.surgu = surgu; return g; }
+  function cubuk(renk, r = .05, o = {}) { const g = new T.Group(); const m = new T.Mesh(new T.CylinderGeometry(r, r, 1.15, 16), o.mat || W.mat(renk, o)); m.rotation.z = Math.PI / 2; m.position.y = r + .02; g.add(m); return g; }
+  function kasik() { const g = new T.Group(); const mm = W.mat('#d1d5db', { metalness: 1, roughness: .15 }); const sap = new T.Mesh(new T.BoxGeometry(.75, .03, .08), mm); sap.position.set(.15, .05, 0); g.add(sap); const kep = new T.Mesh(new T.SphereGeometry(.16, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mm); kep.scale.set(1.4, .35, 1); kep.rotation.x = Math.PI; kep.position.set(-.38, .08, 0); g.add(kep); return g; }
+  function folyo() { const g = new T.Group(); const geo = new T.IcosahedronGeometry(.2, 3); const p = geo.attributes.position, v = new T.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); v.multiplyScalar(1 + (W.rnd() - .5) * .3); v.x *= 2.8; p.setXYZ(i, v.x, v.y, v.z); } geo.computeVertexNormals(); const m = new T.Mesh(geo, W.mat('#d9dde2', { metalness: 1, roughness: .35, flatShading: true })); m.position.y = .2; g.add(m); return g; }
+  function cetvel() { const g = new T.Group(); const m = new T.Mesh(new T.BoxGeometry(1.15, .03, .22), new T.MeshPhysicalMaterial({ color: '#93c5fd', transmission: .6, roughness: .2, thickness: .03 })); m.position.y = .03; g.add(m); return g; }
+  function silgi() { const g = new T.Group(); const m = new T.Mesh(new W.RoundedBoxGeometry(.6, .18, .28, 3, .05), W.mat('#f9a8d4', { roughness: .8 })); m.position.y = .09; g.add(m); return g; }
+  const TANIM = [
+    ['pil', 'Pil (1,5 V)', pil, { gerilim: 1.5, iletken: true, r: 0 }], ['pil', 'Pil (1,5 V)', pil, { gerilim: 1.5, iletken: true, r: 0 }],
+    ['ampul', 'Ampul', ampul, { iletken: true, r: 5 }], ['ampul', 'Ampul', ampul, { iletken: true, r: 5 }],
+    ['anahtar', 'Anahtar', anahtarP, { iletken: true, r: 0 }],
+    ['kablo', 'Kablo', kablo, { iletken: true, r: 0 }], ['kablo', 'Kablo', kablo, { iletken: true, r: 0 }], ['kablo', 'Kablo', kablo, { iletken: true, r: 0 }],
+    ['direnc', 'Ayarlanabilir direnç', direnc, { iletken: true, r: 5 }],
+    ['malzeme', 'Metal kaşık', kasik, { iletken: true, r: .05 }], ['malzeme', 'Tahta çubuk', () => cubuk('#fff', .06, { map: W.ahsap('#a0703f', [1, 1]) }), { iletken: false }],
+    ['malzeme', 'Plastik cetvel', cetvel, { iletken: false }], ['malzeme', 'Alüminyum folyo', folyo, { iletken: true, r: .05 }],
+    ['malzeme', 'Bakır tel', () => cubuk('#c8794a', .025, { metalness: 1, roughness: .25 }), { iletken: true, r: .02 }],
+    ['malzeme', 'Grafit (kalem ucu)', () => cubuk('#2f2f33', .04, { metalness: .4, roughness: .45 }), { iletken: true, r: 2 }],
+    ['malzeme', 'Silgi', silgi, { iletken: false }], ['malzeme', 'Cam çubuk', () => cubuk('#fff', .05, { mat: new T.MeshPhysicalMaterial({ color: '#fff', transmission: 1, roughness: .05, thickness: .1 }) }), { iletken: false }],
+  ];
+  const parcalar = TANIM.map(([tip, ad, uret, oz], i) => {
+    const g = uret(); W.golge(g, true, true); g.userData = { ...g.userData, tip, ad, ...oz, yuva: null };
+    { const bb = new T.Box3().setFromObject(g), bs = bb.getSize(new T.Vector3()); const hb = new T.Mesh(new T.BoxGeometry(Math.max(bs.x, .4) + .08, Math.max(bs.y, .3) + .08, Math.max(bs.z, .4) + .08), new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); hb.position.copy(bb.getCenter(new T.Vector3())); g.add(hb); }
+    const sira = i < 9 ? 0 : 1, sutun = i < 9 ? i : i - 9; const n = sira === 0 ? 9 : 8; g.userData.ev = new T.Vector3(-4.8 + sutun * (9.6 / (n - 1)), .1, sira === 0 ? 2.45 : 3.85);
+    g.position.copy(g.userData.ev); W.ekle(g);
+    g.userData.et = W.etiket(ad, [0, -.05, .42], { ebeveyn: g, sinif: 'kucuk', tut:g });
+    return g;
+  });
+  const anahtarParca = parcalar.find(p => p.userData.tip === 'anahtar'); let anahtarAcik = true;
+  const direncParca = parcalar.find(p => p.userData.tip === 'direnc');
+  function yerlestir(p, y) { if (y) { y.parca = p; p.userData.yuva = y; p.position.set(y.p[0], YH, y.p[1]); // Pillerin artı uçları seri bağlantıda aynı yönde olmalı.
+    p.rotation.y = y.eksen === 'z' ? (y.i===3?-1:1)*Math.PI / 2 : (y.i===4&&p.userData.tip==='pil'?Math.PI:0); } else { p.userData.yuva = null; p.position.copy(p.userData.ev); p.rotation.y = 0; } }
+  const durum=W.etiket('',[0,.4,-.8],{sinif:'kucuk koyu'})
+  function enYakin(q){
+    let en=null,d=1.08
+    YUVA.forEach(y=>{
+      const dd=Math.hypot(q.x-y.p[0],q.z-y.p[1])
+      if(dd<d){d=dd;en=y}
+    })
+    return en
+  }
+  function isaret(en){
+    YUVA.forEach(y=>{
+      y.halka.material.color.set(y===en?'#ffc409':'#0f766e')
+      y.halka.material.opacity=y===en?1:.55
+      y.halka.scale.setScalar(y===en?1.32:1)
+    })
+  }
+  let basPos = null;
+  parcalar.forEach(p => W.surukle(p, {
+    yukseklik: .7,
+    basla: () => { basPos = p.position.clone(); if (p.userData.yuva) { p.userData.yuva.parca = null; hesapla(); } YUVA.forEach(y => y.halka.material.opacity = .9); },
+    hareket: (_,q)=>isaret(enYakin(q)),
+    birak: () => {
+      isaret(null);
+      const eski = p.userData.yuva; const tiklama = basPos && Math.hypot(p.position.x - basPos.x, p.position.z - basPos.z) < .22;
+      if(tiklama){
+        if(eski&&p===anahtarParca){yerlestir(p,eski);anahtarCevir()}
+        else if(eski)yerlestir(p,null)
+        else {
+          const bos=YUVA.find(y=>!y.parca)
+          if(!bos)W.bildir('Bir parçayı değiştirmek için yenisini üzerine sürükle.','bilgi')
+          yerlestir(p,bos)
+        }
+        hesapla()
+        return
+      }
+      const en=enYakin(p.position)
+      if (en) { if (en.parca && en.parca !== p) { const diger = en.parca; if (eski) yerlestir(diger, eski); else yerlestir(diger, null); } yerlestir(p, en); }
+      else yerlestir(p, null);
+      if (!en && eski) eski.parca = null;
+      hesapla();
+    }
+  }));
+  // akım noktaları
+  const yol = [[-3, .8], [-3, -2.4], [3, -2.4], [3, .8]]; const cevre = 2 * (6 + 3.2);
+  const nokta = new T.InstancedMesh(new T.SphereGeometry(.045, 10, 8), new T.MeshBasicMaterial({ color: '#fde047' }), 44); nokta.visible = false; W.ekle(nokta);
+  const m4 = new T.Matrix4(); let akimFaz = 0, akimGoster = false, sonI = 0;
+  const yolNokta = s => { s = ((s % cevre) + cevre) % cevre; const kenar = [3.2, 6, 3.2, 6]; for (let k = 0; k < 4; k++) { if (s <= kenar[k]) { const a = yol[k], b = yol[(k + 1) % 4]; const t = s / kenar[k]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; } s -= kenar[k]; } return yol[0]; };
+  W.herKare(h => { if (!akimGoster || sonI <= 0) { nokta.visible = false; return; } nokta.visible = true; akimFaz += h * sonI * 4; for (let i = 0; i < 44; i++) { const [x, z] = yolNokta(akimFaz + i * cevre / 44); m4.makeTranslation(x, YH + .07, z); nokta.setMatrixAt(i, m4); } nokta.instanceMatrix.needsUpdate = true; });
+  // ölçümler
+  const oD = W.olcum('Devre'), oV = W.olcum('Pil gerilimi (toplam)'), oA = W.olcum('Ampul parlaklığı'), oR = W.olcum('Not');
+  const denenen = new Map(); let anahtarGordu = { acikSonuk: false, kapaliYanik: false }, direncMin = 9, direncMax = 0;
+  function hesapla() {
+    const y = YUVA.map(x => x.parca); const icerik = y.filter(Boolean);
+    const piller = icerik.filter(p => p.userData.tip === 'pil'), ampuller = icerik.filter(p => p.userData.tip === 'ampul');
+    const V = piller.reduce((a, p) => a + p.userData.gerilim, 0); let R = icerik.reduce((a, p) => a + (p.userData.r || 0), 0) + .05;
+    const eksik = y.some(x => !x), yalitkan = icerik.find(p => !p.userData.iletken), anahtarVar = icerik.includes(anahtarParca);
+    let kapali = !eksik && !yalitkan && !(anahtarVar && anahtarAcik); let I = 0, not = '';
+    if (eksik) not = 'Boş yuva var: devre açık.'; else if (yalitkan) not = `${yalitkan.userData.ad} elektriği iletmiyor: devre açık.`; else if (anahtarVar && anahtarAcik) not = 'Anahtar açık: devre açık.'; else if (V === 0) { not = 'Devrede pil yok: elektrik enerjisi kaynağı gerekli.'; kapali = false; }
+    if (kapali && V > 0) { I = V / R; if (!ampuller.length && R < .5) not = '⚠ Kısa devre! Pil uçları direnç olmadan bağlandı. Gerçek hayatta pil ısınır ve tehlikelidir.'; else not = 'Akım devreden geçiyor.'; }
+    sonI = I;
+    durum.yaz(eksik ? (5-icerik.length)+' boş yuva' : yalitkan ? 'Yalıtkan · Akım yok' : anahtarVar&&anahtarAcik?'Anahtara dokun': !V?'Pil gerekli': !ampuller.length&&R<.5?'Kısa devre':W.fmt(I,2)+' A')
+    durum.sinif(kapali&&R>=.5?'kucuk yesil':'kucuk koyu')
+    const P0 = .45, parl = ampuller.map(a => I * I * a.userData.r / P0);
+    parcalar.filter(p => p.userData.tip === 'ampul').forEach(a => a.userData.parla(ampuller.includes(a) ? I * I * 5 / P0 : 0));
+    oD(kapali && V > 0 ? 'Kapalı (akım var)' : 'Açık (akım yok)'); oV(W.fmt(V, 1) + ' V'); oA(ampuller.length ? ampuller.map((_, i) => '%' + Math.round(parl[i] * 100)).join(' · ') + (parl.some(b => b > 1.6) ? ' (aşırı parlak: gerçekte ampul yanıp bozulabilir)' : '') : '–'); oR(not);
+    const yanar = parl.some(b => b > .05);
+    // görevler
+    if (yanar) W.gorevTamam('kur', 'Pil, ampul ve iletkenlerle kapalı devre kuruldu');
+    if (anahtarVar && !eksik && !yalitkan && piller.length && ampuller.length) { if (anahtarAcik) anahtarGordu.acikSonuk = true; else if (yanar) anahtarGordu.kapaliYanik = true; if (anahtarGordu.acikSonuk && anahtarGordu.kapaliYanik) W.gorevTamam('anahtar', 'Anahtar kapanınca ampul yanıyor, açılınca sönüyor'); }
+    const malz = icerik.filter(p => p.userData.tip === 'malzeme');
+    if (malz.length === 1 && piller.length && ampuller.length && !eksik && !(anahtarVar && anahtarAcik)) { const m = malz[0]; const others = icerik.filter(p => p !== m).every(p => p.userData.iletken); if (others && !denenen.has(m.userData.ad)) { denenen.set(m.userData.ad, m.userData.iletken); W.not(`${m.userData.ad}: ${m.userData.iletken ? 'iletken — ampul yandı' + (m.userData.r >= 1 ? ' ama daha sönük' : '') : 'yalıtkan — ampul yanmadı'}.`); if (denenen.size >= 4) W.gorevTamam('iletken', denenen.size + ' malzeme test edildi'); } }
+    if (parl.some(b => b >= 1.9)) W.gorevTamam('parlak', 'Pil sayısı artınca ampul daha parlak yandı');
+    if (ampuller.length === 2 && parl.every(b => b > .05 && b < .9)) { W.not('İki ampul aynı devreye seri bağlanınca her biri tek ampule göre daha sönük yandı.'); W.gorevTamam('seri'); }
+    if (icerik.includes(direncParca) && yanar) { direncMin = Math.min(direncMin, parl[0]); direncMax = Math.max(direncMax, parl[0]); if (direncMax - direncMin > .3) W.gorevTamam('direnc', 'Direnç arttıkça ampul sönükleşti'); }
+    rapor();
+  }
+  function anahtarCevir() { anahtarAcik = !anahtarAcik; anahtarParca.userData.ayarla(anahtarAcik); anahtarBtn.textContent = anahtarAcik ? '🔌 Anahtarı kapat' : '🔌 Anahtarı aç'; W.not('Anahtar ' + (anahtarAcik ? 'açıldı' : 'kapatıldı') + '.'); }
+  // panel
+  const b1 = W.bolum('Devre');
+  const anahtarBtn = W.dugme(b1, '🔌 Anahtarı kapat', () => { anahtarCevir(); hesapla(); });
+  W.anahtar(b1, '⚡ Akımı göster (temsilî)', v => { akimGoster = v; });
+  W.dugme(b1, '🧹 Tahtayı boşalt', () => { YUVA.forEach(y => { if (y.parca) { yerlestir(y.parca, null); y.parca = null; } }); hesapla(); });
+  W.kaydirici(b1, { etiket: 'Ayarlanabilir direnç', min: 0, max: 20, adim: 1, deger: 5, birim: ' Ω (temsilî)', degisti: v => { direncParca.userData.r = v; direncParca.userData.surgu.position.x = -.4 + v / 20 * .8; hesapla(); } });
+  const b2 = W.bolum('Klavyeyle yerleştir');
+  const secY = document.createElement('select'), secP = document.createElement('select'); [secY, secP].forEach(s => { s.className = 'btn kucuk'; b2.appendChild(s); });
+  YUVA.forEach((y, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `Yuva ${i + 1}`; secY.appendChild(o); });
+  parcalar.forEach((p, i) => { const o = document.createElement('option'); o.value = i; o.textContent = p.userData.ad; secP.appendChild(o); });
+  secY.setAttribute('aria-label', 'Yuva seç'); secP.setAttribute('aria-label', 'Parça seç');
+  W.dugme(b2, 'Yerleştir', () => { const y = YUVA[+secY.value], p = parcalar[+secP.value]; if (p.userData.yuva) p.userData.yuva.parca = null; if (y.parca && y.parca !== p) yerlestir(y.parca, null); yerlestir(p, y); hesapla(); }, { sinif: 'kucuk' });
+  W.dugme(b2, 'Yuvayı boşalt', () => { const y = YUVA[+secY.value]; if (y.parca) { yerlestir(y.parca, null); y.parca = null; } hesapla(); }, { sinif: 'kucuk' });
+  YUVA.forEach((y, i) => W.etiket(`Yuva ${i + 1}`, [y.p[0] + (y.eksen === 'z' ? -.75 : 0), YH + .05, y.p[1] + (y.eksen === 'x' ? (y.p[1] < 0 ? -.5 : .5) : 0)], { sinif: 'kucuk koyu' }));
+  const tablo = document.createElement('div'); tablo.style.cssText = 'width:100%;font-size:.85rem'; W.bolum('İletkenlik tablosu').appendChild(tablo);
+  function rapor() { tablo.innerHTML = denenen.size ? [...denenen].map(([a, i]) => `<div>${i ? '✅' : '⛔'} ${a}: <b>${i ? 'iletken' : 'yalıtkan'}</b></div>`).join('') : '<i>Bir kablonun yerine malzeme koyup devreyi kapatınca sonuç buraya yazılır.</i>'; }
+  const b4 = W.bolum('Düşün');
+  W.soru(b4, 'Bir devredeki ampulün parlaklığı nelere bağlıdır?', ['Pil sayısına, ampul sayısına ve devredeki dirence', 'Kabloların rengine', 'Anahtarın büyüklüğüne'], 0, ok => { if (ok) { W.not('Ampulün parlaklığı pil sayısına (gerilim), ampul sayısına ve devredeki dirence bağlıdır.'); W.gorevTamam('soru'); } });
+  W.gorunum('Genel', [0, 10.5, 9.6], [0, 0, .9]); W.gorunum('Devre', [0, 7, 3.2], [0, 0, -.8]); W.gorunum('Tepsi', [0, 5, 7.5], [0, 0, 3.2]);
+  W.camera.position.set(0, 10.5, 9.6); W.controls.target.set(0, 0, .9);
+  hesapla();
+}
+
+start(KUR)
+</script>
+</body>
+</html>

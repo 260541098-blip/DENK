@@ -1,0 +1,594 @@
+[
+ {
+  "grade": 1,
+  "subject": "Matematik",
+  "sourceTitle": "Arithmetic/Addition and Subtraction",
+  "author": "Wikibooks katkıcıları",
+  "url": "https://en.wikibooks.org/wiki/Arithmetic/Addition_and_Subtraction",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Sepette kaç elma var?",
+   "İki küçük grubu birleştirip toplamı bulabilirim.",
+   "Sepette 3 kırmızı elma var. Sepete 2 yeşil elma daha koy. Şimdi 5 elman oldu.",
+   "Sepetteki 5 elmaya 2 elma daha eklersen kaç elman olur?",
+   "7 elma. 5’ten sonra iki adım say. 6, 7.",
+   "Toplama"
+  ],
+  "ar": [
+   "كم تفاحة في السلّة؟",
+   "أستطيع جمع مجموعتين صغيرتين لمعرفة المجموع.",
+   "في السلّة 3 تفاحات حمراء. أضف إليها تفاحتين خضراوين. صار في السلّة 5 تفاحات.",
+   "في السلّة 5 تفاحات. كم تفاحة تصبح فيها إذا أضفت تفاحتين أخريين؟",
+   "7 تفاحات. عُدّ خطوتين بعد 5 فتصل إلى 6 ثم 7.",
+   "الجمع"
+  ],
+  "id": "math0",
+  "simple": "Toplama iki grubu birleştirir. 3 elma ve 2 elma birlikte 5 elma eder.",
+  "audio": {
+   "tr": [
+    "tr0.mp3",
+    78568
+   ],
+   "ar": [
+    "ar0.mp3",
+    63828
+   ]
+  }
+ },
+ {
+  "grade": 2,
+  "subject": "Matematik",
+  "sourceTitle": "Arithmetic/Number Operations/Multiplication",
+  "author": "Wikibooks katkıcıları",
+  "url": "https://en.wikibooks.org/wiki/Arithmetic/Number_Operations/Multiplication",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Saksılardaki tohumlar",
+   "Eşit gruplardaki nesnelerin toplamını çarparak bulabilirim.",
+   "Her saksıya 4 tohum ek. Üç saksı için 4, 8, 12 diye sayabilirsin. Üç kere dört, 12 tohum eder.",
+   "Her birinde 4 tohum olan 5 saksıda toplam kaç tohum var?",
+   "20 tohum. Dörder sayınca 4, 8, 12, 16, 20 sayılarına ulaşırsın.",
+   "Çarpma"
+  ],
+  "ar": [
+   "بذور في أصص الزرع",
+   "أستطيع استخدام الضرب لحساب عدد الأشياء في مجموعات متساوية.",
+   "ازرع 4 بذور في كل أصيص. لثلاثة أصص يمكنك العدّ أربعًا أربعًا إلى 4 ثم 8 ثم 12. ثلاث مرات أربع بذور تساوي 12 بذرة.",
+   "كم بذرة في 5 أصص إذا كان في كل أصيص 4 بذور؟",
+   "20 بذرة. عند العدّ أربعًا أربعًا نحصل على 4 ثم 8 ثم 12 ثم 16 ثم 20.",
+   "الضرب"
+  ],
+  "id": "math1",
+  "simple": "3 saksı var. Her birine 4 tohum koy. 4 + 4 + 4 = 12 tohum.",
+  "audio": {
+   "tr": [
+    "tr1.mp3",
+    87658
+   ],
+   "ar": [
+    "ar1.mp3",
+    71928
+   ]
+  }
+ },
+ {
+  "grade": 4,
+  "subject": "Matematik",
+  "sourceTitle": "Arithmetic/Fractions",
+  "author": "Wikibooks katkıcıları",
+  "url": "https://en.wikibooks.org/wiki/Arithmetic/Fractions",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Renkli kâğıt şerit",
+   "Eş parçalardan kaçının boyandığını kesirle gösterebilirim.",
+   "Bir kâğıt şeridi 8 eş parçaya ayırıp iki parçayı boya. Boyalı kısım sekizde ikidir. Pay 2, payda 8 olur.",
+   "Aynı şeritte 3 parça daha boyarsan boyalı kısmın payı ve paydası kaç olur?",
+   "Pay 5, payda 8 olur. Boyalı parça sayısı 5’e çıkar. Toplam parça sayısı değişmez.",
+   "Pay ve payda"
+  ],
+  "ar": [
+   "شريط ورقي ملوّن",
+   "أستطيع كتابة كسر يعبّر عن عدد الأجزاء الملوّنة من بين أجزاء متساوية.",
+   "قسّم شريطًا ورقيًا إلى 8 أجزاء متساوية ولوّن جزأين. الجزء الملوّن يساوي اثنين من ثمانية. البسط 2 والمقام 8.",
+   "إذا لوّنت 3 أجزاء أخرى من الشريط نفسه، فكم يصبح البسط والمقام؟",
+   "البسط 5 والمقام 8. أصبح عدد الأجزاء الملوّنة 5 وبقي عدد الأجزاء الكلّي كما هو.",
+   "البسط والمقام"
+  ],
+  "id": "math2",
+  "simple": "Şeridin 8 parçası var. 2 parça boyalı. Kesir 2/8 olur.",
+  "audio": {
+   "tr": [
+    "tr2.mp3",
+    91420
+   ],
+   "ar": [
+    "ar2.mp3",
+    65448
+   ]
+  }
+ },
+ {
+  "grade": 7,
+  "subject": "Matematik",
+  "sourceTitle": "Basic Algebra/Proportions and Proportional Reasoning/Percents",
+  "author": "Wikibooks katkıcıları",
+  "url": "https://en.wikibooks.org/wiki/Basic_Algebra/Proportions_and_Proportional_Reasoning/Percents",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Kütüphanede yüzde avı",
+   "Bir grubun bütün içindeki payını yüzde olarak gösterebilirim.",
+   "Kitaplığın bir rafında 25 kitaptan 6 tanesi şiir kitabı. Kitap sayılarını 4 ile çarparsan aynı oranda 100 kitaptan 24’ü şiir kitabı olur. Şiir kitaplarının oranı yüzde 24’tür.",
+   "Başka bir raftaki 25 kitaptan 9’u öykü kitabı. Bu raftaki kitapların yüzde kaçı öykü kitabı?",
+   "Yüzde 36. 25’i 100 yapmak için 4 ile çarparız. 9’u da 4 ile çarparak 36’yı buluruz.",
+   "Yüzde"
+  ],
+  "ar": [
+   "النسب المئوية في المكتبة",
+   "أستطيع التعبير عن حصة مجموعة من الكل بنسبة مئوية.",
+   "على رفّ في المكتبة 6 كتب شعر من أصل 25 كتابًا. إذا ضربنا العددين في 4، نحصل على 24 كتاب شعر من أصل 100 كتاب بالنسبة نفسها. نسبة كتب الشعر هي 24 بالمئة.",
+   "على رفّ آخر 9 كتب قصص من أصل 25 كتابًا. ما النسبة المئوية لكتب القصص على هذا الرفّ؟",
+   "36 بالمئة. نضرب 25 في 4 لنحصل على 100، ونضرب 9 في 4 أيضًا لنحصل على 36.",
+   "النسبة المئوية"
+  ],
+  "id": "math3",
+  "simple": "Yüzde, yüz parçadan kaçını seçtiğini anlatır. 25 kitaptan 6 tanesi, 100 kitaptan 24 tanesiyle aynı orandadır.",
+  "audio": {
+   "tr": [
+    "tr3.mp3",
+    132955
+   ],
+   "ar": [
+    "ar3.mp3",
+    106164
+   ]
+  }
+ },
+ {
+  "grade": 3,
+  "subject": "Fen Bilimleri",
+  "sourceTitle": "Wikijunior:Big Book of Fun Science Experiments/Why does it rain?",
+  "author": "Wikibooks katkıcıları",
+  "url": "https://en.wikibooks.org/wiki/Wikijunior:Big_Book_of_Fun_Science_Experiments/Why_does_it_rain%3F",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Islak tahta nasıl kurur?",
+   "Suyun sıvı hâlden gaz hâline geçmesine örnek ver.",
+   "Islak bezle tahtaya bir çember çiz. Bir süre sonra çember kaybolur. Tahtadaki sıvı su buharlaşır ve havaya karışır.",
+   "Tahta kuruduğunda su hangi hâldedir?",
+   "Su, gaz hâlinde havaya karışmıştır.",
+   "Buharlaşma"
+  ],
+  "ar": [
+   "كيف يجفّ اللوح المبلّل؟",
+   "أعط مثالًا على تحوّل الماء من سائل إلى غاز.",
+   "ارسم دائرة على اللوح بقطعة قماش مبلّلة. بعد قليل تختفي الدائرة. يتبخّر الماء السائل على اللوح ويختلط بالهواء.",
+   "ما حالة الماء بعد أن يجفّ اللوح؟",
+   "اختلط الماء بالهواء في الحالة الغازية.",
+   "التبخّر"
+  ],
+  "id": "science0",
+  "simple": "Tahtadaki su kurur. Sıvı su gaz olur. Havaya karışır.",
+  "audio": {
+   "tr": [
+    "tr4.mp3",
+    80919
+   ],
+   "ar": [
+    "ar4.mp3",
+    53136
+   ]
+  }
+ },
+ {
+  "grade": 4,
+  "subject": "Fen Bilimleri",
+  "sourceTitle": "Wikijunior:Big Book of Fun Science Experiments/Floating compass",
+  "author": "Wikibooks katkıcıları",
+  "url": "https://en.wikibooks.org/wiki/Wikijunior:Big_Book_of_Fun_Science_Experiments/Floating_compass",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Pusulanın iğnesi nereye döner?",
+   "Mıknatısın pusulada nasıl kullanıldığını açıkla.",
+   "Pusulanın iğnesi küçük bir mıknatıstır. Masadaki pusulanın kutusunu yavaşça çevir. Dünya’nın manyetik alanı, serbestçe dönen iğneyi yeniden kuzey ve güney doğrultusuna getirir.",
+   "Pusula kutusu dönse de iğneyi yönlendiren nedir?",
+   "Dünya’nın manyetik alanıdır.",
+   "Mıknatıs"
+  ],
+  "ar": [
+   "إلى أين تتجه إبرة البوصلة؟",
+   "اشرح كيف يُستخدم المغناطيس في البوصلة.",
+   "إبرة البوصلة مغناطيس صغير. أدِر علبة البوصلة ببطء على الطاولة. يعيد المجال المغناطيسي للأرض توجيه الإبرة الحرّة على امتداد خط الشمال والجنوب.",
+   "ما الذي يوجّه الإبرة حتى عند تدوير علبة البوصلة؟",
+   "المجال المغناطيسي للأرض.",
+   "المغناطيس"
+  ],
+  "id": "science1",
+  "simple": "Pusulanın iğnesi bir mıknatıstır. İğnenin yönünü Dünya’nın manyetik alanı belirler.",
+  "audio": {
+   "tr": [
+    "tr5.mp3",
+    102705
+   ],
+   "ar": [
+    "ar5.mp3",
+    70092
+   ]
+  }
+ },
+ {
+  "grade": 5,
+  "subject": "Fen Bilimleri",
+  "sourceTitle": "General Astronomy/Phases of the Moon",
+  "author": "Wikibooks katkıcıları",
+  "url": "https://en.wikibooks.org/wiki/General_Astronomy/Phases_of_the_Moon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Hilal nasıl dolunay olur?",
+   "Ay’ın evrelerini Dünya’dan görünen aydınlık kısımla ilişkilendir.",
+   "Bir lambanın önündeki topa farklı yönlerden bak. Topun aydınlık yüzünün bazen azını, bazen tamamını görürsün. Ay Dünya’nın çevresinde dolanırken biz de Güneş’in aydınlattığı yüzü farklı açılardan görürüz.",
+   "Ay’ın aydınlık yüzünün tamamına yakınını gördüğümüz evrenin adı nedir?",
+   "Dolunay.",
+   "Ay’ın evreleri"
+  ],
+  "ar": [
+   "كيف يصبح الهلال بدرًا؟",
+   "اربط أطوار القمر بمقدار ما نراه من جانبه المضيء من الأرض.",
+   "انظر من زوايا مختلفة إلى كرة أمام مصباح. أحيانًا ترى جزءًا صغيرًا من جانبها المضيء وأحيانًا تراه كلّه. عندما يدور القمر حول الأرض نرى من زوايا مختلفة الجانب الذي تضيئه الشمس.",
+   "ما اسم الطور الذي نرى فيه الجانب المضيء من القمر بأكمله تقريبًا؟",
+   "البدر.",
+   "أطوار القمر"
+  ],
+  "id": "science2",
+  "simple": "Güneş, Ay’ın bir yüzünü aydınlatır. Ay dönerken aydınlık kısmın farklı bölümlerini görürüz.",
+  "audio": {
+   "tr": [
+    "tr6.mp3",
+    120103
+   ],
+   "ar": [
+    "ar6.mp3",
+    81432
+   ]
+  }
+ },
+ {
+  "grade": 8,
+  "subject": "Fen Bilimleri",
+  "sourceTitle": "Wikijunior:Biology/Kingdoms/Plants",
+  "author": "Wikibooks katkıcıları",
+  "url": "https://en.wikibooks.org/wiki/Wikijunior:Biology/Kingdoms/Plants",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Fesleğen besinini nasıl üretir?",
+   "Fotosentez için gereken maddeleri ve enerji kaynağını belirle.",
+   "Penceredeki fesleğen kökleriyle su, yapraklarıyla havadan karbondioksit alır. Yapraklar ışık enerjisini kullanarak bu iki maddeden şeker üretir. Bu sırada oksijen açığa çıkar.",
+   "Fesleğen şekeri üretmek için gereken enerjiyi nereden alır?",
+   "Işıktan alır.",
+   "Fotosentez"
+  ],
+  "ar": [
+   "كيف يصنع الريحان غذاءه؟",
+   "حدّد المواد اللازمة للبناء الضوئي ومصدر الطاقة.",
+   "تمتصّ نبتة الريحان عند النافذة الماء بجذورها وثاني أكسيد الكربون من الهواء بأوراقها. تستخدم الأوراق طاقة الضوء لصنع السكّر من هاتين المادتين. وينطلق الأكسجين خلال هذه العملية.",
+   "من أين يحصل الريحان على الطاقة اللازمة لصنع السكّر؟",
+   "من الضوء.",
+   "البناء الضوئي"
+  ],
+  "id": "science3",
+  "simple": "Bitki su ve karbondioksit alır. Işıkla şeker üretir. Oksijen açığa çıkar.",
+  "audio": {
+   "tr": [
+    "tr7.mp3",
+    111169
+   ],
+   "ar": [
+    "ar7.mp3",
+    80136
+   ]
+  }
+ },
+ {
+  "grade": 1,
+  "subject": "Türkçe",
+  "sourceTitle": "ünlü — Vikisözlük",
+  "url": "https://tr.wiktionary.org/wiki/%C3%BCnl%C3%BC",
+  "author": "Vikisözlük katkıcıları",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Elmanın ilk sesi",
+   "Ünlü sesleri ayırt et.",
+   "Elma derken ilk sesi uzat. E sesini çıkarırken hava ağzından rahatça geçer. E bir ünlüdür.",
+   "Elma sözcüğünde e dışında hangi ünlü var?",
+   "A sesi.",
+   "Ünlü"
+  ],
+  "ar": [
+   "الصوت الأول في كلمة elma",
+   "ميّز حروف العلة التركية.",
+   "مدّ الصوت الأول في كلمة elma. يخرج الهواء بسهولة عند نطق e، وهو حرف علة.",
+   "ما حرف العلة الآخر في elma؟",
+   "الحرف a.",
+   "حرف علة"
+  ],
+  "id": "language0",
+  "simple": "Elma de. İlk ses e. E bir ünlüdür.",
+  "audio": {
+   "tr": [
+    "tr8.mp3",
+    71672
+   ],
+   "ar": [
+    "ar8.mp3",
+    42876
+   ]
+  }
+ },
+ {
+  "grade": 2,
+  "subject": "Türkçe",
+  "sourceTitle": "hece — Vikisözlük",
+  "url": "https://tr.wiktionary.org/wiki/hece",
+  "author": "Vikisözlük katkıcıları",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Alkışla say",
+   "Bir kelimeyi hecelerine ayır.",
+   "Kelebek kelimesini yavaşça söyle. Ke, le, bek derken her parça için bir kez alkışla. Bu parçaların her biri bir hecedir.",
+   "Kelebek kaç hecelidir?",
+   "Üç hecelidir.",
+   "Hece"
+  ],
+  "ar": [
+   "عدّ بالتصفيق",
+   "قسّم كلمة إلى مقاطع.",
+   "انطق kelebek ببطء. صفّق مرة لكل جزء من ke وle وbek. كل جزء مقطع.",
+   "كم مقطعًا في kelebek؟",
+   "ثلاثة مقاطع.",
+   "مقطع"
+  ],
+  "id": "language1",
+  "simple": "Ke, le, bek. Her parça bir hece. Üç parça, üç hece.",
+  "audio": {
+   "tr": [
+    "tr9.mp3",
+    71515
+   ],
+   "ar": [
+    "ar9.mp3",
+    34128
+   ]
+  }
+ },
+ {
+  "grade": 3,
+  "subject": "Türkçe",
+  "sourceTitle": "eş anlamlı — Vikisözlük",
+  "url": "https://tr.wiktionary.org/wiki/e%C5%9F_anlaml%C4%B1",
+  "author": "Vikisözlük katkıcıları",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "İki ad, bir nesne",
+   "Eş anlamlı sözcüklere örnek ver.",
+   "Duygu, “Al kalemimi gördün mü?” diye soruyor. Arkadaşı kırmızı kalemi uzatıyor. Al ve kırmızı burada aynı rengi anlatır.",
+   "Al yerine hangi sözcüğü yazabilirsin?",
+   "Kırmızı.",
+   "Eş anlamlı"
+  ],
+  "ar": [
+   "اسمان لشيء واحد",
+   "أعط مثالاً عن الترادف.",
+   "سألت دويغو عن قلمها الأحمر مستخدمة كلمة al. أعطاها صديقها القلم الأحمر. تدل كلمتا al وkırmızı هنا على اللون ذاته.",
+   "بماذا تستبدل al هنا؟",
+   "kırmızı.",
+   "الترادف"
+  ],
+  "id": "language2",
+  "simple": "Al ve kırmızı aynı renge verilen iki addır.",
+  "audio": {
+   "tr": [
+    "tr10.mp3",
+    81389
+   ],
+   "ar": [
+    "ar10.mp3",
+    48708
+   ]
+  }
+ },
+ {
+  "grade": 4,
+  "subject": "Türkçe",
+  "sourceTitle": "zıt anlamlı — Vikisözlük",
+  "url": "https://tr.wiktionary.org/wiki/z%C4%B1t_anlaml%C4%B1",
+  "author": "Vikisözlük katkıcıları",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Tersini bul",
+   "Zıt anlamlı sözcükleri eşleştir.",
+   "Kütüphanenin kapısı sabah açık, akşam kapalı. Açık ve kapalı zıt anlamlıdır. Karşıt durumları anlatır.",
+   "Uzun bir ipin zıt özelliği nedir?",
+   "Kısa olması.",
+   "Zıt anlamlı"
+  ],
+  "ar": [
+   "اعثر على الضد",
+   "صل الكلمة بضدها.",
+   "باب المكتبة مفتوح صباحًا ومغلق مساء. تدل كلمتا açık وkapalı على حالتين متضادتين.",
+   "ما عكس صفة uzun لحبل طويل؟",
+   "قصير، أي kısa.",
+   "التضاد"
+  ],
+  "id": "language3",
+  "simple": "Açık ve kapalı birbirinin karşıtıdır.",
+  "audio": {
+   "tr": [
+    "tr11.mp3",
+    70261
+   ],
+   "ar": [
+    "ar11.mp3",
+    41256
+   ]
+  }
+ },
+ {
+  "grade": 5,
+  "subject": "Türkçe",
+  "sourceTitle": "deyim — Vikisözlük",
+  "url": "https://tr.wiktionary.org/wiki/deyim",
+  "author": "Vikisözlük katkıcıları",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Havaya uçan kim?",
+   "Bir deyimin anlamını cümleden çıkar.",
+   "Deniz ilk rozetini alınca sevinçten havalara uçtu. Deniz yerden yükselmedi. Havalara uçmak deyimi çok sevinmeyi anlatır.",
+   "Arkadaşım haberi alınca havalara uçtu. Ne hissetti?",
+   "Çok sevindi.",
+   "Deyim"
+  ],
+  "ar": [
+   "من طار؟",
+   "استنتج معنى التعبير من السياق.",
+   "طارت دنيز فرحًا عندما نالت شارتها الأولى. لم ترتفع عن الأرض. تعبير havalara uçmak يعني الفرح الشديد.",
+   "ما شعور صديقي إذا طار فرحًا بالخبر؟",
+   "فرح كثيرًا.",
+   "تعبير اصطلاحي"
+  ],
+  "id": "language4",
+  "simple": "Havalara uçmak bir deyimdir. Çok sevinmek demektir.",
+  "audio": {
+   "tr": [
+    "tr12.mp3",
+    87188
+   ],
+   "ar": [
+    "ar12.mp3",
+    50976
+   ]
+  }
+ },
+ {
+  "grade": 6,
+  "subject": "Türkçe",
+  "sourceTitle": "sıfat — Vikisözlük",
+  "url": "https://tr.wiktionary.org/wiki/s%C4%B1fat",
+  "author": "Vikisözlük katkıcıları",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Çantayı tarif et",
+   "Bir ismi niteleyen sıfatı bul.",
+   "Askıda iki çanta var. Mavi çantayı istediğimde hangisini alacağını anlarsın. Mavi sözcüğü çantanın rengini belirten bir sıfattır.",
+   "Büyük çanta sözünde sıfat hangisidir?",
+   "Büyük. Çantanın boyutunu anlatır.",
+   "Sıfat"
+  ],
+  "ar": [
+   "صف الحقيبة",
+   "حدّد الصفة التي تصف اسمًا.",
+   "هناك حقيبتان معلقتان. إذا طلبت الحقيبة الزرقاء فستعرف أيهما أريد. كلمة mavi صفة تحدد لون الحقيبة.",
+   "ما الصفة في büyük çanta؟",
+   "büyük تدل على الحجم الكبير.",
+   "صفة"
+  ],
+  "id": "language5",
+  "simple": "Mavi çanta. Mavi, çantanın rengini söyler. Mavi bir sıfattır.",
+  "audio": {
+   "tr": [
+    "tr13.mp3",
+    83740
+   ],
+   "ar": [
+    "ar13.mp3",
+    48060
+   ]
+  }
+ },
+ {
+  "grade": 7,
+  "subject": "Türkçe",
+  "sourceTitle": "zarf — Vikisözlük",
+  "url": "https://tr.wiktionary.org/wiki/zarf",
+  "author": "Vikisözlük katkıcıları",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Nasıl yürüdü?",
+   "Hareketin nasıl yapıldığını belirten sözcüğü bul.",
+   "Ece uyuyan kedinin yanından sessizce geçti. Nasıl geçti diye soralım. Sessizce sözcüğü geçme eyleminin nasıl yapıldığını anlatan bir zarftır.",
+   "Ali yavaşça yürüdü cümlesindeki zarf hangisidir?",
+   "Yavaşça.",
+   "Zarf"
+  ],
+  "ar": [
+   "كيف سار؟",
+   "حدّد كيفية حدوث الفعل.",
+   "مرّت إيجه بهدوء قرب القطة النائمة. كيف مرّت؟ كلمة sessizce توضّح كيفية المرور.",
+   "ما الكلمة التي تبيّن الكيفية في Ali yavaşça yürüdü؟",
+   "yavaşça أي ببطء.",
+   "ظرف الكيفية"
+  ],
+  "id": "language6",
+  "simple": "Ece nasıl geçti? Sessizce. Sessizce bir zarftır.",
+  "audio": {
+   "tr": [
+    "tr14.mp3",
+    86561
+   ],
+   "ar": [
+    "ar14.mp3",
+    45252
+   ]
+  }
+ },
+ {
+  "grade": 8,
+  "subject": "Türkçe",
+  "sourceTitle": "mecaz — Vikisözlük",
+  "url": "https://tr.wiktionary.org/wiki/mecaz",
+  "author": "Vikisözlük katkıcıları",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "tr": [
+   "Sözler ısıtır mı?",
+   "Gerçek anlam ile mecazı ayırt et.",
+   "Sıcak çorba derken sıcaklığı ölçebiliriz. Sıcak bir karşılama ise bize içten davranıldığını anlatır. İkinci örnekte sıcak sözcüğü mecaz anlamdadır.",
+   "Soğuk bir bakış ifadesinde soğuk nasıl kullanılmıştır?",
+   "Mecaz anlamda. Mesafeli bir bakışı anlatır.",
+   "Mecaz"
+  ],
+  "ar": [
+   "هل تدفئ الكلمات؟",
+   "ميّز المعنى الحقيقي من المجازي.",
+   "يمكن قياس حرارة الحساء الساخن. لكن الاستقبال الدافئ يدل على الود. تستخدم كلمة sıcak في المثال الثاني مجازيًا.",
+   "هل البرودة حقيقية في عبارة نظرة باردة؟",
+   "هي مجاز يدل على الجفاء.",
+   "المجاز"
+  ],
+  "id": "language7",
+  "simple": "Sıcak karşılama içten davranmayı anlatır. Sıcak sözü burada mecazdır.",
+  "audio": {
+   "tr": [
+    "tr15.mp3",
+    97376
+   ],
+   "ar": [
+    "ar15.mp3",
+    55188
+   ]
+  }
+ }
+]

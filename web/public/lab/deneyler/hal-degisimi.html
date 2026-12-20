@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hâl Değişimi ve Isınma Grafiği · Sanal Laboratuvar · Denk</title>
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tema.css">
+<script src="/js/a11y-boot.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="application/json" id="lab-meta">{"baslik": "Hâl Değişimi ve Isınma Grafiği", "siniflar": "6-8. sınıf", "ders": "Fen Bilimleri", "temalar": ["6. sınıf 5. Tema: MADDENİN AYIRT EDİCİ ÖZELLİKLERİ", "8. sınıf Ünite 4: Madde ve Endüstri"], "kazanimlar": [{"kod": "FB.6.5.2", "metin": "Maddelerin erime, donma ve kaynama noktasını gösteren deney yapabilme"}, {"kod": "F.8.4.5.1", "metin": "Isınmanın maddenin cinsine, kütlesine ve/veya sıcaklık değişimine bağlı olduğunu deney yaparak keşfeder."}, {"kod": "F.8.4.5.2", "metin": "Hâl değiştirmek için gerekli ısının maddenin cinsi ve kütlesiyle ilişkili olduğunu deney yaparak keşfeder."}, {"kod": "F.8.4.5.3", "metin": "Maddelerin hâl değişimi ve ısınma grafiğini çizerek yorumlar."}], "gorevler": [{"id": "basla", "metin": "Isıtıcıyı aç ve buzu ısıtmaya başla", "ipucu": "Paneldeki 'Isıtıcıyı aç' düğmesine bas."}, {"id": "erime", "metin": "Buz erirken termometrenin ne gösterdiğini seç", "ipucu": "Grafikte 0 °C çizgisine bak."}, {"id": "kaynama", "metin": "Suyun kaynama sıcaklığını seç", "ipucu": "Kabarcıklar çıkmaya başladığında termometreye bak."}, {"id": "grafik", "metin": "Grafikteki yatay bölümlerin anlamını seç", "ipucu": "Yatay bölümler hangi sıcaklıklarda oluşuyor?"}, {"id": "kutle", "metin": "Aynı ısıtıcıyla iki farklı kütlenin erime süresini karşılaştır", "ipucu": "Önce 100 g, sonra 300 g buzla deneyi erime bitene kadar yap."}, {"id": "guc", "metin": "Aynı kütleyle iki farklı ısıtıcı gücünü karşılaştır", "ipucu": "250 W ve 750 W ile erime sürelerine bak."}], "amac": "Buzun ısıtılarak suya ve su buharına dönüşmesini izlemek; hâl değişimi sırasında sıcaklığın sabit kaldığını grafikle göstermek.", "nasil": ["Isıtıcıya dokun ve kabı sağdaki altlığa taşı. Termometreyi kabın içinde sürükle.", "Panelde 'Isıtıcıyı aç' düğmesine bas; termometreyi ve grafiği izle.", "Kütleyi ya da ısıtıcı gücünü değiştirince yeni bir deney başlar; önceki çizgi grafikte kalır.", "Zaman 20 kat hızlıdır; ⏩ düğmesiyle 60 kata çıkarabilirsin.", "Sahneyi döndürüp kabarcıkları ve buharı yakından incele."], "yardim": "Isıtıcıya dokun. Isıyı kesmek için kabı sağdaki altlığa sürükle.", "ogretmen_onerisi": ["6. sınıfta erime ve kaynama noktalarına, 8. sınıfta kütle ve ısı ilişkisine ve grafik yorumuna odaklanın.", "Öğrencilerden ısıtmaya başlamadan önce grafiği tahmin ederek çizmelerini isteyin; sonra modelin çizdiğiyle karşılaştırın.", "Günlük yaşamdan örneklerle (kaynayan makarna suyu, buzlu içecek) ısı alışverişini tartışın."], "kavram_yanilgilari": ["Isıtmaya devam edilirse kaynayan suyun sıcaklığının artmaya devam edeceği düşüncesi.", "Isı ile sıcaklığın aynı şey olduğu düşüncesi.", "Buz erirken ısı almadığı düşüncesi."], "sinirliliklar": ["Isıtıcının verdiği ısının tamamının maddeye geçtiği, çevreye ısı kaybı olmadığı kabul edilir.", "Deniz seviyesindeki basınç kabul edilir (kaynama noktası 100 °C).", "Öz ısı ve hâl değişim ısısı değerleri ders kitaplarında yaygın kullanılan yaklaşık değerlerdir (buz 2,1; su 4,18 J/g·°C; erime 334; buharlaşma 2260 J/g).", "Kaynama 3 dakika sonra durdurulur; buharlaşan suyun azalması tam olarak modellenmez."], "konusma_hizi": 1.0}</script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="ust">
+ <nav class="ust-nav" aria-label="Sayfa gezintisi">
+  <a class="geri" href="/lab/#rehber/hal-degisimi">Rehberli deney</a>
+  <a class="geri ana-don" href="/ogrenci.html#deney">← Deneylere dön</a>
+  <a class="geri" href="/lab/">Laboratuvar</a>
+ </nav>
+ <h1 id="baslik"></h1>
+ <div class="rozetler" id="rozetler"></div>
+ <span class="bosluk"></span>
+ <div class="ust-araclar">
+  <button type="button" class="anahtar" id="help-open">Nasıl kullanılır?</button>
+  <button type="button" class="anahtar" id="sesBtn" aria-pressed="true">🔊 Sesli yönerge</button>
+  <button type="button" class="anahtar" id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+  <button type="button" class="anahtar" id="sifirlaBtn">↺ Sıfırla</button>
+ </div>
+</header>
+<div id="ekranOkuyucu" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<main class="deney-main" id="ana">
+ <section class="sahne-kutu" aria-label="3B deney alanı">
+  <div id="sahne" role="application" aria-label="Deney düzeneği" aria-roledescription="3B deney sahnesi" aria-describedby="yardimSerit"></div>
+  <div class="yukleniyor" id="yukleniyor">3B laboratuvar yükleniyor…</div>
+  <div class="sahne-ust" id="gorunumler" role="group" aria-label="Kamera görünümleri"></div>
+  <div class="bildirimler" id="bildirimler" aria-live="polite" aria-atomic="false"></div>
+  <div class="inset" id="inset" hidden><span id="insetBaslik"></span><div class="gizli-kapak">?</div></div>
+  <div class="yardim-serit" id="yardimSerit">Isıtıcıya dokun. Isıyı kesmek için kabı sağdaki altlığa sürükle.</div>
+  <div class="katman" id="baslangic">
+   <div class="kart-dialog" role="region" aria-labelledby="bslBaslik">
+    <h2 id="bslBaslik"></h2>
+    <p id="bslAmac"></p>
+    <details id="bslYardim"><summary>Nasıl kullanılır?</summary><ul id="bslNasil"></ul></details>
+    <a class="btn" href="/lab/#rehber/hal-degisimi">Rehberli deney</a>
+    <button type="button" class="btn ana" id="baslaBtn">Deneye başla ▶</button>
+   </div>
+  </div>
+  <div class="katman" id="bitis" hidden>
+   <div class="kart-dialog" role="dialog" aria-modal="true" aria-labelledby="btsBaslik">
+    <h2 id="btsBaslik">🎉 Tebrikler, tüm görevleri tamamladın!</h2>
+    <p id="btsOzet"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button type="button" class="btn ana" id="raporBtn2">🖨 Deney raporunu yazdır</button>
+     <a class="btn sari" href="../index.html">Başka deney seç</a>
+     <button type="button" class="btn" id="kalBtn">Deneyde kal</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <aside class="deney-panel" aria-label="Deney görevleri ve kontroller">
+  <section class="blok" aria-labelledby="gorevBaslik">
+   <h2 id="gorevBaslik">🎯 Görevler <span id="gorevSayac" style="margin-left:auto;font-size:.86rem;color:var(--muted)"></span></h2>
+   <div class="ilerleme" aria-hidden="true"><div id="gorevCubuk"></div></div>
+   <ol class="gorevler" id="gorevler"></ol>
+  </section>
+  <section class="blok" aria-labelledby="kontrolBaslik">
+   <h2 id="kontrolBaslik">🎛 Deney düzeneği</h2>
+   <div id="kontroller"></div>
+  </section>
+  <section class="blok" aria-labelledby="olcumBaslik" id="olcumBlok" hidden>
+   <h2 id="olcumBaslik">📏 Ölçümler <button type="button" class="btn kucuk" id="olcumOkuBtn" style="margin-left:auto" aria-label="Ölçümleri sesli dinle">🔊 Dinle</button></h2>
+   <dl class="olcumler" id="olcumler" aria-live="polite" aria-atomic="false"></dl>
+  </section>
+  <section class="blok" aria-labelledby="defterBaslik">
+   <h2 id="defterBaslik">📓 Gözlem defteri <button type="button" class="btn kucuk" id="raporBtn" style="margin-left:auto">🖨 Rapor</button></h2>
+   <ol class="defter" id="defter" aria-live="off"></ol>
+  </section>
+  <section class="blok">
+   <details class="ogretmen">
+    <summary>👩‍🏫 Öğretmen için</summary>
+    <p><b>Kazanımlar</b></p>
+    <ul class="kazanimlar" id="kazanimlar"></ul>
+    <div id="ogretmenNot"></div>
+   </details>
+  </section>
+ </aside>
+ <section class="rapor" id="rapor"></section>
+</main>
+<footer class="lab-alt">Denk · Sanal Laboratuvar · Tamamen çevrimdışı çalışır (yerel three.js + WebGL) · Modeller eğitim amaçlı sadeleştirilmiştir.</footer>
+<script>
+setTimeout(() => {
+  const y = document.getElementById('yukleniyor');
+  if (y && !window.LAB_HAZIR) {
+    y.textContent = '3B sahne açılamadı. Sesli metin için rehberli deneyi aç.';
+  }
+}, 12000);
+</script>
+<script type="module" data-demo>
+import {start} from '../workbench.js'
+function KUR(W) {
+  const T = W.THREE;
+  W.laboratuvarKur({ arka: '#cbd3dc' });
+  // ısıtıcı
+  const isitici = new T.Group(); W.ekle(isitici);
+  const govde = new T.Mesh(new W.RoundedBoxGeometry(2.2, .5, 2.2, 3, .08), W.mat('#e5e7eb', { roughness: .35, metalness: .2 })); govde.position.y = .25; isitici.add(govde);
+  const plakaMat = new T.MeshStandardMaterial({ color: '#2b2b2b', roughness: .5, metalness: .3, emissive: '#ff3d0f', emissiveIntensity: 0 });
+  const plaka = new T.Mesh(new T.CylinderGeometry(.85, .85, .05, 64), plakaMat); plaka.position.y = .52; isitici.add(plaka);
+  const dugmeM = new T.Mesh(new T.CylinderGeometry(.13, .13, .1, 24), W.mat('#111827')); dugmeM.rotation.x = Math.PI / 2; dugmeM.position.set(.65, .25, 1.12); isitici.add(dugmeM);
+  const led = new T.Mesh(new T.SphereGeometry(.04, 12, 8), new T.MeshStandardMaterial({ color: '#7f1d1d', emissive: '#ef4444', emissiveIntensity: 0 })); led.position.set(-.6, .3, 1.11); isitici.add(led);
+  W.golge(isitici);
+  W.tikla(isitici,()=>oynatBtn.click())
+  // beherglas
+  const R = .78, H = 1.5, Y0 = .55;
+  const camMat = new T.MeshPhysicalMaterial({ color: '#eaf6ff', roughness: .04, metalness: 0, transparent: true, opacity: .2, clearcoat: 1, side: T.DoubleSide, depthWrite: false });
+  const p = [[0.001, 0], [R, 0], [R + .03, .03], [R + .03, H], [R + .09, H + .04], [R + .07, H + .06], [R, H + .01], [R, .04], [0.001, .04]].map(a => new T.Vector2(...a));
+  const beher = new T.Mesh(new T.LatheGeometry(p, 64), camMat); beher.position.y = Y0; beher.renderOrder = 3; W.ekle(beher);
+  const olcek = W.doku(512, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(255,255,255,.9)'; c.fillStyle = 'rgba(255,255,255,.9)'; c.font = 'bold 22px system-ui'; for (let i = 1; i <= 8; i++) { const y = h - i * h / 9.5; c.lineWidth = 3; c.beginPath(); c.moveTo(20, y); c.lineTo(i % 2 ? 60 : 90, y); c.stroke(); if (i % 2 === 0) c.fillText(i * 50 + ' mL', 100, y + 8); } });
+  const olcekM = new T.Mesh(new T.CylinderGeometry(R + .035, R + .035, H, 48, 1, true, -.6, 1.2), new T.MeshBasicMaterial({ map: olcek, transparent: true, depthWrite: false })); olcekM.position.y = Y0 + H / 2; W.ekle(olcekM);
+  const suMat = new T.MeshPhysicalMaterial({ color: '#4fa3e3', roughness: .12, metalness: 0, transparent: true, opacity: .82, clearcoat: 1, depthWrite: false });
+  const su = new T.Mesh(new T.CylinderGeometry(R - .01, R - .01, 1, 64), suMat); su.position.y = Y0 + .04; W.ekle(su);
+  const buzMat = new T.MeshPhysicalMaterial({ color: '#e0f2fe', transmission: .65, roughness: .25, thickness: .4, ior: 1.31, attenuationColor: '#a5d8f3', attenuationDistance: .6 });
+  const buzlar = []; for (let i = 0; i < 6; i++) { const b = new T.Mesh(new W.RoundedBoxGeometry(.3, .3, .3, 3, .05), buzMat); b.castShadow = true; buzlar.push(b); W.ekle(b); b.userData.yer = [Math.cos(i * 1.05) * .38 * (i % 2 ? 1 : .55), Math.sin(i * 1.05) * .38 * (i % 2 ? 1 : .55), W.rnd() * 3]; }
+  // termometre
+  const termo = new T.Group(); termo.position.set(.35, Y0 + .08, -.25); termo.rotation.z = -.12; W.ekle(termo);
+  W.surukle(termo,{sinirla(p){
+    p.sub(kap.position)
+    const r=Math.hypot(p.x,p.z)
+    if(r>.45){p.x*=.45/r;p.z*=.45/r}
+    termoYer.copy(p);p.add(kap.position)
+  }})
+  const tup = new T.Mesh(new T.CylinderGeometry(.05, .05, 2.3, 16), new T.MeshPhysicalMaterial({ color: '#fff', roughness: .05, transparent: true, opacity: .3, clearcoat: 1, depthWrite: false })); tup.position.y = 1.15; termo.add(tup);
+  const hazne = new T.Mesh(new T.SphereGeometry(.065, 16, 12), W.mat('#dc2626', { roughness: .3 })); hazne.position.y = .02; termo.add(hazne);
+  const sutun = new T.Mesh(new T.CylinderGeometry(.022, .022, 1, 10), new T.MeshStandardMaterial({ color: '#dc2626', emissive: '#7f1d1d', emissiveIntensity: .3 })); termo.add(sutun);
+  const termoEt = W.etiket('–10,0 °C', [0, 2.5, 0], { ebeveyn: termo, sinif: 'buyuk koyu' });
+  const isikEt=W.etiket('Isıtıcıyı aç', [0, .3, 1.45], { sinif: 'kucuk mavi',tut:isitici })
+  const kap=new T.Group();W.ekle(kap)
+  W.etiket('Kabı taşı', [-.88, 1.6, 0], { sinif: 'kucuk',ebeveyn:kap,tut:kap })
+  W.etiket('Termometre', [-.45, 1.83, 0], { sinif: 'kucuk',ebeveyn:termo,tut:termo })
+  const altlik=new T.Mesh(new T.CylinderGeometry(.96,.99,.09,48),W.mat('#146566'))
+  altlik.position.set(2.28,.045,0);W.ekle(altlik)
+  W.etiket('Altlık',[2.28,.19,.76],{sinif:'kucuk',tut:altlik})
+  // kabarcık ve buhar
+  const NB = 70, kab = new T.InstancedMesh(new T.SphereGeometry(.03, 10, 8), new T.MeshPhysicalMaterial({ color: '#fff', transmission: .8, roughness: 0, thickness: .02 }), NB); W.ekle(kab);
+  const kb = []; for (let i = 0; i < NB; i++) kb.push({ x: (W.rnd() - .5) * 1.2, z: (W.rnd() - .5) * 1.2, y: W.rnd(), s: .5 + W.rnd() });
+  const buharDoku = W.doku(64, 64, c => { const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); });
+  const NS = 120, bpos = new Float32Array(NS * 3), bg = new T.BufferGeometry(); bg.setAttribute('position', new T.BufferAttribute(bpos, 3));
+  const buhar = new T.Points(bg, new T.PointsMaterial({ map: buharDoku, size: .6, transparent: true, opacity: 0, depthWrite: false })); W.ekle(buhar);
+  const bb = []; for (let i = 0; i < NS; i++) bb.push({ t: W.rnd() * 3, x: (W.rnd() - .5) * 1, z: (W.rnd() - .5) * 1, v: [(W.rnd() - .5) * .3, .5 + W.rnd() * .4, (W.rnd() - .5) * .3] });
+  const m4 = new T.Matrix4();
+  // Termometre bağımsız tutulabilir. Kabın tamamı taşınınca diğer parçaları izler.
+  kap.add(beher,olcekM,su,...buzlar,kab,buhar)
+  kap.position.set(0,0,0)
+  let plakada=true,tasiniyor=false
+  const konum=W.olcum('Isı aktarımı')
+  function aktarim(){
+    oynatBtn.textContent=calisiyor?'⏸ Isıtıcıyı kapat':plakada?'▶ Isıtıcıyı aç':'▶ Kabı geri koy ve ısıt'
+    isikEt.yaz(calisiyor?'Isıtıcıyı kapat':plakada?'Isıtıcıyı aç':'Geri koy ve ısıt')
+    konum(tasiniyor?'Kap taşınıyor':!plakada?'Altlıkta · Isı almıyor':calisiyor?'Isınıyor · '+guc+' W':'Isıtıcı kapalı')
+  }
+  function koy(plakaUstunde){
+    tasiniyor=false;plakada=plakaUstunde
+    kap.position.set(plakada?0:altlik.position.x,plakada?0:.09-Y0,0)
+    termo.position.copy(kap.position).add(termoYer)
+    aktarim()
+  }
+  const termoYer=termo.position.clone()
+  W.surukle(kap,{
+    yukseklik:.23,
+    basla(){tasiniyor=true;aktarim()},
+    sinirla(q){q.x=T.MathUtils.clamp(q.x,0,altlik.position.x);q.z=0},
+    hareket(){termo.position.copy(kap.position).add(termoYer)},
+    birak(){koy(kap.position.x<1.14)}
+  })
+  W.tikla(altlik,()=>koy(!plakada))
+  // simülasyon
+  const c_buz = 2.1, L_e = 334, c_su = 4.18, L_b = 2260, T0 = -10;
+  let kutle = 200, guc = 500, Q = 0, sure = 0, calisiyor = false, hizF = 20, kosu = 0, seri = null, eriBas = null, eriBit = null, kayBas = null, kaynamaSure = 0, bitti = false;
+  const eriSureleri = [];
+  const RENK = ['#2d6a56', '#8a6234', '#2f62b0', '#c4473d', '#b8860b'];
+  const esik = () => { const m = kutle; const Q1 = m * c_buz * (0 - T0), Q2 = Q1 + m * L_e, Q3 = Q2 + m * c_su * 100; return { Q1, Q2, Q3, Q4: Q3 + m * L_b }; };
+  const durumHesap = () => { const e = esik(), m = kutle; let t, eri = 0, buh = 0, hal; if (Q < e.Q1) { t = T0 + Q / (m * c_buz); hal = 'Katı (buz) ısınıyor'; } else if (Q < e.Q2) { t = 0; eri = (Q - e.Q1) / (m * L_e); hal = 'Erime (katı + sıvı)'; } else if (Q < e.Q3) { t = (Q - e.Q2) / (m * c_su); eri = 1; hal = 'Sıvı (su) ısınıyor'; } else { t = 100; eri = 1; buh = Math.min(1, (Q - e.Q3) / (m * L_b)); hal = 'Kaynama (sıvı + gaz)'; } return { t, eri, buh, hal }; };
+  const oT = W.olcum('Sıcaklık'), oH = W.olcum('Maddenin hâli'), oS = W.olcum('Geçen süre'), oQ = W.olcum('Verilen ısı'), oE = W.olcum('Erime süresi');
+  function ciz() {
+    const d = durumHesap(); const m = kutle, olcekK = Math.cbrt(m / 200);
+    const sivi = m * d.eri * (1 - d.buh); const yuk = Math.max(.001, sivi / 200 * .62);
+    su.scale.y = yuk; su.position.y = Y0 + .04 + yuk / 2; su.visible = sivi > .5;
+    const kalan = 1 - d.eri; const nBuz = m <= 100 ? 3 : m <= 200 ? 5 : 6;
+    buzlar.forEach((b, i) => { b.visible = i < nBuz && kalan > .01; const s = olcekK * .95 * Math.cbrt(Math.max(kalan, .001)); b.scale.setScalar(s); const [x, z, r] = b.userData.yer; const yuzey = Y0 + .04 + (su.visible ? yuk : 0); b.position.set(x * olcekK, Math.max(Y0 + .04 + .15 * s, yuzey - .05) + (i > 2 ? .2 * s : 0), z * olcekK); b.rotation.set(r, r * 2, 0); });
+    const tt = Math.max(-20, Math.min(110, d.t)); const h = .15 + (tt + 20) / 130 * 2; sutun.scale.y = h; sutun.position.y = h / 2;
+    termoEt.yaz(W.fmt(d.t, 1) + ' °C');
+    oT(W.fmt(d.t, 1) + ' °C'); oH(calisiyor&&plakada&&!tasiniyor?d.hal:d.eri===0?'Katı (buz)':d.eri<1?'Katı + sıvı':'Sıvı (su)'); oS(W.fmt(sure / 60, 1) + ' dk (' + Math.round(sure) + ' s)'); oQ(W.fmt(Q / 1000, 1) + ' kJ');
+    plakaMat.emissiveIntensity = calisiyor ? guc / 750 * 1.4 : 0; led.material.emissiveIntensity = calisiyor ? 2 : 0;
+    return d;
+  }
+  const b0 = W.bolum('Isınma grafiği (sıcaklık – zaman)');
+  const graf = W.grafik(b0, { xMax: 10, yMin: -20, yMax: 110, yIzgara: [-10, 0, 50, 100], yBirim: '°', xEtiket: 'zaman (dk)', aria: 'Sıcaklığın zamana göre değişim grafiği' });
+  function yeniKosu() { sonGraf=0;koy(true);kosu++; Q = 0; sure = 0; eriBas = eriBit = kayBas = null; kaynamaSure = 0; bitti = false; seri = graf.seri(`${kosu}. deney: ${kutle} g, ${guc} W`, RENK[(kosu - 1) % RENK.length]); seri.ekle(0, T0); graf.ciz(); ciz(); oE('–'); }
+  let sonGraf = 0;
+  W.herKare((h, dt) => {
+    const d0 = durumHesap();
+    if (calisiyor && !bitti && plakada && !tasiniyor) {
+      const sdt = dt * hizF; const once = Q; Q += guc * sdt; sure += sdt; const e = esik();
+      if (once < e.Q1 && Q >= e.Q1) { eriBas = sure - (Q - e.Q1) / guc; W.not(`${kutle} g buz 0 °C'ye ulaştı ve erimeye başladı.`); W.bildir('Buz erimeye başladı. Termometreye dikkat et!', 'bilgi'); }
+      if (once < e.Q2 && Q >= e.Q2) { eriBit = sure - (Q - e.Q2) / guc; const es = eriBit - eriBas; oE(Math.round(es) + ' s'); eriSureleri.push({ kutle, guc, sure: es }); W.not(`Erime bitti: ${kutle} g buz, ${guc} W ısıtıcıyla ${Math.round(es)} saniyede eridi; erime boyunca sıcaklık 0 °C'de sabit kaldı.`); karsilastir(); }
+      if (once < e.Q3 && Q >= e.Q3) { kayBas = sure; W.not('Su 100 °C\'de kaynamaya başladı; kaynama boyunca sıcaklık sabit kaldı.'); W.bildir('Su kaynıyor! Sıcaklık artmaya devam ediyor mu?', 'bilgi'); }
+      if (kayBas !== null) { kaynamaSure = sure - kayBas; if (kaynamaSure > 180) { bitti = true; calisiyor = false; aktarim(); W.not('Deney 3 dakikalık kaynamadan sonra durduruldu. Su buharlaşmaya devam ederdi ama sıcaklık 100 °C\'de kalırdı.'); W.bildir('Deney tamamlandı. Yeni bir deneyle karşılaştırabilirsin.', 'basari'); } }
+      if (sure - sonGraf > 4) { sonGraf = sure; const d = durumHesap(); seri.ekle(sure / 60, d.t); graf.ciz(); }
+    }
+    const d = ciz();
+    // kabarcık
+    const yuzey = su.position.y + su.scale.y / 2; const kaynar = d.t >= 99.9 && su.visible && calisiyor && plakada && !tasiniyor, isinan = d.t > 70 && su.visible && calisiyor && plakada && !tasiniyor;
+    for (let i = 0; i < NB; i++) { const b = kb[i]; const aktif = kaynar || (isinan && i < NB * (d.t - 70) / 90); if (aktif) { b.y += (h > 0 ? h : dt) * b.s * (kaynar ? 1.4 : .5); if (b.y > 1) b.y = 0; } const yy = Y0 + .06 + b.y * (yuzey - Y0 - .06); m4.makeScale(aktif ? b.s : 0, aktif ? b.s : 0, aktif ? b.s : 0).setPosition(b.x * .9, yy, b.z * .9); kab.setMatrixAt(i, m4); }
+    kab.instanceMatrix.needsUpdate = true;
+    buhar.material.opacity = kaynar ? .55 : d.t > 85 && su.visible ? .15 : 0;
+    for (let i = 0; i < NS; i++) { const b = bb[i]; b.t += (h > 0 ? h : 0); if (b.t > 3) b.t = 0; bpos[i * 3] = b.x + b.v[0] * b.t; bpos[i * 3 + 1] = yuzey + b.v[1] * b.t * 1.2; bpos[i * 3 + 2] = b.z + b.v[2] * b.t; }
+    bg.attributes.position.needsUpdate = true;
+  });
+  function karsilastir() {
+    if (eriSureleri.length < 2) return; const s = eriSureleri;
+    for (let i = 0; i < s.length; i++) for (let j = i + 1; j < s.length; j++) {
+      if (s[i].guc === s[j].guc && s[i].kutle !== s[j].kutle) { W.gorevTamam('kutle', `${s[i].kutle} g: ${Math.round(s[i].sure)} s, ${s[j].kutle} g: ${Math.round(s[j].sure)} s — kütle artınca erime için gereken ısı da arttı`); }
+      if (s[i].kutle === s[j].kutle && s[i].guc !== s[j].guc) { W.gorevTamam('guc', `${s[i].guc} W: ${Math.round(s[i].sure)} s, ${s[j].guc} W: ${Math.round(s[j].sure)} s — ısı daha hızlı verilince erime daha kısa sürdü`); }
+    }
+  }
+  const b1 = W.bolum('Deney düzeneği');
+  const oynatBtn = W.dugme(b1, '▶ Isıtıcıyı aç', () => { if (bitti) { yeniKosu(); } if(!calisiyor&&!plakada)koy(true)
+    calisiyor = !calisiyor; aktarim(); if (calisiyor) { W.gorevTamam('basla'); W.tw(dugmeM.rotation, { y: 1.2 }, .3); } else W.tw(dugmeM.rotation, { y: 0 }, .3); }, { sinif: 'ana' });
+  W.dugme(b1, '↺ Yeni deney', () => { calisiyor = false; oynatBtn.textContent = '▶ Isıtıcıyı aç'; yeniKosu(); });
+  W.anahtar(b1, '⏩ Hızlı (×60)', v => { hizF = v ? 60 : 20; });
+  const b2 = W.bolum('Değişkenler (değiştirince yeni deney başlar)');
+  const yaz = document.createElement('span'); yaz.textContent = 'Buzun kütlesi:'; yaz.style.cssText = 'font-size:.86rem;width:100%'; b2.appendChild(yaz);
+  W.secim(b2, [{ deger: 100, ad: '100 g' }, { deger: 200, ad: '200 g' }, { deger: 300, ad: '300 g' }], v => { kutle = +v; calisiyor = false; oynatBtn.textContent = '▶ Isıtıcıyı aç'; yeniKosu(); }, 200);
+  const yaz2 = document.createElement('span'); yaz2.textContent = 'Isıtıcı gücü:'; yaz2.style.cssText = 'font-size:.86rem;width:100%'; b2.appendChild(yaz2);
+  W.secim(b2, [{ deger: 250, ad: '250 W' }, { deger: 500, ad: '500 W' }, { deger: 750, ad: '750 W' }], v => { guc = +v; calisiyor = false; oynatBtn.textContent = '▶ Isıtıcıyı aç'; yeniKosu(); }, 500);
+  const b3 = W.bolum('Düşün');
+  W.soru(b3, 'Buz erirken termometre ne gösterdi?', ['Sıcaklık sürekli arttı', 'Sıcaklık 0 °C\'de sabit kaldı', 'Sıcaklık düştü'], 1, ok => { if (ok) { if (eriBas === null && !eriSureleri.length) W.bildir('Doğru! Yine de deneyi yapıp kendin gözle.', 'bilgi'); W.gorevTamam('erime', 'Erime sırasında alınan ısı sıcaklığı artırmaz, hâl değişimi için kullanılır'); } });
+  W.soru(b3, 'Su kaç °C\'de kaynadı? (deniz seviyesinde)', ['90 °C', '100 °C', '110 °C'], 1, ok => { if (ok) W.gorevTamam('kaynama', 'Saf su deniz seviyesinde 100 °C\'de kaynar'); });
+  W.soru(b3, 'Isınma grafiğindeki yatay (düz) bölümler neyi gösterir?', ['Isıtıcının kapandığını', 'Hâl değişimini: alınan ısı bu sırada sıcaklığı artırmaz', 'Termometrenin bozulduğunu'], 1, ok => { if (ok) { W.not('Isınma grafiğindeki yatay bölümler erime (0 °C) ve kaynama (100 °C) sırasındaki hâl değişimini gösterir.'); W.gorevTamam('grafik'); } });
+  W.gorunum('Yakın', [2.4, 2.6, 3.9], [0, 1.3, 0]); W.gorunum('Genel', [3.6, 4.2, 7.2], [0, 1.2, 0]); W.gorunum('Üstten', [0, 5, .6], [0, 1, 0]);
+  W.camera.position.set(3.2, 3.8, 6.5); W.controls.target.set(.88, 1.35, 0); W.controls.minDistance = 1.5;
+  yeniKosu();
+}
+
+start(KUR)
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "denk-biltag",
+  "private": true,
+  "version": "2.0.0",
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/core.test.js && npm run school",
+    "school": "node --experimental-vm-modules tests/school.js",
+    "probe": "node denk/ai.js",
+    "browser": "node tests/visual.js",
+    "build": "node --experimental-vm-modules scripts/check-denk.js",
+    "visual": "node tests/visual.js",
+    "dom": "node tests/browser.js"
+  },
+  "devDependencies": {
+    "jsdom": "28.0.0",
+    "playwright": "^1.65.2"
+  }
+}

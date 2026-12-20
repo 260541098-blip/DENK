@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Işık, Madde ve Gölge · Sanal Laboratuvar · Denk</title>
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tema.css">
+<script src="/js/a11y-boot.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="application/json" id="lab-meta">{"baslik": "Işık, Madde ve Gölge", "siniflar": "5. sınıf", "ders": "Fen Bilimleri", "temalar": ["4. Tema: IŞIĞIN DÜNYASI"], "kazanimlar": [{"kod": "FB.5.4.1", "metin": "Bir kaynaktan çıkan ışığın her yönde doğrusal bir yol izlediğini bilimsel olarak gözlemleyebilme"}, {"kod": "FB.5.4.2", "metin": "Maddeleri ışığı geçirme durumlarına göre sınıflandırabilme"}, {"kod": "FB.5.4.3", "metin": "Tam gölgeyi bilimsel olarak gözlemleyebilme"}], "gorevler": [{"id": "isinlar", "metin": "Işınları göster ve ışığın yolunu incele", "ipucu": "Panelde 'Işınları göster' düğmesine bas."}, {"id": "dene", "metin": "En az 4 farklı maddeyi dene", "ipucu": "Madde düğmelerinden farklı maddeler seç."}, {"id": "sinifla", "metin": "Yedi maddenin hepsini doğru sınıflandır", "ipucu": "Perdede koyu gölge: opak; soluk gölge: yarı saydam; neredeyse gölge yok: saydam."}, {"id": "buyut", "metin": "Opak cismin gölgesini en az 2 kat büyüt", "ipucu": "Cismi lambaya yaklaştır."}, {"id": "kucult", "metin": "Opak cismin gölgesini küçült", "ipucu": "Cismi perdeye yaklaştır ya da lambayı uzaklaştır."}, {"id": "tamgolge", "metin": "Tam gölgenin neden oluştuğunu seç", "ipucu": "Işık doğrusal yayılır ve opak cisimden geçemez."}], "amac": "Işığın doğrusal yayıldığını, maddelerin ışığı geçirme durumlarını ve tam gölgenin büyüklüğünü etkileyen etkenleri gözlemlemek.", "nasil": ["Perdeyi, lambayı ve yıldızı sürükle. Yıldıza dokunarak malzemeyi, lambaya dokunarak ışın çizgilerini değiştir.", "Cismin maddesini panelden değiştir; perdedeki gölgeyi izle.", "Işınları göster düğmesiyle ışığın izlediği yolu aç.", "Denediğin maddeleri sınıflandırma tablosuna yerleştir."], "yardim": "Yıldızı, lambayı ve perdeyi sürükle. Yıldıza dokunarak malzemeyi değiştir.", "ogretmen_onerisi": ["Gerçek bir el feneri, karton ve aydınger kâğıdıyla yapılan deneyin ardından modelle değişkenleri sistemli olarak değiştirin.", "Öğrencilerden gölge boyunu cismin konumuna göre tabloya yazmalarını isteyin.", "Gölge oyunlarıyla günlük yaşam bağlantısı kurun."], "kavram_yanilgilari": ["Gölgenin cismin bir parçası ya da yansıması olduğu düşüncesi.", "Saydam maddelerin hiç gölge oluşturmadığı düşüncesi (çok soluk gölge oluşabilir).", "Işığın yalnızca bir yöne yayıldığı düşüncesi."], "sinirliliklar": ["Lamba noktasal kaynak kabul edildiği için yalnızca tam gölge gösterilir; yarı gölge (genişçe kaynaklarda) modellenmez.", "Maddelerin ışık geçirgenliği üç düzeyle sadeleştirilmiştir."], "konusma_hizi": 1.0}</script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="ust">
+ <nav class="ust-nav" aria-label="Sayfa gezintisi">
+  <a class="geri" href="/lab/#rehber/isik-golge">Rehberli deney</a>
+  <a class="geri ana-don" href="/ogrenci.html#deney">← Deneylere dön</a>
+  <a class="geri" href="/lab/">Laboratuvar</a>
+ </nav>
+ <h1 id="baslik"></h1>
+ <div class="rozetler" id="rozetler"></div>
+ <span class="bosluk"></span>
+ <div class="ust-araclar">
+  <button type="button" class="anahtar" id="help-open">Nasıl kullanılır?</button>
+  <button type="button" class="anahtar" id="sesBtn" aria-pressed="true">🔊 Sesli yönerge</button>
+  <button type="button" class="anahtar" id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+  <button type="button" class="anahtar" id="sifirlaBtn">↺ Sıfırla</button>
+ </div>
+</header>
+<div id="ekranOkuyucu" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<main class="deney-main" id="ana">
+ <section class="sahne-kutu" aria-label="3B deney alanı">
+  <div id="sahne" role="application" aria-label="Deney düzeneği" aria-roledescription="3B deney sahnesi" aria-describedby="yardimSerit"></div>
+  <div class="yukleniyor" id="yukleniyor">3B laboratuvar yükleniyor…</div>
+  <div class="sahne-ust" id="gorunumler" role="group" aria-label="Kamera görünümleri"></div>
+  <div class="bildirimler" id="bildirimler" aria-live="polite" aria-atomic="false"></div>
+  <div class="inset" id="inset" hidden><span id="insetBaslik"></span><div class="gizli-kapak">?</div></div>
+  <div class="yardim-serit" id="yardimSerit">Yıldızı, lambayı ve perdeyi sürükle. Yıldıza dokunarak malzemeyi değiştir.</div>
+  <div class="katman" id="baslangic">
+   <div class="kart-dialog" role="region" aria-labelledby="bslBaslik">
+    <h2 id="bslBaslik"></h2>
+    <p id="bslAmac"></p>
+    <details id="bslYardim"><summary>Nasıl kullanılır?</summary><ul id="bslNasil"></ul></details>
+    <a class="btn" href="/lab/#rehber/isik-golge">Rehberli deney</a>
+    <button type="button" class="btn ana" id="baslaBtn">Deneye başla ▶</button>
+   </div>
+  </div>
+  <div class="katman" id="bitis" hidden>
+   <div class="kart-dialog" role="dialog" aria-modal="true" aria-labelledby="btsBaslik">
+    <h2 id="btsBaslik">🎉 Tebrikler, tüm görevleri tamamladın!</h2>
+    <p id="btsOzet"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button type="button" class="btn ana" id="raporBtn2">🖨 Deney raporunu yazdır</button>
+     <a class="btn sari" href="../index.html">Başka deney seç</a>
+     <button type="button" class="btn" id="kalBtn">Deneyde kal</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <aside class="deney-panel" aria-label="Deney görevleri ve kontroller">
+  <section class="blok" aria-labelledby="gorevBaslik">
+   <h2 id="gorevBaslik">🎯 Görevler <span id="gorevSayac" style="margin-left:auto;font-size:.86rem;color:var(--muted)"></span></h2>
+   <div class="ilerleme" aria-hidden="true"><div id="gorevCubuk"></div></div>
+   <ol class="gorevler" id="gorevler"></ol>
+  </section>
+  <section class="blok" aria-labelledby="kontrolBaslik">
+   <h2 id="kontrolBaslik">🎛 Deney düzeneği</h2>
+   <div id="kontroller"></div>
+  </section>
+  <section class="blok" aria-labelledby="olcumBaslik" id="olcumBlok" hidden>
+   <h2 id="olcumBaslik">📏 Ölçümler <button type="button" class="btn kucuk" id="olcumOkuBtn" style="margin-left:auto" aria-label="Ölçümleri sesli dinle">🔊 Dinle</button></h2>
+   <dl class="olcumler" id="olcumler" aria-live="polite" aria-atomic="false"></dl>
+  </section>
+  <section class="blok" aria-labelledby="defterBaslik">
+   <h2 id="defterBaslik">📓 Gözlem defteri <button type="button" class="btn kucuk" id="raporBtn" style="margin-left:auto">🖨 Rapor</button></h2>
+   <ol class="defter" id="defter" aria-live="off"></ol>
+  </section>
+  <section class="blok">
+   <details class="ogretmen">
+    <summary>👩‍🏫 Öğretmen için</summary>
+    <p><b>Kazanımlar</b></p>
+    <ul class="kazanimlar" id="kazanimlar"></ul>
+    <div id="ogretmenNot"></div>
+   </details>
+  </section>
+ </aside>
+ <section class="rapor" id="rapor"></section>
+</main>
+<footer class="lab-alt">Denk · Sanal Laboratuvar · Tamamen çevrimdışı çalışır (yerel three.js + WebGL) · Modeller eğitim amaçlı sadeleştirilmiştir.</footer>
+<script>
+setTimeout(() => {
+  const y = document.getElementById('yukleniyor');
+  if (y && !window.LAB_HAZIR) {
+    y.textContent = '3B sahne açılamadı. Sesli metin için rehberli deneyi aç.';
+  }
+}, 12000);
+</script>
+<script type="module" data-demo>
+import {start} from '../workbench.js'
+function KUR(W) {
+  const T = W.THREE, Y = 1.7; let PERDE_X = 5;
+  W.laboratuvarKur({ arka: '#1d222b', isik: .35 });
+  W.scene.environmentIntensity = .25;
+  // perde
+  const perde = new T.Group(); perde.position.set(PERDE_X, 0, 0); W.ekle(perde);
+  const yuzey = new T.Mesh(new T.PlaneGeometry(5, 3.4), W.mat('#f7f7f2', { roughness: .95 })); yuzey.rotation.y = -Math.PI / 2; yuzey.position.y = Y; yuzey.receiveShadow = true; perde.add(yuzey);
+  const cerceve = W.mat('#2b2f36', { roughness: .4, metalness: .5 });
+  [[0, Y + 1.75, 0, .1, .1, 5.2], [0, Y - 1.75, 0, .1, .1, 5.2], [0, Y, 2.55, .1, 3.6, .1], [0, Y, -2.55, .1, 3.6, .1]].forEach(([x, y, z, a, b, c]) => { const m = new T.Mesh(new T.BoxGeometry(a, b, c), cerceve); m.position.set(x + .05, y, z); perde.add(m); });
+  [-2.4, 2.4].forEach(z => { const a = new T.Mesh(new T.CylinderGeometry(.05, .05, Y - 1.7, 12), cerceve); a.position.set(.05, (Y - 1.7) / 2, z); perde.add(a); const t = new T.Mesh(new T.BoxGeometry(.8, .06, .3), cerceve); t.position.set(.05, .03, z); perde.add(t); });
+  W.golge(perde, true, true);
+  const perdeEt=W.etiket('Perde', [0, Y + 2.1, 0],{ebeveyn:perde,tut:perde});
+  // lamba
+  const lamba = new T.Group(); lamba.position.set(-5, 0, 0); W.ekle(lamba);
+  const metal = W.mat('#30343c', { metalness: .8, roughness: .35 });
+  const taban = new T.Mesh(new T.CylinderGeometry(.45, .55, .1, 32), metal); taban.position.y = .05; lamba.add(taban);
+  const direk = new T.Mesh(new T.CylinderGeometry(.04, .04, Y - .2, 12), metal); direk.position.y = (Y - .2) / 2 + .1; lamba.add(direk);
+  const ampul = new T.Mesh(new T.SphereGeometry(.16, 32, 16), new T.MeshStandardMaterial({ color: '#fff', emissive: '#fff4d0', emissiveIntensity: 4 })); ampul.position.y = Y; lamba.add(ampul);
+  const nokta = new T.PointLight('#fff2d6', 60, 0, 2); nokta.position.y = Y; lamba.add(nokta);
+  W.golge(lamba, true, false); ampul.castShadow = false;
+  W.etiket('Lamba', [0, Y + .55, 0], { ebeveyn: lamba, sinif: 'sari',tut:lamba });
+  // cisim (yıldız)
+  const sekil = new T.Shape(); for (let i = 0; i < 10; i++) { const r = i % 2 ? .19 : .45, a = Math.PI / 2 + i * Math.PI / 5; const x = Math.cos(a) * r, y = Math.sin(a) * r; i ? sekil.lineTo(x, y) : sekil.moveTo(x, y); } sekil.closePath();
+  const cisim = new T.Group(); cisim.position.set(.5, 0, 0); W.ekle(cisim);
+  const tutucuT = new T.Mesh(new T.CylinderGeometry(.3, .35, .08, 24), metal); tutucuT.position.y = .04; cisim.add(tutucuT);
+  const tutucuD = new T.Mesh(new T.CylinderGeometry(.025, .025, Y - .5, 10), metal); tutucuD.position.y = (Y - .5) / 2; cisim.add(tutucuD);
+  const yildizGeo = new T.ExtrudeGeometry(sekil, { depth: .03, bevelEnabled: false }); yildizGeo.translate(0, 0, -.015);
+  const yildiz = new T.Mesh(yildizGeo, W.mat('#b08b5a')); yildiz.rotation.y = Math.PI / 2; yildiz.position.y = Y; cisim.add(yildiz);
+  W.golge(cisim, false, true);
+  const malzemeEt=W.etiket('Karton', [0, Y + .7, 0], { ebeveyn: cisim, sinif: 'mavi',tut:cisim });
+  for(const nesne of [cisim,lamba]){
+    const hit=new T.Mesh(new T.BoxGeometry(.48,2.14,.66),new T.MeshBasicMaterial({visible:false}))
+    hit.position.y=1.07;nesne.add(hit)
+  }
+  // gölge (düzlemsel izdüşüm)
+  W.renderer.localClippingEnabled = true; const kirp = [new T.Plane(new T.Vector3(0, -1, 0), Y + 1.7), new T.Plane(new T.Vector3(0, 1, 0), -(Y - 1.7)), new T.Plane(new T.Vector3(0, 0, -1), 2.5), new T.Plane(new T.Vector3(0, 0, 1), 2.5)];
+  const golgeMat = new T.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .88, depthWrite: false, clippingPlanes: kirp });
+  const golge = new T.Mesh(new T.ShapeGeometry(sekil), golgeMat); golge.rotation.y = -Math.PI / 2; golge.renderOrder = 2; W.ekle(golge);
+  // ışınlar
+  const isinGrup = new T.Group(); isinGrup.visible = false; W.ekle(isinGrup);
+  const isinMat = new T.LineBasicMaterial({ color: '#facc15', transparent: true, opacity: .9 });
+  const kenarMat = new T.LineDashedMaterial({ color: '#fde68a', dashSize: .15, gapSize: .1 });
+  const MALZ = {
+    karton: { ad: 'Karton', tur: 'opak', mat: W.mat('#b08b5a', { roughness: .9 }) },
+    tahta: { ad: 'Tahta', tur: 'opak', mat: W.mat('#fff', { map: W.ahsap('#9b6b3d', [1, 1]), roughness: .7 }) },
+    metal: { ad: 'Metal levha', tur: 'opak', mat: W.mat('#b8bec6', { metalness: 1, roughness: .3 }) },
+    buzlu: { ad: 'Buzlu cam', tur: 'yari', mat: new T.MeshPhysicalMaterial({ color: '#eef6ff', transmission: .55, roughness: .75, thickness: .05 }) },
+    aydinger: { ad: 'Aydınger kâğıdı', tur: 'yari', mat: new T.MeshStandardMaterial({ color: '#f5f2e8', transparent: true, opacity: .62, roughness: .9 }) },
+    cam: { ad: 'Cam', tur: 'saydam', mat: new T.MeshPhysicalMaterial({ color: '#fff', transmission: 1, roughness: .03, thickness: .05, ior: 1.5 }) },
+    plastik: { ad: 'Şeffaf plastik', tur: 'saydam', mat: new T.MeshPhysicalMaterial({ color: '#e0f2fe', transmission: .95, roughness: .12, thickness: .05 }) },
+  };
+  const GOLGE = { opak: .88, yari: .38, saydam: 0 }, TUR_AD = { opak: 'opak', yari: 'yarı saydam', saydam: 'saydam' };
+  let secili = 'karton', denenen = new Set(['karton']);
+  const oM=W.olcum('Malzeme');const oLC = W.olcum('Işık – cisim'), oCP = W.olcum('Cisim – perde'), oG = W.olcum('Gölge boyu'), oO = W.olcum('Gölge / cisim'), oK = W.olcum('Gölge');
+  const B = 10; // 1 birim = 10 cm
+
+  function guncelle() {
+    const lx = lamba.position.x, ox = cisim.position.x, t = (PERDE_X - lx) / (ox - lx);
+    golge.position.set(PERDE_X - .02, Y, 0); golge.scale.set(t, t, 1);
+    const tur = MALZ[secili].tur; golgeMat.opacity = GOLGE[tur];
+    malzemeEt.yaz(MALZ[secili].ad)
+    oM(MALZ[secili].ad)
+    perdeEt.yaz(tur==='saydam'?'Gölge yok':'Perde · '+W.fmt(t,2)+' kat')
+    oLC(W.fmt((ox - lx) * B, 0) + ' cm'); oCP(W.fmt((PERDE_X - ox) * B, 0) + ' cm'); oG(tur==='saydam'?'–':W.fmt(.9 * t * B, 1) + ' cm'); oO(tur==='saydam'?'–':W.fmt(t, 2) + ' kat');
+    oK(tur === 'opak' ? 'koyu (tam gölge)' : tur === 'yari' ? 'soluk' : 'oluşmuyor');
+    // ışınlar
+    while (isinGrup.children.length) { const c = isinGrup.children.pop(); c.geometry.dispose(); }
+    const L = new T.Vector3(lx, Y, 0);
+    for (let i = 0; i < 5; i++) { const a = Math.PI / 2 + i * 2 * Math.PI / 5; const P = new T.Vector3(ox, Y + Math.sin(a) * .45, -Math.cos(a) * .45); const S = L.clone().add(P.clone().sub(L).multiplyScalar(t)); const g = new T.BufferGeometry().setFromPoints([L, P]); isinGrup.add(new T.Line(g, isinMat)); const g2 = new T.BufferGeometry().setFromPoints([P, S]); const l2 = new T.Line(g2, tur === 'saydam' ? isinMat : kenarMat); l2.computeLineDistances(); isinGrup.add(l2); }
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; const d = new T.Vector3(Math.cos(a) * .7 - .3, Math.sin(a), Math.sin(a * 2) * .5).normalize(); if (d.x > .55) continue; isinGrup.add(new T.Line(new T.BufferGeometry().setFromPoints([L, L.clone().add(d.multiplyScalar(2.2))]), isinMat)); }
+    if (tur === 'opak') { if (t >= 2) W.gorevTamam('buyut', `Gölge, cismin ${W.fmt(t, 1)} katı`); if (t < 1.3) W.gorevTamam('kucult', `Gölge, cismin ${W.fmt(t, 2)} katı`); }
+  }
+  const kayit = () => { const lx = lamba.position.x, ox = cisim.position.x, t = (PERDE_X - lx) / (ox - lx); W.not(`${MALZ[secili].ad}: ışık–cisim ${W.fmt((ox - lx) * B, 0)} cm, cisim–perde ${W.fmt((PERDE_X - ox) * B, 0)} cm → gölge ${W.fmt(t, 2)} kat (${MALZ[secili].tur === 'saydam' ? 'gölge yok' : MALZ[secili].tur === 'yari' ? 'soluk gölge' : 'tam gölge'}).`); };
+  let basX=0
+  W.surukle(perde,{yukseklik:0,
+    sinirla(q){q.z=0;q.x=T.MathUtils.clamp(q.x,Math.max(1,cisim.position.x+.5),6.5)},
+    hareket(){PERDE_X=perde.position.x;kp.deger=Math.round(PERDE_X*B);guncelle()},
+    birak:kayit
+  })
+  W.surukle(cisim, { yukseklik: 0, basla(){basX=cisim.position.x}, sinirla: p => { p.z = 0; p.x = Math.max(lamba.position.x + .7, Math.min(PERDE_X - .5, p.x)); }, hareket: guncelle, birak(){
+    if(Math.abs(basX-cisim.position.x)<.1){
+      const keys=Object.keys(MALZ)
+      secenek.sec(keys[(keys.indexOf(secili)+1)%keys.length],true)
+    }else kayit()
+  } });
+  W.surukle(lamba, { yukseklik: 0,basla(){basX=lamba.position.x}, sinirla: p => { p.z = 0; p.x = Math.max(-7.5, Math.min(cisim.position.x - .7, p.x)); }, hareket: guncelle, birak(){if(Math.abs(basX-lamba.position.x)<.1)isinBtn.click();else kayit()} });
+
+  const b1 = W.bolum('Cismin malzemesi');
+  const sinifKutu = document.createElement('div');
+  const secenek=W.secim(b1, Object.entries(MALZ).map(([k, v]) => ({ deger: k, ad: v.ad })), k => {
+    secili = k; yildiz.material = MALZ[k].mat; denenen.add(k); guncelle();
+    W.not(`${MALZ[k].ad} ışığın önüne kondu: ${MALZ[k].tur === 'opak' ? 'perdede koyu, keskin bir gölge oluştu' : MALZ[k].tur === 'yari' ? 'perdede soluk bir gölge oluştu, ışığın bir kısmı geçti' : 'gölge oluşmadı, ışık neredeyse tamamen geçti'}.`);
+    if (denenen.size >= 4) W.gorevTamam('dene', denenen.size + ' malzeme denendi');
+    sinifCiz();
+  }, 'karton');
+  const b2 = W.bolum('Konumlar (klavyeyle de ayarlanabilir)');
+  const kc = W.kaydirici(b2, { etiket: 'Cismin ışığa uzaklığı', min: 7, max: 135, adim: 1, deger: 55, birim: ' cm', degisti: v => { cisim.position.x = Math.min(PERDE_X - .5, lamba.position.x + v / B); guncelle(); } });
+  const kl = W.kaydirici(b2, { etiket: 'Lambanın konumu', min: -75, max: 53, adim: 1, deger: -50, birim: '', bicim: v => W.fmt((PERDE_X - v / B) * B, 0) + ' cm (perdeye)', degisti: v => { lamba.position.x = Math.min(v / B, cisim.position.x - .7); guncelle(); } });
+  const kp=W.kaydirici(b2,{etiket:'Perde konumu',min:10,max:65,adim:1,deger:50,birim:' cm',degisti:v=>{
+    PERDE_X=Math.max(cisim.position.x+.5,v/B)
+    perde.position.x=PERDE_X;kp.deger=Math.round(PERDE_X*B);guncelle()
+  }})
+  W.herKare(() => { kc.deger = Math.round((cisim.position.x - lamba.position.x) * B); kl.deger = Math.round(lamba.position.x * B); });
+  const isinBtn=W.anahtar(b2, '✨ Işınları göster', v => { isinGrup.visible = v; if (v) { W.not('Işınlar kaynaktan her yöne doğrusal olarak yayılıyor; cismin kenarından geçen ışınlar gölgenin sınırını belirliyor.'); W.gorevTamam('isinlar'); } });
+  const b3 = W.bolum('Sınıflandır');
+  const acik = document.createElement('p'); acik.style.cssText = 'margin:0 0 4px;font-size:.86rem;color:var(--text)'; acik.textContent = 'Önce malzemeyi dene, sonra sınıfını seç.'; b3.appendChild(acik); b3.appendChild(sinifKutu); sinifKutu.style.width = '100%';
+  const cevap = {};
+  function sinifCiz() {
+    sinifKutu.innerHTML = '';
+    Object.entries(MALZ).forEach(([k, v]) => {
+      const satir = document.createElement('div'); satir.style.cssText = 'display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:3px 0;font-size:.86rem';
+      const ad = document.createElement('span'); ad.style.cssText = 'min-width:110px;font-weight:600'; ad.textContent = v.ad + (cevap[k] === true ? ' ✔' : ''); satir.appendChild(ad);
+      ['saydam', 'yari', 'opak'].forEach(tur => { const b = W.dugme(satir, TUR_AD[tur], () => { if (cevap[k] === true) return; const ok = v.tur === tur; cevap[k] = ok; if (ok) W.not(`${v.ad} ${TUR_AD[tur]} bir maddedir.`); else W.bildir(`${v.ad} için tekrar düşün: perdede nasıl bir gölge oluştu?`, 'uyari'); sinifCiz(); if (Object.keys(MALZ).every(m => cevap[m] === true)) W.gorevTamam('sinifla', 'Tüm malzemeler doğru sınıflandırıldı'); }, { sinif: 'kucuk' }); b.disabled = !denenen.has(k) || cevap[k] === true; if (cevap[k] === true && v.tur === tur) b.classList.add('dogru'); });
+      sinifKutu.appendChild(satir);
+    });
+  }
+  sinifCiz();
+  const b4 = W.bolum('Düşün');
+  W.soru(b4, 'Tam gölge nasıl oluşur?', ['Opak bir cisim ışığın yolunu kesince, arkasında ışığın hiç ulaşamadığı karanlık bölge oluşur', 'Saydam cisimlerin arkasında ışık toplanınca oluşur', 'Işık cisimden yansıyıp perdeye çarpınca oluşur'], 0, ok => { if (ok) { W.not('Tam gölge: Opak cisim ışığın yolunu keser; ışık doğrusal yayıldığı için cismin arkasına ulaşamaz.'); W.gorevTamam('tamgolge'); } });
+  W.gorunum('Genel', [-6, 5.5, 14.8], [0, 1.5, 0]); W.gorunum('Perdeye bak', [-1.5, 2.2, 3.5], [PERDE_X, Y, 0]); W.gorunum('Üstten', [0, 12, .5], [0, 0, 0]);
+  W.camera.position.set(-6, 5.5, 14.8); W.controls.target.set(0, 1.5, 0);
+  guncelle();
+}
+
+start(KUR)
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ay&#x27;ın Evreleri · Sanal Laboratuvar · Denk</title>
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tema.css">
+<script src="/js/a11y-boot.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="application/json" id="lab-meta">{"baslik": "Ay'ın Evreleri", "siniflar": "5. sınıf", "ders": "Fen Bilimleri", "temalar": ["1. Tema: GÖKYÜZÜNDEKİ KOMŞULARIMIZ VE BİZ"], "kazanimlar": [{"kod": "FB.5.1.2", "metin": "Ay’ın özellikleri, dönme ve dolanma hareketleri ile ilgili bilimsel çıkarım yapabilme"}, {"kod": "FB.5.1.3", "metin": "Ay’ın evrelerini temsil eden bilimsel model oluşturabilme"}], "gorevler": [{"id": "gozle", "metin": "Ay'ı yörüngede yarım tur sürükleyip görünüşünü izle", "ipucu": "Ay'ı tutup Dünya'nın çevresinde yavaşça döndür. Sağdaki pencereye bak."}, {"id": "dolunay", "metin": "Ay'ı dolunay konumuna getir", "ipucu": "Dolunayda Ay, Dünya'nın Güneş'e göre arka tarafındadır."}, {"id": "yeniay", "metin": "Ay'ı yeni ay konumuna getir", "ipucu": "Yeni ayda Ay, Güneş ile Dünya'nın arasındadır."}, {"id": "dordun", "metin": "İlk dördün ve son dördün konumlarını bul", "ipucu": "Dördün evrelerinde Ay–Dünya çizgisi ile Güneş ışınları arasında dik açı vardır."}, {"id": "tahmin", "metin": "Evre tahmin oyununda 3 doğru tahmin yap", "ipucu": "Önce Güneş'in hangi taraftan aydınlattığına, sonra Dünya'dan bakınca o tarafın görünüp görünmediğine bak."}, {"id": "yuz", "metin": "Ay'ın Dünya'ya hep aynı yüzünü göstermesinin nedenini seç", "ipucu": "Ay kendi ekseni etrafındaki bir turunu, Dünya etrafındaki bir turuyla aynı sürede tamamlar."}], "amac": "Ay'ın Dünya etrafındaki konumu değiştikçe Dünya'dan görünen aydınlık kısmının nasıl değiştiğini model üzerinde keşfetmek.", "nasil": ["Ay'ı fareyle (ya da parmağınla) tutup yörüngede sürükle.", "Sağdaki küçük pencere, Ay'ın Dünya'dan nasıl göründüğünü gösterir.", "Gün kaydırıcısı ve ±1 gün düğmeleriyle de Ay'ı hareket ettirebilirsin.", "Yörüngeye dokunarak Ay’ı oraya getir. Işınları açıp kapatmak için Güneş’e dokun."], "yardim": "Ay’ı sürükle veya kesikli yörüngeye dokun. Güneş’e dokununca ışınları gör.", "ogretmen_onerisi": ["Derse sınıfı karartıp bir lamba ve topla somut modelle başlayın, ardından bu sanal modelle her evreyi tekrar ettirin.", "Tahmin oyununu ikili çalışmada kullanın: biri tahmin etsin, diğeri neden öyle olduğunu açıklasın.", "Ay takvimi gözlem ödevini (bir ay boyunca her akşam Ay'ı çizmek) bu modelle karşılaştırın."], "kavram_yanilgilari": ["Ay'ın evrelerine Dünya'nın gölgesinin neden olduğu düşüncesi (bu, ay tutulmasıdır).", "Ay'ın kendi ışığını yaydığı düşüncesi.", "Ay'ın hiç dönmediği düşüncesi."], "sinirliliklar": ["Uzaklıklar ve büyüklükler ölçekli değildir; Ay gerçekte Dünya'dan yaklaşık 30 Dünya çapı uzaktadır.", "Ay'ın yörünge eğikliği gösterilmez; bu yüzden modelde her yeni ayda tutulma varmış gibi görünebilir.", "Bir tur 29,5 günlük evreler döngüsü olarak alınmıştır."], "konusma_hizi": 1.0}</script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="ust">
+ <nav class="ust-nav" aria-label="Sayfa gezintisi">
+  <a class="geri" href="/lab/#rehber/ay-evreleri">Rehberli deney</a>
+  <a class="geri ana-don" href="/ogrenci.html#deney">← Deneylere dön</a>
+  <a class="geri" href="/lab/">Laboratuvar</a>
+ </nav>
+ <h1 id="baslik"></h1>
+ <div class="rozetler" id="rozetler"></div>
+ <span class="bosluk"></span>
+ <div class="ust-araclar">
+  <button type="button" class="anahtar" id="help-open">Nasıl kullanılır?</button>
+  <button type="button" class="anahtar" id="sesBtn" aria-pressed="true">🔊 Sesli yönerge</button>
+  <button type="button" class="anahtar" id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+  <button type="button" class="anahtar" id="sifirlaBtn">↺ Sıfırla</button>
+ </div>
+</header>
+<div id="ekranOkuyucu" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<main class="deney-main" id="ana">
+ <section class="sahne-kutu" aria-label="3B deney alanı">
+  <div id="sahne" role="application" aria-label="Deney düzeneği" aria-roledescription="3B deney sahnesi" aria-describedby="yardimSerit"></div>
+  <div class="yukleniyor" id="yukleniyor">3B laboratuvar yükleniyor…</div>
+  <div class="sahne-ust" id="gorunumler" role="group" aria-label="Kamera görünümleri"></div>
+  <div class="bildirimler" id="bildirimler" aria-live="polite" aria-atomic="false"></div>
+  <div class="inset" id="inset" hidden><span id="insetBaslik"></span><div class="gizli-kapak">?</div></div>
+  <div class="yardim-serit" id="yardimSerit">Ay’ı sürükle veya kesikli yörüngeye dokun. Güneş’e dokununca ışınları gör.</div>
+  <div class="katman" id="baslangic">
+   <div class="kart-dialog" role="region" aria-labelledby="bslBaslik">
+    <h2 id="bslBaslik"></h2>
+    <p id="bslAmac"></p>
+    <details id="bslYardim"><summary>Nasıl kullanılır?</summary><ul id="bslNasil"></ul></details>
+    <a class="btn" href="/lab/#rehber/ay-evreleri">Rehberli deney</a>
+    <button type="button" class="btn ana" id="baslaBtn">Deneye başla ▶</button>
+   </div>
+  </div>
+  <div class="katman" id="bitis" hidden>
+   <div class="kart-dialog" role="dialog" aria-modal="true" aria-labelledby="btsBaslik">
+    <h2 id="btsBaslik">🎉 Tebrikler, tüm görevleri tamamladın!</h2>
+    <p id="btsOzet"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button type="button" class="btn ana" id="raporBtn2">🖨 Deney raporunu yazdır</button>
+     <a class="btn sari" href="../index.html">Başka deney seç</a>
+     <button type="button" class="btn" id="kalBtn">Deneyde kal</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <aside class="deney-panel" aria-label="Deney görevleri ve kontroller">
+  <section class="blok" aria-labelledby="gorevBaslik">
+   <h2 id="gorevBaslik">🎯 Görevler <span id="gorevSayac" style="margin-left:auto;font-size:.86rem;color:var(--muted)"></span></h2>
+   <div class="ilerleme" aria-hidden="true"><div id="gorevCubuk"></div></div>
+   <ol class="gorevler" id="gorevler"></ol>
+  </section>
+  <section class="blok" aria-labelledby="kontrolBaslik">
+   <h2 id="kontrolBaslik">🎛 Deney düzeneği</h2>
+   <div id="kontroller"></div>
+  </section>
+  <section class="blok" aria-labelledby="olcumBaslik" id="olcumBlok" hidden>
+   <h2 id="olcumBaslik">📏 Ölçümler <button type="button" class="btn kucuk" id="olcumOkuBtn" style="margin-left:auto" aria-label="Ölçümleri sesli dinle">🔊 Dinle</button></h2>
+   <dl class="olcumler" id="olcumler" aria-live="polite" aria-atomic="false"></dl>
+  </section>
+  <section class="blok" aria-labelledby="defterBaslik">
+   <h2 id="defterBaslik">📓 Gözlem defteri <button type="button" class="btn kucuk" id="raporBtn" style="margin-left:auto">🖨 Rapor</button></h2>
+   <ol class="defter" id="defter" aria-live="off"></ol>
+  </section>
+  <section class="blok">
+   <details class="ogretmen">
+    <summary>👩‍🏫 Öğretmen için</summary>
+    <p><b>Kazanımlar</b></p>
+    <ul class="kazanimlar" id="kazanimlar"></ul>
+    <div id="ogretmenNot"></div>
+   </details>
+  </section>
+ </aside>
+ <section class="rapor" id="rapor"></section>
+</main>
+<footer class="lab-alt">Denk · Sanal Laboratuvar · Tamamen çevrimdışı çalışır (yerel three.js + WebGL) · Modeller eğitim amaçlı sadeleştirilmiştir.</footer>
+<script>
+setTimeout(() => {
+  const y = document.getElementById('yukleniyor');
+  if (y && !window.LAB_HAZIR) {
+    y.textContent = '3B sahne açılamadı. Sesli metin için rehberli deneyi aç.';
+  }
+}, 12000);
+</script>
+<script type="module">
+import {start} from '../workbench.js'
+function KUR(W) {
+  const T = W.THREE, R = 6;
+  W.uzayKur();
+  const isik = new T.DirectionalLight('#fff8ea', 3.3); isik.position.set(-80, 0, 0); W.scene.add(isik, new T.AmbientLight('#8899bb', .05));
+  const gunes = W.gunesYap(2.4, 17); gunes.position.set(-10.5, 0, 0); W.scene.add(gunes);
+  const dunya = W.dunyaYap(1.3); dunya.rotation.z = .41; W.scene.add(dunya);
+  W.herKare(h => { dunya.userData.kure.rotation.y += h * .12; dunya.userData.bulut.rotation.y += h * .15; });
+  const pts = []; for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2; pts.push(new T.Vector3(Math.cos(a) * R, 0, Math.sin(a) * R)); }
+  const yor = new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineDashedMaterial({ color: '#7c86a8', dashSize: .3, gapSize: .2 })); yor.computeLineDistances(); yor.layers.set(1); W.camera.layers.enable(1); W.scene.add(yor);
+  const tut = new T.Group(); W.scene.add(tut);
+  const ay = W.ayYap(.45); tut.add(ay);
+  const isaret = new T.Mesh(new T.ConeGeometry(.07, .22, 16), new T.MeshStandardMaterial({ color: '#ef4444', emissive: '#ef4444', emissiveIntensity: .6 })); isaret.rotation.z = Math.PI / 2; isaret.position.set(.5, 0, 0); isaret.visible = false; ay.add(isaret);
+  const halka = new T.Mesh(new T.RingGeometry(.66, .74, 48), new T.MeshBasicMaterial({ color: '#5eead4', transparent: true, opacity: .75, side: T.DoubleSide })); halka.rotation.x = -Math.PI / 2; halka.layers.set(1); tut.add(halka);
+  const vurus = new T.Mesh(new T.SphereGeometry(1, 16, 12), new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); tut.add(vurus);
+  W.etiket('Güneş ışığı →', [-6.3, 3.2, 0], { sinif: 'koyu', tut: gunes.children[0] }); W.etiket('Dünya', [0, -1.9, 0]); const ayEt = W.etiket('Ay (sürükle)', [0, .95, 0], { ebeveyn: tut, sinif: 'mavi', tut });
+  const oklar = new T.Group(); for (let i = -3; i <= 3; i++) oklar.add(new T.ArrowHelper(new T.Vector3(1, 0, 0), new T.Vector3(-7.9, 0, i * 1.6), 5.5, 0xffc233, .45, .25)); oklar.visible = false; W.scene.add(oklar);
+  const ins = new T.PerspectiveCamera(17, 4 / 3, .05, 500); W.insetAc(ins, "Dünya'dan görünüş");
+
+  const EVRE = ['Yeni ay', 'Hilal (büyüyen)', 'İlk dördün', 'Şişkin ay (büyüyen)', 'Dolunay', 'Şişkin ay (küçülen)', 'Son dördün', 'Hilal (küçülen)'];
+  const evreAdi = f => { const x = ((f % 1) + 1) % 1; if (x < .03 || x > .97) return EVRE[0]; if (x < .22) return EVRE[1]; if (x < .28) return EVRE[2]; if (x < .47) return EVRE[3]; if (x < .53) return EVRE[4]; if (x < .72) return EVRE[5]; if (x < .78) return EVRE[6]; return EVRE[7]; };
+  const konum = f => new T.Vector3(-R * Math.cos(f * 2 * Math.PI), 0, R * Math.sin(f * 2 * Math.PI));
+  let f = .12, toplam = 0, tahminModu = false, dordunler = new Set();
+  const oEvre = W.olcum('Evre (Dünya\'dan)'), oGun = W.olcum('Yeni aydan bu yana'), oYuzde = W.olcum('Görünen aydınlık kısım');
+  function yerlestir(yeni, kaynak) {
+    yeni = ((yeni % 1) + 1) % 1; let d = yeni - f; if (d > .5) d -= 1; if (d < -.5) d += 1; toplam += Math.abs(d); f = yeni;
+    tut.position.copy(konum(f)); ay.rotation.y = f * 2 * Math.PI;
+    const d2 = tut.position.clone().normalize(); ins.position.copy(d2.multiplyScalar(1.5)); ins.up.set(0, 1, 0); ins.lookAt(tut.position);
+    const ad = evreAdi(f); oEvre(tahminModu ? '?' : ad); oGun(tahminModu ? '?' : W.fmt(f * 29.5) + ' gün'); oYuzde(tahminModu ? '?' : '%' + Math.round((1 - Math.cos(f * 2 * Math.PI)) / 2 * 100));
+    if (kaynak !== 'kaydirici') kay.deger = Math.round(f * 29.5 * 2) / 2;
+    if (!W.gorevYapildi('gozle') && toplam >= .5) W.gorevTamam('gozle', 'Ay yörüngede ilerledikçe Dünya\'dan görünen aydınlık kısım değişti');
+  }
+  function kontrol() {
+    if (tahminModu) return; const yakin = h => Math.min(Math.abs(f - h), 1 - Math.abs(f - h)) < .03;
+    if (yakin(.5)) { W.not('Dolunay: Ay, Dünya\'nın Güneş\'e göre arka tarafında; Güneş\'in aydınlattığı yüzün tamamını görüyoruz.'); W.gorevTamam('dolunay'); }
+    if (yakin(0)) { W.not('Yeni ay: Ay, Dünya ile Güneş arasında; aydınlık yüzü bize dönük değil.'); W.gorevTamam('yeniay'); }
+    if (yakin(.25)) { dordunler.add('ilk'); W.not('İlk dördün: Ay\'ın sağ yarısı aydınlık görünüyor (Kuzey Yarım Küre\'den bakınca).'); }
+    if (yakin(.75)) { dordunler.add('son'); W.not('Son dördün: Ay\'ın sol yarısı aydınlık görünüyor.'); }
+    if (dordunler.size === 2) W.gorevTamam('dordun', 'İki dördünde de Ay\'ın yarısı aydınlık görünür');
+  }
+  const phase = point => Math.atan2(point.z, -point.x) / (2 * Math.PI);
+  function manual() {
+    if (otomatik) play.click();
+    if (tahminModu) { tahminBitir(); tKutu.replaceChildren(); }
+  }
+  W.surukle(tut, {
+    yukseklik: 0, basla: manual,
+    sinirla: p => p.copy(konum(phase(p))),
+    hareket: () => yerlestir(phase(tut.position)),
+    birak() {
+      const nearest = Math.round(f * 4) / 4;
+      if (Math.abs(f - nearest) < .018) yerlestir(nearest);
+      kontrol();
+    }
+  });
+  // A touch on the orbit takes hold of the Moon, including between the dashes.
+  const path = new T.Mesh(new T.RingGeometry(R - .65, R + .65, 128), new T.MeshBasicMaterial({visible:false,side:T.DoubleSide}));
+  path.rotation.x = -Math.PI/2;
+  W.scene.add(path);
+  W.surukle(path, { uret(point) { manual(); yerlestir(phase(point)); return tut; } });
+  for (let i=0;i<4;i++) {
+    const mark = new T.Mesh(new T.SphereGeometry(.12, 16, 8), new T.MeshBasicMaterial({color:'#bbeafc'}));
+    mark.position.copy(konum(i/4)); mark.layers.set(1); yor.add(mark);
+  }
+
+  const b1 = W.bolum('Ay\'ın konumu');
+  const kay = W.kaydirici(b1, { etiket: 'Yeni aydan sonra geçen gün', min: 0, max: 29.5, adim: .5, deger: 3.5, birim: ' gün', bicim: v => W.fmt(v), degisti: v => { manual(); yerlestir(v / 29.5, 'kaydirici'); kontrol(); } });
+  W.dugme(b1, '◀ 1 gün', () => { manual(); yerlestir(f - 1 / 29.5); kontrol(); }, { sinif: 'kucuk' });
+  W.dugme(b1, '1 gün ▶', () => { manual(); yerlestir(f + 1 / 29.5); kontrol(); }, { sinif: 'kucuk' });
+  let otomatik = false; const play = W.anahtar(b1, '⏵ Ay\'ı kendiliğinden dolandır', v => otomatik = v);
+  W.herKare(h => { if (otomatik && !tahminModu) { yerlestir(f + h / 20); } });
+  const b2 = W.bolum('Göster / gizle');
+  const rays = W.anahtar(b2, '☀ Güneş ışınları', v => { oklar.visible = v; });
+  W.tikla(gunes.children[0], () => rays.click());
+  W.anahtar(b2, '📍 Ay\'a işaret koy', v => { isaret.visible = v; if (v) W.not('Ay\'a işaret konuldu: Ay dolanırken işaretli yüz hep Dünya\'ya dönük kalıyor.'); });
+  W.anahtar(b2, '◯ Yörünge çizgisi', v => { path.visible = yor.visible = v; }, true);
+
+  const b3 = W.bolum('Tahmin oyunu');
+  const tKutu = document.createElement('div'); tKutu.style.width = '100%'; b3.appendChild(tKutu);
+  let dogruSay = 0, tur = 0;
+  const tBtn = W.dugme(b3, '🎲 Yeni tahmin sorusu', () => tahminBasla(), { sinif: 'ana' });
+  function tahminBasla() {
+    manual(); tahminModu = true; W.insetGizle(true); tur++;
+    const k = Math.floor(W.rnd() * 8); yerlestir(k / 8 + (W.rnd() - .5) * .02);
+    const dogru = EVRE[k]; const sec = [dogru]; while (sec.length < 4) { const x = EVRE[Math.floor(W.rnd() * 8)]; if (!sec.includes(x)) sec.push(x); } sec.sort(() => W.rnd() - .5);
+    tKutu.innerHTML = '';
+    W.soru(tKutu, `Soru ${tur}: Ay şu anki konumundayken Dünya'dan nasıl görünür?`, sec, sec.indexOf(dogru), ok => {
+      if (ok) { dogruSay++; W.not(`Tahmin doğru: Ay bu konumda "${dogru}" evresinde görünür.`); tahminBitir(); W.bildir(`Doğru! (${dogruSay}/3)`, 'basari'); if (dogruSay >= 3) W.gorevTamam('tahmin', '3 doğru tahmin'); }
+      else W.bildir('Güneş ışığının Ay\'ın hangi yüzünü aydınlattığını ve Dünya\'nın nerede olduğunu düşün.', 'uyari');
+    });
+  }
+  function tahminBitir() { tahminModu = false; W.insetGizle(false); yerlestir(f); }
+  const b4 = W.bolum('Düşün');
+  W.soru(b4, 'Neden Dünya\'dan Ay\'ın hep aynı yüzünü görürüz?', ['Ay kendi ekseni etrafında hiç dönmez', 'Ay\'ın kendi ekseni etrafında dönme süresi, Dünya etrafında dolanma süresine eşittir', 'Dünya, Ay\'ın öbür yüzünü gölgeler'], 1, ok => { if (ok) { W.not('Ay\'ın dönme ve dolanma süreleri eşit olduğu için hep aynı yüzünü görürüz.'); W.gorevTamam('yuz'); } });
+
+  W.gorunum('Üstten', [0, 19, 2], [-1, 0, 0]); W.gorunum('Eğik', [4, 10, 13], [-1, 0, 0]); W.gorunum('Yandan', [0, 2.5, 16], [-1, 0, 0]);
+  W.camera.position.set(1, 13, 18); W.controls.target.set(-2.7, 0, 0); W.controls.maxDistance = 60;
+  yerlestir(.12); toplam = 0;
+}
+
+start(KUR)
+</script>
+</body>
+</html>

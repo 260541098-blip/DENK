@@ -1,0 +1,3 @@
+# Yeni Codex sohbetine gönderilecek mesaj
+
+> UYGULA ve kaldığın aşamadan devam et. Önce Denk paketindeki AGENTS.md ile proje kökündeki PROGRESS.md dosyalarını oku. Mevcut dal, Git durumu, değişiklikler ve son doğrulama ile karşılaştır. Kayıt yoksa dosyalardan tamamlanan ilk akışı belirle. Bitmiş işi yeniden oluşturma. İlk eksik adımdan başla, yalnız ilgili görev ve sözleşmeleri yükle. Veli paneli zorunlu, tek geliştirme ajanı sensin, maskot başka ekip üyesine ait. Açık hataları düzelt, ilgili testleri tekrarla ve sıradaki aşamalara geç. Kalan kapsamı, yapılanları ve gerçek test sonuçlarını kaydet. v2 için ilk model denemesini ve T25–T36 kapsamını ayrıca kontrol et.

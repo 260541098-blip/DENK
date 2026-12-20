@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katı basıncı · Denk</title>
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tema.css">
+<script src="/js/a11y-boot.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="application/json" id="lab-meta">{"baslik": "Katı basıncı", "siniflar": "8. sınıf", "ders": "Fen Bilimleri", "temalar": ["Katı basıncı"], "kazanimlar": [{"kod": "F.8.3.1.1", "metin": "Ağırlıkları mavi blok üzerine taşı. Temas alanını değiştirerek kumdaki batmayı karşılaştır."}], "gorevler": [{"id": "load", "metin": "Bir ağırlığı bloğun üzerine koy.", "ipucu": "Öndeki tepsiden bir ağırlık taşı. Mavi blok 10 N."}, {"id": "narrow", "metin": "En az 60 N ile 1 m² tabanı dene.", "ipucu": "Turuncu tutamacı sola sürükle."}, {"id": "broad", "metin": "En az 60 N ile alanı 4 m² veya üzerine çıkar.", "ipucu": "Tutamacı sağa sürükle."}, {"id": "ten", "metin": "40 N ile 10 Pa basınç oluştur.", "ipucu": "Blok 10 N. Üzerine 30 N ekle, alanı 4 m² yap."}], "amac": "Ağırlıkları mavi blok üzerine taşı. Temas alanını değiştirerek kumdaki batmayı karşılaştır.", "nasil": ["Ağırlığı bloğa sürükle veya ağırlığa dokun. Bloğu sağa sola çekerek alanı değiştir.", "Bloktaki ağırlıkları dokunarak veya tepsiye sürükleyerek kaldır.", "Aynı işlemleri deney panelinden de yapabilirsin."], "yardim": "Ağırlığı bloğa sürükle veya ağırlığa dokun. Bloğu sağa sola çekerek alanı değiştir.", "ogretmen_onerisi": "Her denemede tek bir değişkeni değiştir.", "sinirliliklar": "Görsel model ölçekli değildir. Ölçümler karşılaştırma amaçlıdır."}</script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="ust">
+ <nav class="ust-nav" aria-label="Sayfa gezintisi">
+  <a class="geri" href="/lab/#rehber/basinc">Rehberli deney</a>
+  <a class="geri ana-don" href="/ogrenci.html#deney">← Deneylere dön</a>
+  <a class="geri" href="/lab/">Laboratuvar</a>
+ </nav>
+ <h1 id="baslik"></h1>
+ <div class="rozetler" id="rozetler"></div>
+ <span class="bosluk"></span>
+ <div class="ust-araclar">
+  <button type="button" class="anahtar" id="help-open">Nasıl kullanılır?</button>
+  <button type="button" class="anahtar" id="sesBtn" aria-pressed="true">🔊 Sesli yönerge</button>
+  <button type="button" class="anahtar" id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+  <button type="button" class="anahtar" id="sifirlaBtn">↺ Sıfırla</button>
+ </div>
+</header>
+<div id="ekranOkuyucu" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<main class="deney-main" id="ana">
+ <section class="sahne-kutu" aria-label="3B deney alanı">
+  <div id="sahne" role="application" aria-label="Deney düzeneği" aria-roledescription="3B deney sahnesi" aria-describedby="yardimSerit"></div>
+  <div class="yukleniyor" id="yukleniyor">3B laboratuvar yükleniyor…</div>
+  <div class="sahne-ust" id="gorunumler" role="group" aria-label="Kamera görünümleri"></div>
+  <div class="bildirimler" id="bildirimler" aria-live="polite" aria-atomic="false"></div>
+  <div class="inset" id="inset" hidden><span id="insetBaslik"></span><div class="gizli-kapak">?</div></div>
+  <div class="yardim-serit" id="yardimSerit">Ağırlığı bloğa sürükle veya ağırlığa dokun. Bloğu sağa sola çekerek alanı değiştir.</div>
+  <div class="katman" id="baslangic">
+   <div class="kart-dialog" role="region" aria-labelledby="bslBaslik">
+    <h2 id="bslBaslik"></h2>
+    <p id="bslAmac"></p>
+    <details id="bslYardim"><summary>Nasıl kullanılır?</summary><ul id="bslNasil"></ul></details>
+    <a class="btn" href="/lab/#rehber/basinc">Rehberli deney</a>
+    <button type="button" class="btn ana" id="baslaBtn">Deneye başla ▶</button>
+   </div>
+  </div>
+  <div class="katman" id="bitis" hidden>
+   <div class="kart-dialog" role="dialog" aria-modal="true" aria-labelledby="btsBaslik">
+    <h2 id="btsBaslik">🎉 Tebrikler, tüm görevleri tamamladın!</h2>
+    <p id="btsOzet"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button type="button" class="btn ana" id="raporBtn2">🖨 Deney raporunu yazdır</button>
+     <a class="btn sari" href="../index.html">Başka deney seç</a>
+     <button type="button" class="btn" id="kalBtn">Deneyde kal</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <aside class="deney-panel" aria-label="Deney görevleri ve kontroller">
+  <section class="blok" aria-labelledby="gorevBaslik">
+   <h2 id="gorevBaslik">🎯 Görevler <span id="gorevSayac" style="margin-left:auto;font-size:.86rem;color:var(--muted)"></span></h2>
+   <div class="ilerleme" aria-hidden="true"><div id="gorevCubuk"></div></div>
+   <ol class="gorevler" id="gorevler"></ol>
+  </section>
+  <section class="blok" aria-labelledby="kontrolBaslik">
+   <h2 id="kontrolBaslik">🎛 Deney düzeneği</h2>
+   <div id="kontroller"></div>
+  </section>
+  <section class="blok" aria-labelledby="olcumBaslik" id="olcumBlok" hidden>
+   <h2 id="olcumBaslik">📏 Ölçümler <button type="button" class="btn kucuk" id="olcumOkuBtn" style="margin-left:auto" aria-label="Ölçümleri sesli dinle">🔊 Dinle</button></h2>
+   <dl class="olcumler" id="olcumler" aria-live="polite" aria-atomic="false"></dl>
+  </section>
+  <section class="blok" aria-labelledby="defterBaslik">
+   <h2 id="defterBaslik">📓 Gözlem defteri <button type="button" class="btn kucuk" id="raporBtn" style="margin-left:auto">🖨 Rapor</button></h2>
+   <ol class="defter" id="defter" aria-live="off"></ol>
+  </section>
+  <section class="blok">
+   <details class="ogretmen">
+    <summary>👩‍🏫 Öğretmen için</summary>
+    <p><b>Kazanımlar</b></p>
+    <ul class="kazanimlar" id="kazanimlar"></ul>
+    <div id="ogretmenNot"></div>
+   </details>
+  </section>
+ </aside>
+ <section class="rapor" id="rapor"></section>
+</main>
+<footer class="lab-alt">Denk · Sanal Laboratuvar · Tamamen çevrimdışı çalışır (yerel three.js + WebGL) · Modeller eğitim amaçlı sadeleştirilmiştir.</footer>
+<script>
+setTimeout(() => {
+  const y = document.getElementById('yukleniyor');
+  if (y && !window.LAB_HAZIR) {
+    y.textContent = '3B sahne açılamadı. Sesli metin için rehberli deneyi aç.';
+  }
+}, 12000);
+</script>
+<script type="module" data-demo>
+import {start} from '../workbench.js'
+function KUR(W){
+ const T=W.THREE
+ W.laboratuvarKur({zemin:'ahsap',ahsapRenk:'#ae754e'})
+ const box=(parent,w,h,d,x,y,z,color,r=.04)=>{
+  const mesh=new T.Mesh(new W.RoundedBoxGeometry(w,h,d,3,r),W.mat(color))
+  mesh.position.set(x,y,z);parent.add(mesh);return W.golge(mesh)
+ }
+ const tray=new T.Group();W.ekle(tray)
+ const dark='#234366',silver='#afc7dc'
+ box(tray,7.2,.24,3.7,0,.12,0,dark)
+ const sand=box(tray,7,.96,3.5,0,.72,0,'#dcad69')
+ sand.material.bumpMap=W.gurultu(256,256,.52,[4,2]);sand.material.bumpScale=.065
+ for(const sign of [-1,1]){
+  box(tray,.12,1.2,3.7,sign*3.55,.65,0,dark)
+  box(tray,7.1,1.2,.12,0,.65,sign*1.78,'#70aeda').material.setValues({transparent:true,opacity:.19,depthWrite:false})
+ }
+ const grains=new T.InstancedMesh(new T.IcosahedronGeometry(.024,0),W.mat('#b07a44'),420)
+ const tmp=new T.Matrix4()
+ for(let i=0;i<420;i++){
+  const x=3.41*(2*W.rnd()-1),z=1.69*(2*W.rnd()-1)
+  grains.setMatrixAt(i,tmp.makeTranslation(x,Math.abs(x)<1.57&&Math.abs(z)<1.34?.6:1.2,z))
+ }
+ tray.add(grains)
+ const base=new T.Group();W.ekle(base)
+ const foot=box(base,1,1,1,0,.5,0,'#2478ba')
+ const top=box(base,1,.12,1,0,1,0,silver)
+ const grip=box(base,.31,.25,.66,1,1,0,'#f56729')
+ const stem=box(base,.13,.32,.18,1,.91,0,'#f56729')
+ const handle=W.etiket('↔',[0,.37,0],{ebeveyn:grip,sinif:'sari'})
+ const gauge=box(tray,.46,1.97,.15,2.72,2.18,0,dark)
+ for(let i=0;i<17;i++)box(gauge,i%4===0?.33:.17,.76-i*.047,0,-.046,.09,silver,.002)
+ const pointer=box(tray,.52,.09,.21,2.49,2.94,.14,'#ff531d')
+ const read=W.etiket('',[2.53,3.46,0],{sinif:'mavi'})
+ const block=box(tray,6.5,.19,1.34,0,.11,2.91,dark)
+ const weights=[],stack=[]
+ const force=W.olcum('Kuvvet'),surface=W.olcum('Temas alanı'),pressure=W.olcum('Basınç')
+ const tools=W.bolum('Ağırlıklar')
+ let area=2,F,P
+ function update(){
+  F=10+stack.reduce((sum,obj)=>sum+obj.userData.force,0)
+  P=Math.round(10*F/area)/10
+  const w=1.35*Math.sqrt(area),d=1.06*Math.sqrt(area)
+  const sink=.76*P/100
+  base.position.y=1.2-sink
+  foot.scale.set(w,1,d);top.scale.set(w+.06,1,d+.06)
+  grip.position.set(w/2+.12,1,0);stem.position.set(w/2+.04,.92,0)
+  pointer.position.y=2.94-sink
+  read.yaz(W.fmt(P,1)+' Pa')
+  force(F+' N');surface(W.fmt(area,1)+' m²');pressure(W.fmt(P,1)+' Pa')
+  weights.forEach(o=>{
+    const i=stack.indexOf(o),a=o.userData
+    if(i<0)o.position.copy(a.home)
+    else o.position.set(0,base.position.y+1.06+i*.38,0)
+    a.btn.setAttribute('aria-pressed',String(i>=0))
+    a.tag.visible=i<0
+  })
+  if(F>10)W.gorevTamam('load')
+  if(F>=60&&area===1)W.gorevTamam('narrow')
+  if(F>=60&&area>=4)W.gorevTamam('broad')
+  if(F===40&&area===4)W.gorevTamam('ten')
+ }
+ function remove(o){const i=stack.indexOf(o);if(i!==-1)stack.splice(i,1)}
+ function place(o,on){
+  remove(o);if(on)stack.push(o)
+  update();W.not(F+' N / '+W.fmt(area)+' m² = '+W.fmt(P)+' Pa')
+ }
+ ;[10,20,30,30].forEach((n,i)=>{
+  const o=new T.Group(),x=(i-1.5)*1.54
+  W.ekle(o);weights.push(o)
+  const metal=W.mat(i%2?'#ef9b27':'#fbc657',{metalness:.62,roughness:.33})
+  for(const [r,y,h] of [[.51,.16,.30],[.46,.32,.05],[.19,.36,.04]]){
+   const part=new T.Mesh(new T.CylinderGeometry(r,r+.02,h,36),metal)
+   part.position.y=y;o.add(W.golge(part))
+  }
+  const tag=W.etiket(n+' N',[0,.66,0],{ebeveyn:o,sinif:'koyu'})
+  const btn=W.dugme(tools,(i+1)+' · '+n+' N',()=>place(o,!stack.includes(o)))
+  Object.assign(o.userData,{force:n,home:new T.Vector3(x,.21,2.91),btn,tag})
+  let wasOn,moved,over
+  const target = new T.Vector3()
+  W.surukle(o,{
+   basla(){
+    wasOn=stack.includes(o);moved=false;over=false
+    top.material.color.set('#b7dfaa')
+   },
+   gesture(dx,dy,e){
+    if(!moved && Math.hypot(dx,dy)<5)return
+    if(!moved){remove(o);update();moved=true;o.userData.tag.visible=false}
+    target.set(0,base.position.y+1.06+stack.length*.38,0)
+    W.izle(o,e,target)
+    o.position.y=Math.max(o.position.y,Math.abs(o.position.z)<1.88?1.26:.21)
+    // Reach the actual projected platform and stack even in the front view.
+    const point=new T.Vector2(e.clientX,e.clientY)
+    const center=W.ekran(target)
+    const radius=Math.max(32,center.distanceTo(W.ekran(target.clone().addScaledVector(
+     new T.Vector3().setFromMatrixColumn(W.camera.matrixWorld,0),Math.max(1.1,foot.scale.x*.72)))))
+    over=[0,.5,1].some(k=>point.distanceTo(W.ekran(new T.Vector3(0,base.position.y+.55+k*(target.y-base.position.y-.55),0)))<radius)
+    top.material.color.set(over?'#62e6ad':silver)
+   },
+   birak(_,q,e){
+    top.material.color.set(silver)
+    place(o,e.type==='pointerup'?(moved?over:!wasOn):wasOn)
+   }
+  })
+ })
+ const ctl=W.kaydirici(W.bolum('Temas alanı'),{etiket:'Alan',min:1,max:5,adim:.5,deger:area,birim:' m²',degisti:n=>{area=n;update()}})
+ let from=area
+ W.surukle(base,{basla(){from=area},gesture(dx){
+   area=T.MathUtils.clamp(Math.round((from+dx*10/W.renderer.domElement.clientWidth)*2)/2,1,5)
+   ctl.deger=area;update()
+ }})
+ W.dugme(tools,'Ağırlıkları kaldır',()=>{stack.length=0;update()})
+ W.gorunum('Genel',[0,7.9,10.7],[0,1.2,.86])
+ W.gorunum('Üstten',[0,12,1.1],[0,0,.7])
+ W.gorunum('Önden',[0,3.1,11.9],[0,1.7,0])
+ W.camera.position.set(0,7.9,10.7);W.controls.target.set(0,1.2,.86)
+ update()
+}
+
+start(KUR)
+</script>
+</body>
+</html>

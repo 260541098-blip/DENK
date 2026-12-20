@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaldıraç ile Kuvvet Kazancı · Sanal Laboratuvar · Denk</title>
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tema.css">
+<script src="/js/a11y-boot.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="application/json" id="lab-meta">{"baslik": "Kaldıraç ile Kuvvet Kazancı", "siniflar": "8. sınıf", "ders": "Fen Bilimleri", "temalar": ["Ünite 5: Basit Makineler"], "kazanimlar": [{"kod": "F.8.5.1.1", "metin": "Basit makinelerin sağladığı avantajları örnekler üzerinden açıklar."}, {"kod": "F.8.5.1.2", "metin": "Basit makinelerden yararlanarak günlük yaşamda iş kolaylığı sağlayacak bir düzenek tasarlar."}], "gorevler": [{"id": "denge", "metin": "Taşı ağırlıklarla dengele", "ipucu": "Ağırlıkları destekten uzağa koymak etkilerini artırır."}, {"id": "az", "metin": "100 N’den az kuvvetle dengele", "ipucu": "Desteği taşa çok yaklaştır."}, {"id": "orta", "metin": "Destek tam ortadayken dengele", "ipucu": "Destek ortadayken iki kol eşittir; ne kadar kuvvet gerekir?"}, {"id": "iliski", "metin": "Destek ile gereken kuvvet arasındaki ilişkiyi seç", "ipucu": "Az kuvvetle dengelediğinde destek neredeydi?"}, {"id": "is", "metin": "Basit makinelerin işten kazanç sağlayıp sağlamadığını seç", "ipucu": "Kuvvetin uygulandığı uç ne kadar yol alır?"}, {"id": "ornek", "metin": "Kaldıraç ilkesiyle çalışan aracı seç", "ipucu": "Bir destek noktası etrafında dönen araçları düşün."}], "amac": "Destek noktasının yeri değiştikçe yükü dengelemek için gereken kuvvetin nasıl değiştiğini keşfetmek.", "nasil": ["Gri destek üçgenini sağa sola sürükle.", "Önündeki ağırlıkları kaldıracın üzerine sürükleyip bırak.", "Kaldıraç dengeye gelince ölçümler panelinde “Dengede” yazar.", "İstersen panelden klavyeyle de ağırlık koyabilirsin."], "yardim": "Ağırlığı çubuğa bırak. Desteği kaydırarak taşı dengele.", "ogretmen_onerisi": ["Cetvel, silgi ve bozuk paralarla yapılacak gerçek bir kaldıraç deneyinin öncesinde ya da sonrasında kullanın.", "Öğrencilerden dengeledikleri her durumu tabloya (yük kolu, kuvvet, kuvvet kolu) yazıp örüntüyü bulmalarını isteyin.", "Kazanım F.8.5.1.2 için öğrencilerden bu deneyden yola çıkarak günlük yaşamda işi kolaylaştıracak bir düzenek tasarlamalarını isteyin."], "kavram_yanilgilari": ["Basit makinelerin işten kazanç sağladığı düşüncesi.", "Destek noktası her zaman ortada olmalıdır düşüncesi.", "Ağır olan tarafın her durumda aşağı ineceği düşüncesi (kol uzunluğu da etkilidir)."], "sinirliliklar": ["Kaldıraç çubuğunun ağırlığı ihmal edilmiştir.", "Denge %3 hoşgörüyle değerlendirilir; ağırlıklar 2,5 cm aralıklarla konabilir.", "1 birim = 10 cm alınmıştır; kuvvetler newton (N) cinsindendir."], "konusma_hizi": 1.0}</script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="ust">
+ <nav class="ust-nav" aria-label="Sayfa gezintisi">
+  <a class="geri" href="/lab/#rehber/kaldirac">Rehberli deney</a>
+  <a class="geri ana-don" href="/ogrenci.html#deney">← Deneylere dön</a>
+  <a class="geri" href="/lab/">Laboratuvar</a>
+ </nav>
+ <h1 id="baslik"></h1>
+ <div class="rozetler" id="rozetler"></div>
+ <span class="bosluk"></span>
+ <div class="ust-araclar">
+  <button type="button" class="anahtar" id="help-open">Nasıl kullanılır?</button>
+  <button type="button" class="anahtar" id="sesBtn" aria-pressed="true">🔊 Sesli yönerge</button>
+  <button type="button" class="anahtar" id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+  <button type="button" class="anahtar" id="sifirlaBtn">↺ Sıfırla</button>
+ </div>
+</header>
+<div id="ekranOkuyucu" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<main class="deney-main" id="ana">
+ <section class="sahne-kutu" aria-label="3B deney alanı">
+  <div id="sahne" role="application" aria-label="Deney düzeneği" aria-roledescription="3B deney sahnesi" aria-describedby="yardimSerit"></div>
+  <div class="yukleniyor" id="yukleniyor">3B laboratuvar yükleniyor…</div>
+  <div class="sahne-ust" id="gorunumler" role="group" aria-label="Kamera görünümleri"></div>
+  <div class="bildirimler" id="bildirimler" aria-live="polite" aria-atomic="false"></div>
+  <div class="inset" id="inset" hidden><span id="insetBaslik"></span><div class="gizli-kapak">?</div></div>
+  <div class="yardim-serit" id="yardimSerit">Ağırlığı çubuğa bırak. Desteği kaydırarak taşı dengele.</div>
+  <div class="katman" id="baslangic">
+   <div class="kart-dialog" role="region" aria-labelledby="bslBaslik">
+    <h2 id="bslBaslik"></h2>
+    <p id="bslAmac"></p>
+    <details id="bslYardim"><summary>Nasıl kullanılır?</summary><ul id="bslNasil"></ul></details>
+    <a class="btn" href="/lab/#rehber/kaldirac">Rehberli deney</a>
+    <button type="button" class="btn ana" id="baslaBtn">Deneye başla ▶</button>
+   </div>
+  </div>
+  <div class="katman" id="bitis" hidden>
+   <div class="kart-dialog" role="dialog" aria-modal="true" aria-labelledby="btsBaslik">
+    <h2 id="btsBaslik">🎉 Tebrikler, tüm görevleri tamamladın!</h2>
+    <p id="btsOzet"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button type="button" class="btn ana" id="raporBtn2">🖨 Deney raporunu yazdır</button>
+     <a class="btn sari" href="../index.html">Başka deney seç</a>
+     <button type="button" class="btn" id="kalBtn">Deneyde kal</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <aside class="deney-panel" aria-label="Deney görevleri ve kontroller">
+  <section class="blok" aria-labelledby="gorevBaslik">
+   <h2 id="gorevBaslik">🎯 Görevler <span id="gorevSayac" style="margin-left:auto;font-size:.86rem;color:var(--muted)"></span></h2>
+   <div class="ilerleme" aria-hidden="true"><div id="gorevCubuk"></div></div>
+   <ol class="gorevler" id="gorevler"></ol>
+  </section>
+  <section class="blok" aria-labelledby="kontrolBaslik">
+   <h2 id="kontrolBaslik">🎛 Deney düzeneği</h2>
+   <div id="kontroller"></div>
+  </section>
+  <section class="blok" aria-labelledby="olcumBaslik" id="olcumBlok" hidden>
+   <h2 id="olcumBaslik">📏 Ölçümler <button type="button" class="btn kucuk" id="olcumOkuBtn" style="margin-left:auto" aria-label="Ölçümleri sesli dinle">🔊 Dinle</button></h2>
+   <dl class="olcumler" id="olcumler" aria-live="polite" aria-atomic="false"></dl>
+  </section>
+  <section class="blok" aria-labelledby="defterBaslik">
+   <h2 id="defterBaslik">📓 Gözlem defteri <button type="button" class="btn kucuk" id="raporBtn" style="margin-left:auto">🖨 Rapor</button></h2>
+   <ol class="defter" id="defter" aria-live="off"></ol>
+  </section>
+  <section class="blok">
+   <details class="ogretmen">
+    <summary>👩‍🏫 Öğretmen için</summary>
+    <p><b>Kazanımlar</b></p>
+    <ul class="kazanimlar" id="kazanimlar"></ul>
+    <div id="ogretmenNot"></div>
+   </details>
+  </section>
+ </aside>
+ <section class="rapor" id="rapor"></section>
+</main>
+<footer class="lab-alt">Denk · Sanal Laboratuvar · Tamamen çevrimdışı çalışır (yerel three.js + WebGL) · Modeller eğitim amaçlı sadeleştirilmiştir.</footer>
+<script>
+setTimeout(() => {
+  const y = document.getElementById('yukleniyor');
+  if (y && !window.LAB_HAZIR) {
+    y.textContent = '3B sahne açılamadı. Sesli metin için rehberli deneyi aç.';
+  }
+}, 12000);
+</script>
+<script type="module" data-demo>
+import {start} from '../workbench.js'
+function KUR(W) {
+  const T = W.THREE, UST = .95, YUK = 300, YUK_S = -2.7, B = 10; // 1 birim = 10 cm
+  W.laboratuvarKur({ zemin: 'ahsap', ahsapRenk: '#8d5d36' });
+  // destek
+  const destek = new T.Mesh(new T.CylinderGeometry(UST * 2 / 3, UST * 2 / 3, .6, 3), W.mat('#475569', { metalness: .6, roughness: .35 })); destek.rotation.x = -Math.PI / 2; destek.position.y = UST / 3;
+  const destekG = new T.Group(); destekG.add(destek); W.golge(destekG); W.ekle(destekG);
+  const ucu = new T.Mesh(new T.CylinderGeometry(.04, .04, .6, 12), W.mat('#cbd5e1', { metalness: 1, roughness: .2 })); ucu.rotation.x = Math.PI / 2; ucu.position.y = UST - .06; destekG.add(ucu);
+  W.etiket('Destek (sürükle)', [0, -.05, .75], { ebeveyn: destekG, sinif: 'kucuk mavi', tut:destekG });
+  // kaldıraç çubuğu
+  const pivot = new T.Group(); W.ekle(pivot);
+  const izDoku = W.doku(2048, 128, (c, w, h) => { const ah = W.ahsap('#c08a52', [1, 1]).image; c.drawImage(ah, 0, 0, w, h); c.strokeStyle = '#2b1a0c'; c.fillStyle = '#2b1a0c'; c.font = 'bold 30px system-ui'; for (let i = 0; i <= 24; i++) { const x = i / 24 * w; c.lineWidth = i % 4 === 0 ? 5 : 2; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, i % 4 === 0 ? 50 : 28); c.stroke(); if (i % 4 === 0) c.fillText(String(i * 2.5).replace('.', ','), Math.min(w - 50, Math.max(4, x - 14)), 90); } });
+  const cubuk = new T.Mesh(new T.BoxGeometry(6, .14, .55), [W.mat('#b07a45'), W.mat('#b07a45'), W.mat('#fff', { map: izDoku, roughness: .6 }), W.mat('#b07a45'), W.mat('#b07a45'), W.mat('#b07a45')]); cubuk.position.y = .07; W.golge(cubuk); pivot.add(cubuk);
+  // yük
+  const tasGeo = new T.IcosahedronGeometry(.42, 4); { const p = tasGeo.attributes.position, v = new T.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); v.multiplyScalar(1 + .1 * Math.sin(3 * v.x + 1) * Math.sin(4 * v.y) + .05 * Math.sin(9 * v.z)); v.y *= .75; p.setXYZ(i, v.x, v.y, v.z); } tasGeo.computeVertexNormals(); }
+  const tas = new T.Mesh(tasGeo, W.mat('#8b8680', { roughness: .95, bumpMap: W.gurultu(256, 256, 1), bumpScale: 3 })); tas.castShadow = true; pivot.add(tas);
+  const yukEt = W.etiket('Yük: 300 N', [0, .65, 0], { ebeveyn: tas, sinif: 'kirmizi' });
+  // ağırlıklar
+  const AG = [[100, .3, .3, '#6b7280'], [100, .3, .3, '#6b7280'], [50, .2, .26, '#a1a1aa'], [50, .2, .26, '#a1a1aa'], [25, .13, .22, '#c9a24a'], [25, .13, .22, '#c9a24a']];
+  const agirliklar = AG.map(([F, h, r, renk], i) => {
+    const g = new T.Group(); const m = new T.Mesh(new T.CylinderGeometry(r, r, h, 40), [new T.MeshStandardMaterial({ color: renk, metalness: .9, roughness: .3 }), new T.MeshStandardMaterial({ map: W.yazi(F + ' N', { arka: renk, renk: '#111', boyut: 70 }), metalness: .5, roughness: .4 }), new T.MeshStandardMaterial({ color: renk, metalness: .9, roughness: .3 })]); m.position.y = h / 2; g.add(m); W.golge(g);
+    g.userData = { F, h, s: null, ev: new T.Vector3(-1.9 + i * .78, 0, 2.3) }; g.position.copy(g.userData.ev); W.ekle(g); g.userData.et=W.etiket(F + ' N', [0, h + .15, 0], { ebeveyn: g, sinif: 'kucuk', tut:g }); return g;
+  });
+  const durum=W.etiket('', [0, .1, 3.05], { sinif: 'kucuk koyu' });
+  let sf = 0, aci = 0;
+  function yerles() {
+    destekG.position.x = sf; pivot.position.set(sf, UST, 0); cubuk.position.x = -sf; tas.position.set(YUK_S - sf, .14 + .3, 0);
+    const stacks=new Map()
+    for(const g of agirliklar){
+      const a=g.userData
+      a.et.visible=true
+      a.et.yaz(a.F+' N')
+      if(a.s===null)continue
+      const under=stacks.get(a.s)
+      if(under)under.et.visible=false
+      const height=under?.height||0
+      const force=(under?.force||0)+a.F
+      g.position.set(a.s-sf,.14+height,0)
+      if(under)a.et.yaz(force+' N')
+      stacks.set(a.s,{force,height:height+a.h,et:a.et})
+    }
+  }
+  function tork() { let t = YUK * (YUK_S - sf); agirliklar.forEach(g => { if (g.userData.s !== null) t += g.userData.F * (g.userData.s - sf); }); return t; }
+  const oYK = W.olcum('Yük kolu'), oKK = W.olcum('Kuvvet kolu (ağırlıklar)'), oF = W.olcum('Uygulanan toplam kuvvet'), oYM = W.olcum('Yük × yük kolu'), oKM = W.olcum('Kuvvet × kuvvet kolu'), oD = W.olcum('Durum'), oK = W.olcum('Kuvvetten kazanç');
+  let sonDenge = '';
+  function degerlendir(birakti) {
+    const t = tork(); const yukM = YUK * Math.abs(YUK_S - sf); const ust = agirliklar.filter(g => g.userData.s !== null); const F = ust.reduce((a, g) => a + g.userData.F, 0);
+    const kuvM = ust.reduce((a, g) => a + g.userData.F * (g.userData.s - sf), 0); const kol = F ? kuvM / F : 0;
+    const tol = .03 * Math.max(yukM, Math.abs(kuvM)) + 1; const dengede = Math.abs(t) <= tol && F > 0;
+    oYK(W.fmt(Math.abs(YUK_S - sf) * B, 1) + ' cm'); oKK(F ? W.fmt(kol * B, 1) + ' cm' : '–'); oF(F + ' N'); oYM(W.fmt(yukM * B, 0) + ' N·cm'); oKM(W.fmt(kuvM * B, 0) + ' N·cm');
+    const balance=Math.abs(t)<1e-6?'Dengede':'Yaklaşık dengede'
+    oD(dengede ? '⚖ '+balance : t < 0 ? 'Yük tarafı ağır basıyor' : 'Kuvvet tarafı ağır basıyor'); oK(dengede ? W.fmt(YUK / F, 2) + ' kat' : '–');
+    durum.yaz(dengede?balance:!F?'Ağırlığı çubuğa sürükle':t<0?'Taş tarafı daha ağır':'Ağırlıklar tarafı daha ağır')
+    const maxA = Math.min(.32, Math.asin(Math.min(1, (UST - .12) / (t < 0 ? (sf + 3) : (3 - sf)))));
+    aci = dengede ? 0 : -Math.sign(t) * Math.min(maxA, .06 + Math.abs(t) / (yukM + 1) * maxA * 3);
+    if (birakti && dengede) {
+      const anahtar = `${sf.toFixed(2)}|${F}|${kuvM.toFixed(1)}`; if (anahtar !== sonDenge) { sonDenge = anahtar; W.not(`Denge: destek yükten ${W.fmt(Math.abs(YUK_S - sf) * B, 1)} cm uzakta; ${F} N kuvvet, ortalama ${W.fmt(kol * B, 1)} cm kuvvet kolu → 300 N × ${W.fmt(Math.abs(YUK_S - sf) * B, 1)} = ${F} N × ${W.fmt(kol * B, 1)} (yaklaşık).`); }
+      W.gorevTamam('denge', `${F} N ile 300 N'lik yük dengelendi`);
+      if (F < 100) W.gorevTamam('az', `Destek yüke yakınken ${F} N yetti — kuvvetten ${W.fmt(YUK / F, 1)} kat kazanç`);
+      if (Math.abs(sf) < .06) W.gorevTamam('orta', `Destek ortadayken ${F} N gerekti — kuvvetten kazanç yok`);
+    }
+  }
+  W.herKare((h, dt) => { const k = W.azalt() ? 1 : Math.min(1, dt * 6); pivot.rotation.z += (aci - pivot.rotation.z) * k; });
+  function nearest(e, points) {
+    const p=new T.Vector2(e.clientX,e.clientY)
+    let best=null, distance=Infinity
+    for(const [s,v] of points){
+      const d=W.ekran(v).distanceTo(p)
+      if(d<distance){distance=d;best=s}
+    }
+    return [best,distance]
+  }
+  // Project the entire length of the stick, including its current tilt.
+  function beamPoint(s){return pivot.localToWorld(new T.Vector3(s-sf,.14,0))}
+  function stackAt(s){
+    let closest=s,d=.60
+    for(const g of agirliklar){
+      const x=g.userData.s
+      if(x!==null&&Math.abs(s-x)<d){closest=x;d=Math.abs(s-x)}
+    }
+    return closest
+  }
+  function aim(e) {
+    const pts=[]
+    for(let i=-8;i<=11;i++)pts.push([i/4,beamPoint(i/4)])
+    const [s,d]=nearest(e,pts)
+    return d<Math.max(25,W.renderer.domElement.clientHeight*.097)?stackAt(s):null
+  }
+  const marker=new T.Mesh(new T.BoxGeometry(.56,.026,.56),new T.MeshBasicMaterial({color:'#30e2ac'}))
+  pivot.add(marker);marker.visible=false
+  let supportStart,center
+  W.surukle(destekG,{
+    basla(){
+      supportStart=sf
+      center=W.ekran(new T.Vector3(sf,.4,0))
+    },
+    gesture(dx,dy){
+      const pts=[]
+      for(let i=-48;i<=48;i++)pts.push([i/20,new T.Vector3(i/20,.4,0)])
+      sf=nearest({clientX:center.x+dx,clientY:center.y+dy},pts)[0]
+      yerles();degerlendir(false)
+    },
+    birak(o,p,e){if(e.type!=='pointerup')sf=supportStart;yerles();degerlendir(true)}
+  })
+  function place(g,s){
+    g.userData.s=s
+    if(s===null){W.grup.attach(g);g.position.copy(g.userData.ev)}
+    else pivot.attach(g)
+    g.rotation.set(0,0,0)
+    yerles();degerlendir(true)
+  }
+  const ref=new T.Vector3(0,1.1,2.2)
+  agirliklar.forEach(g=>{
+    let start,moved
+    W.surukle(g,{
+      basla(){start=g.userData.s;moved=false},
+      gesture(dx,dy,e){
+        if(!moved){
+          if(Math.hypot(dx,dy)<5)return
+          moved=true
+          W.grup.attach(g)
+          g.rotation.set(0,0,0)
+          g.userData.s=null
+          yerles()
+          // Keep the stick stationary until release so it cannot jump away from the finger.
+        }
+        const pos=W.izle(g,e,ref)
+        // Lift near the table edge along the same camera ray, without moving away from the finger.
+        const eye=W.camera.position
+        if(pos.y<.22 && eye.y>.22)g.position.lerp(eye,(.22-pos.y)/(eye.y-pos.y))
+        const s=aim(e)
+        marker.visible=s!==null
+        if(marker.visible)marker.position.set(s-sf,.155,0)
+      },
+      birak(o,p,e){
+        marker.visible=false
+        place(g,moved&&e.type==='pointerup'?aim(e):start)
+      }
+    })
+  })
+  // panel
+  const b1 = W.bolum('Düzenek');
+  const kd = W.kaydirici(b1, { etiket: 'Destek noktasının yükten uzaklığı', min: 3, max: 51, adim: .5, deger: 27, birim: ' cm', bicim: v => W.fmt(v, 1), degisti: v => { sf = YUK_S + v / B; yerles(); degerlendir(true); } });
+  W.herKare(() => { kd.deger = Math.round((sf - YUK_S) * B * 2) / 2; });
+  const b2 = W.bolum('Ağırlıkları klavyeyle yerleştir');
+  const sA = document.createElement('select'), sK = document.createElement('select'); [sA, sK].forEach(s => { s.className = 'btn kucuk'; b2.appendChild(s); }); sA.setAttribute('aria-label', 'Ağırlık seç'); sK.setAttribute('aria-label', 'Konum seç');
+  agirliklar.forEach((g, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${g.userData.F} N (${i % 2 + 1})`; sA.appendChild(o); });
+  for (let s = -2; s <= 2.9; s += .25) { const o = document.createElement('option'); o.value = s.toFixed(2); o.textContent = `Çubuğun ${W.fmt((s + 3) * B, 1)}. cm'si`; sK.appendChild(o); }
+  W.dugme(b2, 'Koy', () => { const g=agirliklar[+sA.value];g.userData.s=null;place(g,stackAt(+sK.value)); }, {sinif:'kucuk'})
+  W.dugme(b2, 'Hepsini kaldır', () => { agirliklar.forEach(g => { W.grup.attach(g); g.userData.s = null; g.position.copy(g.userData.ev); g.rotation.set(0, 0, 0); }); yerles(); degerlendir(false); }, { sinif: 'kucuk' });
+  const b3 = W.bolum('Düşün');
+  W.soru(b3, 'Destek noktası yüke yaklaştıkça dengeyi sağlamak için gereken kuvvet nasıl değişir?', ['Artar', 'Azalır', 'Değişmez'], 1, ok => { if (ok) { W.not('Destek yüke yaklaştıkça yük kolu kısalır, kuvvet kolu uzar; gereken kuvvet azalır.'); W.gorevTamam('iliski'); } });
+  W.soru(b3, 'Basit makineler işten kazanç sağlar mı?', ['Evet, daha az iş yaparız', 'Hayır; kuvvetten kazanç varsa yoldan kayıp vardır, iş aynı kalır', 'Sadece kaldıraçlar işten kazanç sağlar'], 1, ok => { if (ok) { W.not('Basit makineler işten kazanç sağlamaz; kuvvetten kazanç sağlanırken kuvvetin uygulandığı yol uzar.'); W.gorevTamam('is'); } });
+  W.soru(b3, 'Aşağıdakilerden hangisi kaldıraç ilkesiyle çalışır?', ['Makas', 'Rampa', 'Bayrak direğindeki makara'], 0, ok => { if (ok) { W.not('Makas, iki kaldıracın birleşiminden oluşur (çift kaldıraç).'); W.gorevTamam('ornek'); } });
+  W.gorunum('Önden', [0, 2.4, 7.5], [0, .9, .4]); W.gorunum('Eğik', [3.5, 4.5, 6.5], [0, .8, .6]); W.gorunum('Ağırlıklar', [0, 3.5, 5.5], [0, 0, 2.2]);
+  W.camera.position.set(1.5, 3.6, 7.6); W.controls.target.set(0, .8, .8);
+  yerles(); degerlendir(false);
+}
+
+start(KUR)
+</script>
+</body>
+</html>

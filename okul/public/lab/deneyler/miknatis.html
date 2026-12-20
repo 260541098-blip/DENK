@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mıknatıs Laboratuvarı · Sanal Laboratuvar · Denk</title>
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tema.css">
+<script src="/js/a11y-boot.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="application/json" id="lab-meta">{"baslik": "Mıknatıs Laboratuvarı", "siniflar": "3-4. sınıf", "ders": "Fen Bilimleri", "temalar": ["4. sınıf Ünite 3: Kuvvetin Etkileri", "3. sınıf 4. Tema: MADDEYİ TANIYALIM, KARIŞTIRIP AYIRALIM"], "kazanimlar": [{"kod": "F.4.3.2.1", "metin": "Mıknatısı tanır ve kutupları olduğunu keşfeder."}, {"kod": "F.4.3.2.2", "metin": "Mıknatısın etki ettiği maddeleri deney yaparak keşfeder."}, {"kod": "FB.3.4.2", "metin": "Günlük yaşamda karşılaştığı karışımların ayrılmasında kullanılabilecek uygun yöntemleri kullanarak deney yapabilme"}], "gorevler": [{"id": "tahmin", "metin": "Her cisim için “çeker / çekmez” tahminini yap", "ipucu": "Paneldeki tahmin tablosunda her satırda bir düğmeye bas."}, {"id": "dene", "metin": "Mıknatısı 12 cismin hepsine yaklaştır", "ipucu": "Mıknatısı yavaşça her cismin üzerinden geçir."}, {"id": "topla", "metin": "Mıknatısın çektiği 6 cismi kaba topla", "ipucu": "Mıknatıs cisimleri tutunca 'kaba bırak' düğmesine bas."}, {"id": "karisim", "metin": "Kum ve demir tozu karışımını mıknatısla ayır", "ipucu": "Mıknatısı kum tepsisinin her yerinde gezdir, sonra tutulanları tabağa bırak."}, {"id": "kutup", "metin": "Kutupların birbirini hem itmesini hem çekmesini gözle", "ipucu": "Elindeki mıknatısı arabaya yaklaştır; sonra çevirip yeniden yaklaştır."}, {"id": "soru", "metin": "Mıknatısın hangi maddeleri çektiğini seç", "ipucu": "Alüminyum folyo ve bakır tel çekildi mi?"}], "amac": "Mıknatısın hangi maddeleri çektiğini deneyerek bulmak, mıknatısla bir karışımı ayırmak ve mıknatısın kutuplarını keşfetmek.", "nasil": ["Kırmızı mıknatısı tutup masada gezdir; cisimlerin yanına götür.", "Önce paneldeki tahmin tablosunu doldur, sonra dene.", "Cisimleri de tutup mıknatısa yaklaştırabilirsin. Topladıklarını bırakmak için kaba dokun veya mıknatısı kabın üzerine sürükle.", "Çubuk mıknatısı arabaya yaklaştır. Dokunarak kutuplarını çevir ve tekrar dene."], "yardim": "Mıknatısı cisimlere yaklaştır. Topladıklarını kaba sürükle.", "ogretmen_onerisi": ["Gerçek bir mıknatısla sınıftaki eşyaları deneyerek başlayın; sanal model, sınıfta bulunmayan maddeleri ve karışımı ayırmayı göstermek için kullanılabilir.", "3. sınıfta karışım ayırma görevini, 4. sınıfta çekme ve kutup görevlerini öne çıkarın.", "Tahmin tablosunu sınıf tartışmasında kullanın: en çok yanlış tahmin edilen cisim hangisi?"], "kavram_yanilgilari": ["Mıknatısın bütün metalleri çektiği düşüncesi (alüminyum ve bakırı çekmez).", "Büyük mıknatısın her zaman daha güçlü olduğu düşüncesi.", "Mıknatısın yalnızca bir ucunun çektiği düşüncesi."], "sinirliliklar": ["Mıknatıs kuvveti mesafeyle basitçe modellenmiştir; manyetik alan çizgileri gösterilmez.", "Çelik ve demir aynı tepkiyi verir; nikel ve kobalt modelde yer almaz.", "Kutup etkileşimi tek boyutta (ray üzerinde) gösterilir."], "konusma_hizi": 0.92}</script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="ust">
+ <nav class="ust-nav" aria-label="Sayfa gezintisi">
+  <a class="geri" href="/lab/#rehber/miknatis">Rehberli deney</a>
+  <a class="geri ana-don" href="/ogrenci.html#deney">← Deneylere dön</a>
+  <a class="geri" href="/lab/">Laboratuvar</a>
+ </nav>
+ <h1 id="baslik"></h1>
+ <div class="rozetler" id="rozetler"></div>
+ <span class="bosluk"></span>
+ <div class="ust-araclar">
+  <button type="button" class="anahtar" id="help-open">Nasıl kullanılır?</button>
+  <button type="button" class="anahtar" id="sesBtn" aria-pressed="true">🔊 Sesli yönerge</button>
+  <button type="button" class="anahtar" id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+  <button type="button" class="anahtar" id="sifirlaBtn">↺ Sıfırla</button>
+ </div>
+</header>
+<div id="ekranOkuyucu" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<main class="deney-main" id="ana">
+ <section class="sahne-kutu" aria-label="3B deney alanı">
+  <div id="sahne" role="application" aria-label="Deney düzeneği" aria-roledescription="3B deney sahnesi" aria-describedby="yardimSerit"></div>
+  <div class="yukleniyor" id="yukleniyor">3B laboratuvar yükleniyor…</div>
+  <div class="sahne-ust" id="gorunumler" role="group" aria-label="Kamera görünümleri"></div>
+  <div class="bildirimler" id="bildirimler" aria-live="polite" aria-atomic="false"></div>
+  <div class="inset" id="inset" hidden><span id="insetBaslik"></span><div class="gizli-kapak">?</div></div>
+  <div class="yardim-serit" id="yardimSerit">Mıknatısı cisimlere yaklaştır. Topladıklarını kaba sürükle.</div>
+  <div class="katman" id="baslangic">
+   <div class="kart-dialog" role="region" aria-labelledby="bslBaslik">
+    <h2 id="bslBaslik"></h2>
+    <p id="bslAmac"></p>
+    <details id="bslYardim"><summary>Nasıl kullanılır?</summary><ul id="bslNasil"></ul></details>
+    <a class="btn" href="/lab/#rehber/miknatis">Rehberli deney</a>
+    <button type="button" class="btn ana" id="baslaBtn">Deneye başla ▶</button>
+   </div>
+  </div>
+  <div class="katman" id="bitis" hidden>
+   <div class="kart-dialog" role="dialog" aria-modal="true" aria-labelledby="btsBaslik">
+    <h2 id="btsBaslik">🎉 Tebrikler, tüm görevleri tamamladın!</h2>
+    <p id="btsOzet"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+     <button type="button" class="btn ana" id="raporBtn2">🖨 Deney raporunu yazdır</button>
+     <a class="btn sari" href="../index.html">Başka deney seç</a>
+     <button type="button" class="btn" id="kalBtn">Deneyde kal</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <aside class="deney-panel" aria-label="Deney görevleri ve kontroller">
+  <section class="blok" aria-labelledby="gorevBaslik">
+   <h2 id="gorevBaslik">🎯 Görevler <span id="gorevSayac" style="margin-left:auto;font-size:.86rem;color:var(--muted)"></span></h2>
+   <div class="ilerleme" aria-hidden="true"><div id="gorevCubuk"></div></div>
+   <ol class="gorevler" id="gorevler"></ol>
+  </section>
+  <section class="blok" aria-labelledby="kontrolBaslik">
+   <h2 id="kontrolBaslik">🎛 Deney düzeneği</h2>
+   <div id="kontroller"></div>
+  </section>
+  <section class="blok" aria-labelledby="olcumBaslik" id="olcumBlok" hidden>
+   <h2 id="olcumBaslik">📏 Ölçümler <button type="button" class="btn kucuk" id="olcumOkuBtn" style="margin-left:auto" aria-label="Ölçümleri sesli dinle">🔊 Dinle</button></h2>
+   <dl class="olcumler" id="olcumler" aria-live="polite" aria-atomic="false"></dl>
+  </section>
+  <section class="blok" aria-labelledby="defterBaslik">
+   <h2 id="defterBaslik">📓 Gözlem defteri <button type="button" class="btn kucuk" id="raporBtn" style="margin-left:auto">🖨 Rapor</button></h2>
+   <ol class="defter" id="defter" aria-live="off"></ol>
+  </section>
+  <section class="blok">
+   <details class="ogretmen">
+    <summary>👩‍🏫 Öğretmen için</summary>
+    <p><b>Kazanımlar</b></p>
+    <ul class="kazanimlar" id="kazanimlar"></ul>
+    <div id="ogretmenNot"></div>
+   </details>
+  </section>
+ </aside>
+ <section class="rapor" id="rapor"></section>
+</main>
+<footer class="lab-alt">Denk · Sanal Laboratuvar · Tamamen çevrimdışı çalışır (yerel three.js + WebGL) · Modeller eğitim amaçlı sadeleştirilmiştir.</footer>
+<script>
+setTimeout(() => {
+  const y = document.getElementById('yukleniyor');
+  if (y && !window.LAB_HAZIR) {
+    y.textContent = '3B sahne açılamadı. Sesli metin için rehberli deneyi aç.';
+  }
+}, 12000);
+</script>
+<script type="module">
+import {start} from '../workbench.js'
+function KUR(W) {
+  const T = W.THREE;
+  W.laboratuvarKur({ zemin: 'ahsap', ahsapRenk: '#a67745' });
+  const plastik = W.mat('#e5e7eb', { roughness: .55 });
+  function tepsi(x, z, w, d, renk = '#e5e7eb') { const g = new T.Group(); const m = W.mat(renk, { roughness: .55 }); [[0, .03, 0, w, .06, d], [-w / 2, .12, 0, .06, .24, d], [w / 2, .12, 0, .06, .24, d], [0, .12, -d / 2, w, .24, .06], [0, .12, d / 2, w, .24, .06]].forEach(([a, b, c, e, f, h]) => { const k = new T.Mesh(new T.BoxGeometry(e, f, h), m); k.position.set(a, b, c); g.add(k); }); g.position.set(x, 0, z); W.golge(g, true, true); W.ekle(g); return g; }
+  function kase(x, z, r = .9) { const p = [[0.001, 0], [r * .55, 0], [r, .35], [r * 1.05, .42], [r * .99, .43], [r * .53, .05], [0.001, .05]].map(a => new T.Vector2(...a)); const m = new T.Mesh(new T.LatheGeometry(p, 48), new T.MeshPhysicalMaterial({ color: '#cfe3f4', roughness: .1, transmission: .5, thickness: .05, clearcoat: 1 })); m.position.set(x, 0, z); W.golge(m, true, true); W.ekle(m); return m; }
+  // A: cisimler
+  tepsi(-4.5, -.3, 4.4, 2.8); const kap = kase(-4.5, 2.4); W.etiket('Kaba bırak', [-4.5, .7, 2.4], { sinif: 'kucuk',tut:kap });
+  const celik = W.mat('#c5cad1', { metalness: 1, roughness: .25 }), demir = W.mat('#5b5f66', { metalness: .9, roughness: .45 });
+  const atas = () => { const pts = [[-.15, 0], [.15, 0], [.18, .06], [.15, .12], [-.12, .12], [-.15, .08], [-.12, .04], [.1, .04]].map(([x, z]) => new T.Vector3(x, .02, z - .06)); return new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 48, .012, 8), celik); };
+  const civi = () => { const g = new T.Group(); const s = new T.Mesh(new T.CylinderGeometry(.025, .025, .5, 12), demir); s.rotation.z = Math.PI / 2; g.add(s); const u = new T.Mesh(new T.ConeGeometry(.025, .08, 12), demir); u.rotation.z = -Math.PI / 2; u.position.x = .29; g.add(u); const b = new T.Mesh(new T.CylinderGeometry(.06, .06, .02, 16), demir); b.rotation.z = Math.PI / 2; b.position.x = -.26; g.add(b); g.position.y = .03; return g; };
+  const vida = () => { const g = new T.Group(); const s = new T.Mesh(new T.CylinderGeometry(.035, .035, .35, 12), celik); s.rotation.z = Math.PI / 2; g.add(s); for (let i = 0; i < 9; i++) { const r = new T.Mesh(new T.TorusGeometry(.037, .008, 4, 16), celik); r.rotation.y = Math.PI / 2; r.position.x = -.13 + i * .033; g.add(r); } const b = new T.Mesh(new T.CylinderGeometry(.07, .07, .04, 6), celik); b.rotation.z = Math.PI / 2; b.position.x = -.19; g.add(b); g.position.y = .04; return g; };
+  const bilye = (m) => { const s = new T.Mesh(new T.SphereGeometry(.09, 24, 16), m); s.position.y = .09; return s; };
+  const folyo = () => { const geo = new T.IcosahedronGeometry(.13, 3); const p = geo.attributes.position, v = new T.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); v.multiplyScalar(1 + (W.rnd() - .5) * .35); p.setXYZ(i, v.x, v.y, v.z); } geo.computeVertexNormals(); const m = new T.Mesh(geo, W.mat('#d9dde2', { metalness: 1, roughness: .35, flatShading: true })); m.position.y = .12; return m; };
+  const bakirTel = () => { const pts = []; for (let i = 0; i <= 60; i++) { const a = i / 60 * Math.PI * 8; pts.push(new T.Vector3(-.15 + i / 60 * .3, .07 + Math.sin(a) * .05, Math.cos(a) * .05)); } return new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 120, .01, 6), W.mat('#c8794a', { metalness: 1, roughness: .3 })); };
+  const dugme = () => { const m = new T.Mesh(new T.CylinderGeometry(.12, .12, .04, 24), W.mat('#2563eb', { roughness: .35 })); m.position.y = .02; return m; };
+  const kup = () => { const m = new T.Mesh(new W.RoundedBoxGeometry(.22, .22, .22, 2, .02), W.mat('#fff', { map: W.ahsap('#b5834e', [1, 1]) })); m.position.y = .11; return m; };
+  const silgi = () => { const m = new T.Mesh(new W.RoundedBoxGeometry(.32, .12, .18, 2, .04), W.mat('#f9a8d4', { roughness: .8 })); m.position.y = .06; return m; };
+  const CISIM = [['Ataş', atas, true], ['Demir çivi', civi, true], ['Çelik vida', vida, true], ['Çelik bilye', () => bilye(celik), true], ['Ataş', atas, true], ['Demir çivi', civi, true],
+    ['Alüminyum folyo', folyo, false], ['Bakır tel', bakirTel, false], ['Plastik düğme', dugme, false], ['Tahta küp', kup, false], ['Cam bilye', () => bilye(new T.MeshPhysicalMaterial({ color: '#7dd3fc', transmission: .9, roughness: .05, thickness: .2 })), false], ['Silgi', silgi, false]];
+  const sira = [6, 0, 9, 1, 7, 2, 10, 3, 8, 4, 11, 5];
+  const cisimler = sira.map((k, i) => { const [ad, f, man] = CISIM[k]; const g = new T.Group(); g.add(f()); W.golge(g, true, true); const x = -6.1 + (i % 4) * 1.07, z = -1.15 + Math.floor(i / 4) * .85; g.position.set(x, .06, z); g.rotation.y = (W.rnd() - .5) * 1.2; W.ekle(g); const et = W.etiket(ad, [0, .32, 0], { ebeveyn: g, sinif: 'kucuk',tut:g }); return { g, ad: ad + (CISIM.filter(c => c[0] === ad).length > 1 ? ' ' + (cisimlerAdSay(ad)) : ''), temel: ad, man, durum: 'masa', yaklasti: false, et, ev: g.position.clone() }; });
+  function cisimlerAdSay(ad) { cisimlerAdSay.s = cisimlerAdSay.s || {}; cisimlerAdSay.s[ad] = (cisimlerAdSay.s[ad] || 0) + 1; return cisimlerAdSay.s[ad]; }
+  cisimler.forEach(c => c.et.yaz(c.ad));
+  // B: kum + demir tozu
+  tepsi(.6, -.3, 3, 2.4, '#d6d3d1'); const tabak=kase(.6, 2.4, .8); W.etiket('Kum + demir tozu karışımı', [.6, .45, -1.75], { sinif: 'kucuk' }); W.etiket('Tozu bırak', [.6, .65, 2.4], { sinif: 'kucuk',tut:tabak });
+  const NK = 1300, kum = new T.InstancedMesh(new T.IcosahedronGeometry(.032, 0), W.mat('#d8bd8a', { roughness: 1 }), NK); const m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), sc = new T.Vector3(1, 1, 1), v = new T.Vector3(), renk = new T.Color();
+  for (let i = 0; i < NK; i++) { m4.makeTranslation(.6 + (W.rnd() - .5) * 2.8, .08 + W.rnd() * .05, -.3 + (W.rnd() - .5) * 2.2); kum.setMatrixAt(i, m4); renk.setHSL(.1, .45, .5 + W.rnd() * .2); kum.setColorAt(i, renk); } kum.receiveShadow = true; W.ekle(kum);
+  const ND = 260, toz = new T.InstancedMesh(new T.BoxGeometry(.018, .018, .09), W.mat('#2f3136', { metalness: .8, roughness: .5 }), ND); toz.castShadow = true; W.ekle(toz);
+  const tozlar = []; for (let i = 0; i < ND; i++) tozlar.push({ p: new T.Vector3(.6 + (W.rnd() - .5) * 2.7, .11, -.3 + (W.rnd() - .5) * 2.1), r: W.rnd() * 6, durum: 'kum', yerel: null, kap: null });
+  // mıknatıs (at nalı)
+  const mk = new T.Group(); const kirmizi = new T.MeshPhysicalMaterial({ color: '#c0261f', roughness: .3, clearcoat: .8 });
+  mk.add(new T.Mesh(new T.TorusGeometry(.42, .13, 24, 48, Math.PI), kirmizi)); [-.42, .42].forEach(x => { const b = new T.Mesh(new T.CylinderGeometry(.13, .13, .5, 24), kirmizi); b.position.set(x, -.25, 0); mk.add(b); const c = new T.Mesh(new T.CylinderGeometry(.135, .135, .2, 24), celik); c.position.set(x, -.6, 0); mk.add(c); });
+  const kol = new T.Mesh(new T.CylinderGeometry(.06, .06, .6, 12), W.mat('#111827')); kol.position.y = .7; mk.add(kol);
+  W.golge(mk, true, false); mk.position.set(-2.2, 1.05, 1.6); W.ekle(mk); W.etiket('Sürükle', [0, 1.15, 0], { ebeveyn: mk, sinif: 'mavi',tut:mk });
+  const KUTUP = [new T.Vector3(-.42, -.72, 0), new T.Vector3(.42, -.72, 0)];
+  const tutulan = [];
+  const kutupDunya = i => mk.localToWorld(KUTUP[i].clone());
+  // Also grab the horseshoe by the opening between the poles.
+  const grip=new T.Mesh(new T.BoxGeometry(.94,.82,.24),new T.MeshBasicMaterial({visible:false}))
+  mk.add(grip)
+  W.surukle(mk, { yukseklik: 1.05, sinirla: p => { p.x = Math.max(-6.8, Math.min(2.6, p.x)); p.z = Math.max(-2, Math.min(3.2, p.z)); },
+    birak(_,q){
+      if(Math.hypot(q.x+4.5,q.z-2.4)<1.2&&tutulan.length)birak('cisim')
+      if(Math.hypot(q.x-.6,q.z-2.4)<1.2&&tozlar.some(t=>t.durum==='mk'))birak('toz')
+    }
+  });
+  cisimler.forEach(c=>{
+    const hit=new T.Mesh(new T.BoxGeometry(.58,.3,.46),new T.MeshBasicMaterial({visible:false}))
+    c.g.add(hit)
+    W.surukle(c.g,{
+      yukseklik:.24,
+      basla(){c.durum='elde'},
+      sinirla(q){q.x=T.MathUtils.clamp(q.x,-6.5,2.6);q.z=T.MathUtils.clamp(q.z,-2,3.2)},
+      birak(){
+        const p=c.g.position
+        p.y=.06
+        const d=Math.min(...KUTUP.map((_,i)=>{const k=kutupDunya(i);return Math.hypot(k.x-p.x,k.z-p.z)}))
+        if(d>=.75&&(p.x>-2.5||p.z>1||p.z< -1.68))p.copy(c.ev)
+        c.durum='masa'
+      }
+    })
+  })
+  W.tikla(kap,()=>birak('cisim'))
+  W.tikla(tabak,()=>birak('toz'))
+  const oT = W.olcum('Mıknatısın tuttuğu cisim'), oK = W.olcum('Kaptaki cisim'), oD = W.olcum('Ayrılan demir tozu');
+  let tahmin = {};
+  W.herKare((h, dt) => {
+    mk.updateMatrixWorld(); const k0 = kutupDunya(0), k1 = kutupDunya(1);
+    cisimler.forEach(c => {
+      if (c.durum !== 'masa') return; const p = c.g.position; const d = Math.min(Math.hypot(p.x - k0.x, p.z - k0.z), Math.hypot(p.x - k1.x, p.z - k1.z));
+      if (d < .75 && !c.yaklasti) { c.yaklasti = true; W.not(`${c.ad}: ${c.man ? 'mıknatıs çekti' : 'mıknatıs çekmedi'}${tahmin[c.ad] ? ` (tahminin: ${tahmin[c.ad] === 'evet' ? 'çeker' : 'çekmez'} ${(tahmin[c.ad] === 'evet') === c.man ? '✔' : '✘'})` : ''}.`); if (!c.man) { c.et.sinif('kucuk kirmizi'); c.et.yaz(c.ad + ' — çekilmedi'); } if (cisimler.every(x => x.yaklasti)) W.gorevTamam('dene', 'Demir ve çelik cisimler çekildi; alüminyum, bakır, plastik, tahta, cam ve silgi çekilmedi'); }
+      if (c.man && d < .75) { c.durum = 'mk'; const hangi = Math.hypot(p.x - k0.x, p.z - k0.z) < Math.hypot(p.x - k1.x, p.z - k1.z) ? 0 : 1; W.suruklemeBirak(c.g);c.et.visible=false;mk.attach(c.g); const n = tutulan.filter(t => t.k === hangi).length; const hedef = KUTUP[hangi].clone().add(new T.Vector3((n % 2 ? .1 : -.1), -.12 - Math.floor(n / 2) * .1, (n % 3 - 1) * .08)); tutulan.push({ c, k: hangi }); W.tw(c.g.position, { x: hedef.x, y: hedef.y, z: hedef.z }, .25, 0, 'out'); c.et.sinif('kucuk yesil'); }
+    });
+    for (let i = 0; i < ND; i++) { const t = tozlar[i]; if (t.durum === 'kum') { const d0 = Math.hypot(t.p.x - k0.x, t.p.z - k0.z), d1 = Math.hypot(t.p.x - k1.x, t.p.z - k1.z); if (Math.min(d0, d1) < .55 && mk.position.y < 1.4) { t.durum = 'mk'; const kk = d0 < d1 ? 0 : 1; t.yerel = KUTUP[kk].clone().add(new T.Vector3((W.rnd() - .5) * .3, -.1 - W.rnd() * .12, (W.rnd() - .5) * .3)); t.u = 0; } } }
+    let say = 0, kapta = 0;
+    for (let i = 0; i < ND; i++) { const t = tozlar[i]; let pos = t.p; if (t.durum === 'mk') { const hedef = mk.localToWorld(t.yerel.clone()); t.u = Math.min(1, (t.u || 0) + (h > 0 ? h * 3 : 1)); pos = t.p.clone().lerp(hedef, t.u); if (t.u >= 1) t.p.copy(hedef); say++; } if (t.durum === 'kap') kapta++; e.set(t.durum === 'mk' ? 1.2 : 0, t.r, 0); q.setFromEuler(e); m4.compose(pos, q, sc); toz.setMatrixAt(i, m4); }
+    toz.instanceMatrix.needsUpdate = true;
+    oT(tutulan.length + ' cisim' + (say ? ` + demir tozu` : '')); oK(cisimler.filter(c => c.durum === 'kap').length + ' / 6'); oD('%' + Math.round(kapta / ND * 100));
+  });
+  // C: kutuplar
+  const ray = W.mat('#9ca3af', { metalness: 1, roughness: .3 }); [-.18, .18].forEach(z => { const r = new T.Mesh(new T.BoxGeometry(4.6, .05, .05), ray); r.position.set(5.6, .05, z); r.receiveShadow = true; W.ekle(r); });
+  const cubukMik = (solN) => { const g = new T.Group(); const yap = (renk, harf, x) => { const m = new T.Mesh(new T.BoxGeometry(.6, .26, .3), [W.mat(renk), W.mat(renk), new T.MeshStandardMaterial({ map: W.yazi(harf, { arka: renk, renk: '#fff', boyut: 150 }) }), W.mat(renk), new T.MeshStandardMaterial({ map: W.yazi(harf, { arka: renk, renk: '#fff', boyut: 150 }) }), W.mat(renk)]); m.position.x = x; g.add(m); }; yap(solN ? '#dc2626' : '#2563eb', solN ? 'N' : 'S', -.3); yap(solN ? '#2563eb' : '#dc2626', solN ? 'S' : 'N', .3); return W.golge(g); };
+  const araba = new T.Group(); const govde = new T.Mesh(new W.RoundedBoxGeometry(1.3, .14, .55, 2, .03), W.mat('#374151', { roughness: .5 })); govde.position.y = .17; araba.add(govde); [[-.45, -.22], [.45, -.22], [-.45, .22], [.45, .22]].forEach(([x, z]) => { const t = new T.Mesh(new T.CylinderGeometry(.08, .08, .05, 20), W.mat('#111')); t.rotation.x = Math.PI / 2; t.position.set(x, .09, z); araba.add(t); });
+  const arabaMik = cubukMik(true); arabaMik.position.y = .37; araba.add(arabaMik); W.golge(araba); araba.position.set(6.4, 0, 0); W.ekle(araba); W.etiket('Tekerlekli arabadaki mıknatıs', [0, .85, 0], { ebeveyn: araba, sinif: 'kucuk' });
+  const elMik = cubukMik(true); elMik.position.set(3.6, .37, 0); W.ekle(elMik); W.etiket('Dokun ve çevir', [0, .45, 0], { ebeveyn: elMik, sinif: 'kucuk mavi',tut:elMik });
+  let ters = false, hiz = 0, itmeGor = false, cekmeGor = false, yapisik = false;
+  const sagUcKutup = () => ters ? 'S→N' : 'N→S'; // gösterim için
+  let basX=0
+  const oP=W.olcum('Karşılıklı kutuplar')
+  oP('S ve N · Çekme')
+  W.surukle(elMik, { yukseklik: .37,
+    basla(){basX=elMik.position.x},
+    birak(){if(Math.abs(basX-elMik.position.x)<.055)cevir()}, sinirla: p => { p.z = 0; p.x = Math.max(3.5, Math.min(araba.position.x - 1.25, p.x)); } });
+  W.herKare((h, dt) => {
+    const step = h > 0 ? h : dt; const bosluk = (araba.position.x - .6) - (elMik.position.x + .6); const ayni = ters; // ters=false: el sağ uç S, araba sol uç N → zıt → çekme
+    if (yapisik && !ayni) { araba.position.x = elMik.position.x + 1.2; hiz = 0; return; } yapisik = false;
+    const F = .9 / Math.pow(Math.max(bosluk, 0) + .25, 2); const a = ayni ? F : -F; if (bosluk < 1.6) { hiz += a * step; } hiz *= Math.pow(.15, step);
+    araba.position.x += hiz * step; if (araba.position.x > 7.6) { araba.position.x = 7.6; hiz = 0; }
+    const yeni = (araba.position.x - .6) - (elMik.position.x + .6);
+    if (yeni <= 0) { araba.position.x = elMik.position.x + 1.2; hiz = 0; if (!ayni) { yapisik = true; if (!cekmeGor) { cekmeGor = true; W.not('Zıt kutuplar (S ile N) yaklaşınca mıknatıslar birbirini çekti ve yapıştı.'); kutupKontrol(); } } }
+    if (ayni && hiz > .4 && !itmeGor) { itmeGor = true; W.not('Aynı kutuplar (N ile N) yaklaşınca araba itildi: aynı kutuplar birbirini iter.'); kutupKontrol(); }
+  });
+  function kutupKontrol() { if (itmeGor && cekmeGor) W.gorevTamam('kutup', 'Zıt kutuplar çeker, aynı kutuplar iter'); }
+  // panel
+  const b1 = W.bolum('Tahmin tablosu (önce tahmin et)');
+  const tKutu = document.createElement('div'); tKutu.style.cssText = 'width:100%;font-size:.85rem'; b1.appendChild(tKutu);
+  function tCiz() { tKutu.innerHTML = ''; cisimler.forEach(c => { const s = document.createElement('div'); s.style.cssText = 'display:flex;gap:4px;align-items:center;margin:2px 0'; const a = document.createElement('span'); a.style.cssText = 'flex:1'; a.textContent = c.ad + (c.yaklasti ? (c.man ? ' → çekildi' : ' → çekilmedi') : ''); s.appendChild(a); ['evet', 'hayir'].forEach(x => { const b = W.dugme(s, x === 'evet' ? 'Çeker' : 'Çekmez', () => { tahmin[c.ad] = x; tCiz(); if (cisimler.every(y => tahmin[y.ad])) W.gorevTamam('tahmin', 'Tüm cisimler için tahmin yapıldı'); }, { sinif: 'kucuk' }); b.setAttribute('aria-pressed', tahmin[c.ad] === x); b.disabled = c.yaklasti && !!tahmin[c.ad]; }); tKutu.appendChild(s); }); }
+  tCiz(); W.herKare(() => { const k = cisimler.filter(c => c.yaklasti).length; if (k !== tCiz.son) { tCiz.son = k; tCiz(); } });
+  const b2 = W.bolum('Mıknatıs');
+  function birak(tur){
+    let n = 0; if(tur!=='toz')tutulan.splice(0).forEach(({ c }, i) => { W.stopTween(c.g.position);W.grup.attach(c.g); const hedef = new T.Vector3(-4.5 + (W.rnd() - .5) * .9, .12 + i * .02, 2.4 + (W.rnd() - .5) * .6); c.durum = 'kap'; W.tw(c.g.position, { x: hedef.x, y: hedef.y, z: hedef.z }, .5, i * .05, 'out'); n++; });
+    let d = 0; if(tur!=='cisim')tozlar.forEach(t => { if (t.durum === 'mk') { t.durum = 'kap'; t.p.set(.6 + (W.rnd() - .5) * .9, .1 + W.rnd() * .06, 2.4 + (W.rnd() - .5) * .9); d++; } });
+    if (n) W.not(`${n} cisim mıknatıstan alınıp kaba kondu.`); if (d) W.not(`${d} demir tozu tanesi kumdan ayrılıp tabağa kondu.`);
+    if (cisimler.filter(c => c.man).every(c => c.durum === 'kap')) W.gorevTamam('topla', 'Mıknatısın çektiği 6 cisim kapta');
+    if (tozlar.filter(t => t.durum === 'kap').length / ND >= .85) W.gorevTamam('karisim', 'Demir tozu mıknatısla kumdan ayrıldı');
+    if (!n && !d) W.bildir(tur==='toz'?'Önce mıknatısı kumda gezdir.':tur==='cisim'?'Önce mıknatısı cisimlere yaklaştır.':'Mıknatıs şu an bir şey tutmuyor.', 'uyari');
+  }
+  W.dugme(b2, '🧲 Tutulanları kaba / tabağa bırak',()=>birak(),{sinif:'ana'});
+  const adim = (dx, dz) => () => { mk.position.x = Math.max(-6.8, Math.min(2.6, mk.position.x + dx)); mk.position.z = Math.max(-2, Math.min(3.2, mk.position.z + dz)); };
+  W.dugme(b2, '←', adim(-.4, 0), { sinif: 'kucuk', aria: 'Mıknatısı sola taşı' }); W.dugme(b2, '→', adim(.4, 0), { sinif: 'kucuk', aria: 'Mıknatısı sağa taşı' }); W.dugme(b2, '↑', adim(0, -.4), { sinif: 'kucuk', aria: 'Mıknatısı geriye taşı' }); W.dugme(b2, '↓', adim(0, .4), { sinif: 'kucuk', aria: 'Mıknatısı öne taşı' });
+  const b3 = W.bolum('Kutuplar');
+  const cevir=()=>cevirBtn.click();const cevirBtn=W.dugme(b3, '🔄 Elindeki mıknatısı çevir', () => { ters = !ters; oP(ters?'N ve N · İtme':'S ve N · Çekme'); yapisik = false; W.tw(elMik.rotation, { y: ters ? Math.PI : 0 }, .4); W.not('Elindeki mıknatıs çevrildi: arabaya bakan ucu artık ' + (ters ? 'N' : 'S') + ' kutbu.'); });
+  W.dugme(b3, '⟵ Uzaklaştır', () => { yapisik = false; elMik.position.x = Math.max(3.5, elMik.position.x - .3); }, { sinif: 'kucuk' }); W.dugme(b3, 'Yaklaştır ⟶', () => { elMik.position.x = Math.min(araba.position.x - 1.2, elMik.position.x + .3); }, { sinif: 'kucuk' });
+  W.dugme(b3, 'Arabayı geri koy', () => { yapisik = false; araba.position.x = 6.4; hiz = 0; elMik.position.x = 3.6; }, { sinif: 'kucuk' });
+  const b4 = W.bolum('Düşün');
+  W.soru(b4, 'Mıknatıs hangi maddeleri çeker?', ['Demir, nikel ve kobalt gibi bazı metalleri', 'Bütün metalleri', 'Her türlü maddeyi'], 0, ok => { if (ok) { W.not('Mıknatıs her metali çekmez: alüminyum ve bakır çekilmedi; demir ve çelik çekildi.'); W.gorevTamam('soru'); } });
+  W.gorunum('Cisimler', [-4.3, 5.5, 6.5], [-4.3, 0, .3]); W.gorunum('Karışım', [.6, 5, 6], [.6, 0, .4]); W.gorunum('Kutuplar', [5.7, 3.8, 6.2], [5.7, .3, 0]); W.gorunum('Genel', [0, 9, 10], [0, 0, .5]);
+  W.camera.position.set(-2.5, 7, 9); W.controls.target.set(-2.5, 0, .4);
+}
+
+start(KUR)
+</script>
+</body>
+</html>

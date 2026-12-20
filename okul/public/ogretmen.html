@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğretmen paneli · Denk</title>
+<link rel="preload" href="fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/a11y-4.css">
+<link rel="stylesheet" href="css/teacher-4.css">
+<link rel="stylesheet" href="css/denk.css">
+<link rel="stylesheet" href="css/yuz.css">
+<link rel="stylesheet" href="css/dil.css">
+<script src="js/a11y-boot.js"></script>
+<script type="module" src="js/ogretmen.js"></script>
+<script type="module" src="js/erisim.js"></script>
+<link rel="stylesheet" href="css/flow.css">
+<link rel="stylesheet" href="/css/guardian.css">
+<script type="module" src="/js/guardian.js"></script>
+<link rel="stylesheet" href="/css/workspace.css">
+<script type="module" src="/js/esitlik.js"></script>
+<link rel="stylesheet" href="/css/theme.css">
+<script type="module" src="/js/theme.js"></script>
+<link rel="icon" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/bag.css">
+<link rel="stylesheet" href="/css/study-look.css">
+<link rel="stylesheet" href="/css/future.css">
+<link rel="stylesheet" href="/css/oer.css">
+<script type="module" src="/js/oer.js"></script>
+<link rel="stylesheet" href="/css/adult.css">
+<link rel="stylesheet" href="/css/locales.css">
+</head>
+<body class="school ogretmen">
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/ogretmen.html">Denk<span class="role-mark">Öğretmen</span></a>
+
+    <a class="btn btn-quiet" href="/?yeni=1" target="_blank" rel="noopener" aria-label="Başka rol aç (yeni sekme)" title="Yeni sekmede öğrenci veya veli aç"><span class="narrow-hide">Başka rol ↗</span><span class="wide-hide" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 10l6-6m-5 0h5v5"/></svg></span></a>
+    <button type="button" id="top-connect" aria-label="Tabletleri bağla" disabled class="btn btn-quiet"><span class="ic4" data-ic4="qr"></span><span class="narrow-hide">Tabletleri bağla</span></button>
+    <button type="button" id="cast-demo" class="btn btn-quiet" disabled title="Tabletlere yansıt (sunum demosu)" aria-label="Tabletlere yansıt, sunum demosu">
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8V5a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-6M2 12a8 8 0 0 1 8 8M2 16a4 4 0 0 1 4 4"/><circle cx="2" cy="20" r=".6"/></svg>
+      <span>Tabletlere yansıt</span>
+    </button>
+    <button type="button" id="a11y-open" aria-label="Okuma ayarları" class="btn btn-quiet" title="Okuma ayarları"><span data-icon="text"></span><span class="narrow-hide">Okuma ayarları</span></button>
+    <button type="button" id="logout" aria-label="Çıkış" title="Çıkış" class="btn btn-quiet"><span data-icon="logout"></span>Çıkış</button>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <div class="class-heading">
+      <h1 id="who">Öğretmen paneli</h1>
+      <div class="class-state">
+        <span class="sys-mini" id="sys-mini" role="status"></span>
+        <button type="button" class="btn btn-quiet" id="sys-switch" disabled>Sınıfı aç</button>
+      </div>
+    </div>
+    <div class="lesson-brief" id="lesson-brief" role="status" hidden></div>
+    <div class="actions no-print" aria-label="Sık kullanılan işlemler">
+      <a class="btn btn-primary" id="lesson-link" href="/ders/#studio">Ders hazırla</a>
+      <button type="button" class="btn btn-secondary" id="lesson-pause" hidden>Ara ver</button>
+      <a class="btn btn-secondary" id="lesson-help" href="/ders/#support" hidden>Yardım istekleri</a>
+      <a class="btn btn-secondary home-action" href="#icerik/yeni-odev">Ödev oluştur</a>
+      <details class="teacher-more home-action"><summary class="btn btn-secondary">Diğer işlemler ▾</summary><div>
+      <a class="btn btn-secondary home-action" href="#icerik/hazirla">Test hazırla</a>
+      <a class="btn btn-secondary home-action" href="/ders/#reports">Veliye not yaz</a>
+      <a class="btn btn-secondary home-action" id="last-lesson" href="/ders/#live" hidden>Son dersin sonuçları</a></div></details>
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="Panel bölümleri">
+    <a href="#sinif" data-tab="sinif"><span data-icon="users"></span>Sınıfım</a>
+    <a href="#mufredat" data-tab="mufredat"><span class="ic4" data-ic4="book"></span>Soru bankası</a>
+    <a href="#icerik" data-tab="icerik"><span data-icon="doc"></span>Ödev ve video</a>
+    <a href="#sonuc" data-tab="sonuc"><span data-icon="check"></span>Raporlar</a>
+    <a href="#mentor" data-tab="mentor"><span class="ic4" data-ic4="spark"></span><span>Yapay zekâ mentörü</span></a>
+    <a href="#destek" data-tab="destek" id="tab-destek"><span class="ic4" data-ic4="support"></span>Destek<span class="count-badge zero" id="sg-count-tab">0</span><span class="visually-hidden"> açık öneri</span></a>
+    <a href="#gelen" data-tab="gelen" id="tab-gelen"><span class="ic4" data-ic4="inbox"></span><span>Gelen<span class="tab-long"> kutusu</span></span><span class="count-badge zero" id="inbox-count-tab">0</span><span class="visually-hidden"> okunmamış mesaj</span></a>
+    <a href="#sistem" data-tab="sistem"><span data-icon="device"></span><span>Cihazlar ve sistem</span><span class="count-badge zero" id="req-count-tab">0</span><span class="visually-hidden"> bekleyen istek</span></a>
+    <button type="button" data-tools><span data-icon="book"></span>Ders araçları</button>
+  </nav>
+
+
+  <details id="lesson-flow" class="lesson-flow no-print">
+    <summary><span>Ders akışı</span><progress id="lesson-completion" aria-label="Tamamlanan ders adımları"></progress><span id="flow-summary" class="muted">Yükleniyor…</span></summary>
+    <div id="status-strip" class="status-strip no-print" aria-live="polite"></div>
+    <div id="flow-body"></div>
+  </details>
+
+  <section class="tab-sec" id="sec-sinif" aria-labelledby="sinif-h" hidden>
+    <div class="eq-row"><h2 id="sinif-h" class="sec-h" tabindex="-1">Sınıfım</h2><a class="btn btn-quiet mini-route" href="/minik/?rol=ogretmen" aria-label="Minik Denk, 4–6 yaş"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linejoin="round"><circle cx="6" cy="7" r="4"/><rect x="13" y="13" width="9" height="9" rx="1.4"/><path d="M2 21h9l-4.5-8zM17 2l5 5-5 5-5-5z"/></svg>Minik Denk</a><button class="btn btn-quiet" data-oer aria-haspopup="dialog"><span data-icon="book"></span>Açık Kütüphane</button><a class="btn btn-quiet" href="/kriz.html?rol=ogretmen"><span data-icon="book"></span>Kriz sınıfı</a><button type="button" class="btn btn-quiet" data-equal="teacher"><span class="ic4" data-ic4="spark"></span>Yapay zekâ ile eşit erişim</button></div>
+    <div id="sinif-box"><p class="loading">Yükleniyor…</p></div>
+  </section>
+
+  <section class="tab-sec" id="sec-mufredat" aria-labelledby="mufredat-h" hidden>
+    <h2 id="mufredat-h" class="sec-h" tabindex="-1">Müfredat ve soru bankası</h2>
+    <div id="mufredat-box"><p class="loading">Yükleniyor…</p></div>
+  </section>
+
+  <section class="tab-sec" id="sec-icerik" aria-labelledby="icerik-h" hidden>
+    <div class="eq-row"><h2 id="icerik-h" class="sec-h" tabindex="-1">İçerikler</h2><button class="btn btn-secondary" data-oer aria-haspopup="dialog"><span data-icon="book"></span>Açık Kütüphane</button></div>
+    <div id="icerik-box"><p class="loading">Yükleniyor…</p></div>
+  </section>
+
+  <section class="tab-sec" id="sec-mentor" aria-labelledby="mentor-h" hidden>
+    <h2 id="mentor-h" class="sec-h" tabindex="-1">Yapay zekâ mentör</h2>
+    <div id="mentor-box"><p class="loading">Yükleniyor…</p></div>
+  </section>
+  <section class="tab-sec" id="sec-sonuc" aria-labelledby="sonuc-h" hidden>
+    <h2 id="sonuc-h" class="sec-h" tabindex="-1">Sonuçlar</h2>
+    <div id="sonuc-box"><p class="loading">Yükleniyor…</p></div>
+  </section>
+
+  <section class="tab-sec" id="sec-destek" aria-labelledby="destek-h" hidden>
+    <h2 id="destek-h" class="sec-h" tabindex="-1">Destek önerileri</h2>
+    <div id="destek-box"><p class="loading">Yükleniyor…</p></div>
+  </section>
+
+  <section class="tab-sec" id="sec-gelen" aria-labelledby="gelen-h" hidden>
+    <h2 id="gelen-h" class="sec-h" tabindex="-1">Gelen kutusu</h2>
+    <div id="gelen-box"><p class="loading">Yükleniyor…</p></div>
+  </section>
+
+  <section class="tab-sec" id="sec-sistem" aria-labelledby="sistem-h" hidden>
+    <h2 id="sistem-h" class="sec-h visually-hidden" tabindex="-1">Sistem ve cihazlar</h2>
+    <div class="panel-grid">
+      <div>
+        <h3 id="sys-h">Cihaz bilgileri</h3>
+        <span id="top-ai" class="ai-status" title="Yerel yapay zekâ durumu"></span>
+        <p class="sys-state" id="sys-state">Durum yükleniyor…</p>
+      </div>
+
+      <section aria-labelledby="req-h">
+        <div class="block-head">
+          <h3 id="req-h">Bekleyen istekler <span class="count-badge zero" id="req-count">0</span></h3>
+          <p class="muted">Cihazı değişen öğrenci ve veliler burada onay bekler.</p>
+        </div>
+        <div id="req-box" aria-live="polite"><p class="loading">Yükleniyor…</p></div>
+      </section>
+
+      <section aria-labelledby="dev-h">
+        <div class="block-head">
+          <h3 id="dev-h">Cihazlar</h3>
+          <p class="muted">Her cihaz tek hesaba bağlanır. Paylaşımlı cihazı herkes kullanabilir.</p>
+        </div>
+        <div id="dev-box"><p class="loading">Yükleniyor…</p></div>
+      </section>
+
+      <section aria-labelledby="con-h">
+        <div class="block-head">
+          <h3 id="con-h">Tabletleri bağla</h3>
+          <p class="muted">Tabletler aynı Wi-Fi ağındaysa adresi yazarak ya da QR kodu okutarak girer.</p>
+        </div>
+        <div class="sec-actions"><button type="button" class="btn btn-secondary" data-school>Okul erişim noktası</button><button type="button" class="btn btn-secondary" id="connect-open"><span class="ic4" data-ic4="qr"></span>Adresi ve QR kodu göster</button></div>
+      </section>
+
+      <section aria-labelledby="reset-h">
+        <div class="block-head">
+          <h3 id="reset-h">Demo verisi</h3>
+          <p class="muted">Örnek sınıf, ödev ve sonuçlar ilk hâline döner. Ödev ve sınıf kayıtlarınız silinir. Açık canlı ders biter. Canlı ders geçmişi ve yayımlanan ders notları korunur.</p>
+        </div>
+        <div class="sec-actions"><button type="button" class="btn btn-text-danger" id="reset-open"><span class="ic4" data-ic4="reset"></span>Demo verisini sıfırla</button></div>
+      </section>
+    </div>
+  </section>
+</main>
+</body>
+</html>

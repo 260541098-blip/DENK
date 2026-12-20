@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ay Neden Şekil Değiştiriyor? Ay'ın Evreleri</title>
+<style>
+:root{--bg:#fbf7ef;--ink:#1d2a44;--muted:#5b6478;--accent:#2457c5;--ok:#1f7a3a;--bad:#b3261e;--card:#fff;--line:#d9d2c3}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:14px 20px 4px;max-width:1000px;margin:auto}
+h1{font-size:1.35rem;margin:0 0 2px}
+.meta{color:var(--muted);font-size:.9rem}
+main{max-width:1000px;margin:auto;padding:8px 20px 30px}
+.sahne-kutu{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+svg.sahne{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.sahne-kutu{display:flex;flex-direction:column}.ekran-yazisi{order:-1;position:relative;z-index:2;background:#2a2118;color:#fff;padding:8px 16px;font-weight:700;font-size:clamp(.95rem,2.2vw,1.25rem);text-align:center;min-height:2.3em}
+.altyazi{min-height:3.4em;margin-top:10px;background:#111;color:#fff;border-radius:10px;padding:10px 14px;font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.4;text-align:center}
+.altyazi[hidden]{display:none}
+.betimleme{margin-top:8px;padding:8px 12px;border-left:4px solid var(--accent);background:#eef3ff;font-size:.95rem}
+.betimleme[hidden]{display:none}
+.kontroller{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:#f0ece2}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ilerleme{flex:1 1 160px;height:10px;background:#e7e1d4;border-radius:99px;overflow:hidden;min-width:120px}
+.ilerleme>div{height:100%;width:0;background:var(--accent);transition:width .4s}
+.sayac{color:var(--muted);font-size:.9rem;min-width:7em}
+.uyari{font-size:.85rem;color:var(--muted);margin-top:10px}
+.baslat{position:absolute;inset:0;z-index:1;padding-top:3.2em;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(251,247,239,.94);gap:10px;text-align:center;padding:20px}
+.baslat button{font-size:1.3rem;padding:12px 26px;background:var(--ink);color:#fff}
+.quiz{margin-top:16px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 18px}
+.quiz h2{font-size:1.1rem;margin:0 0 8px}
+.quiz .soru{margin:12px 0 4px;font-weight:600}
+.quiz .secenek{display:block;width:100%;text-align:left;margin:6px 0}
+.quiz .secenek.dogru{border-color:var(--ok);background:#e6f4ea}
+.quiz .secenek.yanlis{border-color:var(--bad);background:#fbe9e7}
+.geri{margin-top:6px;font-size:.95rem}
+/* animasyonlar */
+.a{animation-duration:.9s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.fade{animation-name:fade}.pop{animation-name:pop;transform-box:fill-box;transform-origin:center}
+.up{animation-name:up}.drop{animation-name:drop}.left{animation-name:left}
+.uc{animation-name:uc}.solgun{animation-name:solgun}.sisir{animation-name:sisir;transform-box:fill-box;transform-origin:center bottom}
+.don{animation:don 16s linear infinite;transform-box:view-box}
+.terdon{animation:terdon 16s linear infinite;transform-box:fill-box;transform-origin:center}
+.yavasdon{animation:don 40s linear infinite;transform-box:view-box}
+.dol{animation:dol 3s linear both;transform-box:fill-box;transform-origin:left center}
+.yayil{animation-name:yayil;animation-duration:3s}
+.ak{animation-name:ak;animation-duration:2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-220px)}to{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+@keyframes uc{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-200px)}}
+@keyframes solgun{from{opacity:1}to{opacity:.18}}
+@keyframes sisir{from{transform:scale(.35)}to{transform:scale(1)}}
+@keyframes don{to{transform:rotate(-360deg)}}
+@keyframes terdon{to{transform:rotate(360deg)}}
+@keyframes dol{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes yayil{from{opacity:0;transform:translate(0,0)}to{opacity:1}}
+@keyframes ak{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+.hareket-az .a,.hareket-az .don,.hareket-az .terdon,.hareket-az .yavasdon,.hareket-az .dol{animation:none!important}
+.hareket-az .uc{opacity:0}.hareket-az .solgun{opacity:.18}
+@media (prefers-reduced-motion:reduce){.a,.don,.terdon,.yavasdon,.dol{animation:none!important}.uc{opacity:0}.solgun{opacity:.18}}
+.gorunmez{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<script src="/js/a11y-boot.js"></script>
+<link rel="stylesheet" href="/css/learning-look.css">
+<script type="module" src="/js/learning-look.js"></script>
+<script type="module" src="/js/i18n-start.js"></script><link rel="stylesheet" href="/css/locales.css">
+</head>
+<body>
+<header>
+<h1 id="baslik"></h1>
+<div class="meta" id="meta"></div>
+</header>
+<main>
+<div class="sahne-kutu" id="kutu">
+ <svg class="sahne" id="sahne" viewBox="0 0 800 450" role="img" aria-labelledby="sahne-betim"><title id="sahne-betim"></title></svg>
+ <div class="ekran-yazisi" id="ekranYazisi" aria-hidden="true"></div>
+ <div class="baslat" id="baslatKatman">
+  <p style="margin:0;font-size:1.1rem">Seslendirmeli animasyonlu konu anlatımı</p>
+  <button id="baslatBtn">▶ Başlat</button>
+ </div>
+</div>
+<div class="uyari" id="sesUyari" role="status"></div>
+<div class="altyazi" id="altyazi" aria-live="off"></div>
+<div class="betimleme" id="betimleme" hidden></div>
+<div class="kontroller" role="toolbar" aria-label="Oynatma kontrolleri">
+ <button id="geriBtn" aria-label="Önceki sahne">⏮ Önceki</button>
+ <button id="oynatBtn" aria-label="Oynat">▶ Oynat</button>
+ <button id="ileriBtn" aria-label="Sonraki sahne">Sonraki ⏭</button>
+ <div class="ilerleme" aria-hidden="true"><div id="cubuk"></div></div>
+ <span class="sayac" id="sayac" aria-live="polite"></span>
+</div>
+<div class="kontroller">
+ <button id="sesBtn" aria-pressed="true">🔊 Seslendirme</button>
+ <button id="altyaziBtn" aria-pressed="true">💬 Altyazı</button>
+ <button id="betimBtn" aria-pressed="false">👁 Sesli betimleme</button>
+ <button id="hareketBtn" aria-pressed="false">🐢 Hareketi azalt</button>
+</div>
+<section class="quiz" id="quiz" hidden aria-labelledby="quizBaslik">
+ <h2 id="quizBaslik">Kendini dene</h2>
+ <div id="quizIcerik"></div>
+</section>
+<p class="uyari">Kazanımlar: <span id="kazanimlar"></span><br>Bu anlatım yapay zekâ tarafından hazırlanmıştır; sınıfta kullanmadan önce öğretmen tarafından gözden geçirilmelidir. Klavye: Boşluk = oynat/duraklat, ← → = sahne değiştir.</p>
+</main>
+<script>
+const VERI = {"video_basligi": "Ay Neden Şekil Değiştiriyor? Ay'ın Evreleri", "ders": "Fen Bilimleri", "sinif": "5", "tema_veya_unite": "1. Tema: GÖKYÜZÜNDEKİ KOMŞULARIMIZ VE BİZ", "kazanimlar": [{"kod": "FB.5.1.2.", "metin": "Ay’ın özellikleri, dönme ve dolanma hareketleri ile ilgili bilimsel çıkarım yapabilme"}, {"kod": "FB.5.1.3.", "metin": "Ay’ın evrelerini temsil eden bilimsel model oluşturabilme"}], "kontrol_sorulari": [{"tip": "coktan_secmeli", "zorluk": "kolay", "soru": "Ay'ın kendi etrafında dönme süresi ile Dünya etrafında dolanma süresi için ne söylenebilir?", "secenekler": ["Ay kendi etrafında dönmez.", "Dolanma süresi bir gündür.", "Birbirine eşittir.", "Dönme süresi daha uzundur."], "dogru_secenek_indeksi": 2, "dogru_cevap": "Birbirine eşittir.", "aciklama": "Bu nedenle Ay'ın hep aynı yüzünü görürüz.", "soru_bankasi_id": "ORT-FEN-5-01"}, {"tip": "coktan_secmeli", "soru": "Ay, Dünya ile Güneş'in arasındayken Dünya'dan hangi evre görülür?", "secenekler": ["Yeni ay", "Dolunay", "İlk dördün", "Son dördün"], "dogru_secenek_indeksi": 0, "aciklama": "Bu konumda Ay'ın aydınlık yüzü Güneş'e döner; Dünya'ya bakan yüzü karanlıktır.", "kaynak": "senaryoya_ozel"}], "sahneler": [{"ekran_yazisi": "Ay şekil mi değiştiriyor?", "sesli_betimleme": "Şehir üzerinde farklı gecelerde Ay'ın hilal, yarım ve dolunay hâlleri görünüyor.", "altyazi": ["Bazı geceler Ay ince bir hilal, bazı geceler kocaman bir daire gibi görünür.", "Peki Ay gerçekten şekil mi değiştiriyor?"]}, {"ekran_yazisi": "Ay, Güneş'in ışığını yansıtır.", "sesli_betimleme": "Güneş'ten çıkan ışık okları Ay'a ulaşıyor ve Ay'ın Güneş'e bakan yarısını aydınlatıyor.", "altyazi": ["Ay kendi ışığını üretmez.", "Güneş'ten aldığı ışığı yansıtır.", "Bu yüzden Ay'ın her zaman Güneş'e bakan yarısı aydınlık, diğer yarısı karanlıktır."]}, {"ekran_yazisi": "Ay ≈ 29,5 günde evrelerini tamamlar.", "sesli_betimleme": "Üstten bakıldığında Ay, Dünya'nın çevresinde dönüyor. Yan pencerede Ay'ın Dünya'dan görünüşü her konumda değişiyor.", "altyazi": ["Ay, Dünya'nın çevresinde yaklaşık bir ayda bir tur atar.", "Ay dolandıkça, aydınlık yarısının Dünya'dan görünen kısmı değişir.", "İşte Ay'ın evreleri bu yüzden oluşur."]}, {"ekran_yazisi": "Yeni ay → İlk dördün → Dolunay → Son dördün", "sesli_betimleme": "Dört kartta sırayla karanlık yeni ay, sağ yarısı aydınlık ilk dördün, tamamı aydınlık dolunay ve sol yarısı aydınlık son dördün görünüyor.", "altyazi": ["Ay, Dünya ile Güneş'in arasındayken yeni ay olur; Ay neredeyse hiç görünmez.", "Bir hafta sonra yarısı aydınlık görünür, buna ilk dördün denir.", "Dünya, Güneş ile Ay'ın arasındayken dolunay olur.", "Bir hafta sonra yine yarım görünür; buna son dördün denir."]}, {"ekran_yazisi": "Lamba = Güneş · Top = Ay · Baş = Dünya", "sesli_betimleme": "Karanlık odada bir öğrenci elindeki topu lambaya göre farklı konumlara getiriyor; topun aydınlık kısmı değişiyor.", "altyazi": ["Bunu sınıfta kendin de deneyebilirsin.", "Lamba Güneş, elindeki top Ay, başın da Dünya olsun.", "Topu elinde tutarak yavaşça kendi çevrende dön ve topun aydınlık kısmını izle."]}, {"ekran_yazisi": "Evreler = Görünen aydınlık kısmın değişmesi", "sesli_betimleme": "Ay'ın sekiz evresi bir halka biçiminde yan yana duruyor.", "altyazi": ["Ay şekil değiştirmez.", "Ay, Dünya'nın çevresinde dolandıkça aydınlık yüzünün ne kadarını gördüğümüz değişir."]}], "konusma_hizi": 0.97};
+const CIZ = {};
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||28}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'#1d2a44'}" ${o.c?`class="a ${o.c}" style="animation-delay:${o.d||0}s"`:''}>${s}</text>`;
+const G=(c,d,inner,extra='')=>`<g class="a ${c}" style="animation-delay:${d}s" ${extra}>${inner}</g>`;
+const DESEN=`<defs>
+<pattern id="tarama" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#3b4256"/><line x1="0" y1="0" x2="0" y2="8" stroke="#6b7390" stroke-width="3"/></pattern>
+<pattern id="cizgili" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#2f62b0"/><line x1="0" y1="3" x2="6" y2="3" stroke="#bcd0ee" stroke-width="2"/></pattern>
+<pattern id="nokta" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e8873a"/><circle cx="5" cy="5" r="2" fill="#fff3e6"/></pattern>
+<marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a100"/></marker>
+</defs>`;
+
+// Ay evresi: p 0=yeni, .25=ilk dördün, .5=dolunay, .75=son dördün
+function ay(cx,cy,r,p){ let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#tarama)" stroke="#9aa3b5" stroke-width="2"/>`;
+  if(Math.abs(p-0)<.01||Math.abs(p-1)<.01) return s;
+  if(Math.abs(p-.5)<.01) return s+`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f4f1e4" stroke="#9aa3b5" stroke-width="2"/>`;
+  const rx=Math.abs(Math.cos(2*Math.PI*p))*r; let d;
+  if(p<.5){ const sw = p<.25?0:1; d=`M${cx} ${cy-r} A${r} ${r} 0 0 1 ${cx} ${cy+r} A${rx} ${r} 0 0 ${sw} ${cx} ${cy-r}z`; }
+  else { const sw = p<.75?0:1; d=`M${cx} ${cy-r} A${r} ${r} 0 0 0 ${cx} ${cy+r} A${rx} ${r} 0 0 ${sw} ${cx} ${cy-r}z`; }
+  return s+`<path d="${d}" fill="#f4f1e4"/>`; }
+const yildiz=[...Array(40)].map((_,i)=>`<circle cx="${(i*197)%800}" cy="${(i*83)%450}" r="${i%3?1:1.8}" fill="#fff" opacity=".7"/>`).join('');
+const uzay=`<rect width="800" height="450" fill="#0f1a3a"/>`+yildiz;
+const gunes=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffcc33" stroke="#e0a100" stroke-width="4"/>`;
+CIZ[0]=()=>`<rect width="800" height="450" fill="#1b2650"/>`+yildiz+[[170,.18,'hilal'],[400,.25,'yarım'],[630,.5,'dolunay']].map(([x,p,a],i)=>G('fade',i*.8,ay(x,150,55,p)+T(x,240,a,{s:24,f:'#fff'}))).join('')
+ +`<path d="M0 450 V360 h60 v-50 h50 v70 h40 v-90 h60 v110 h50 v-60 h70 v80 h60 v-120 h50 v100 h60 v-40 h70 v60 h60 v-80 h60 v130z" fill="#0a0f22"/>`;
+CIZ[1]=()=>uzay+gunes(90,225,70)+[...Array(5)].map((_,i)=>`<line x1="180" y1="${150+i*38}" x2="${520}" y2="${170+i*28}" stroke="#e0a100" stroke-width="4" marker-end="url(#ok)" class="a left" style="animation-delay:${.3+i*.2}s"/>`).join('')
+ +G('fade',1.6,`<circle cx="610" cy="225" r="80" fill="url(#tarama)" stroke="#9aa3b5" stroke-width="2"/><path d="M610 145 A80 80 0 0 0 610 305z" fill="#f4f1e4"/>`)
+ +T(90,330,'GÜNEŞ',{s:22,f:'#fff'})+T(560,345,'aydınlık',{s:20,f:'#fff',c:'fade',d:2.2})+T(680,345,'karanlık',{s:20,f:'#fff',c:'fade',d:2.4})+T(610,120,'AY',{s:22,f:'#fff'});
+CIZ[2]=()=>uzay+[...Array(4)].map((_,i)=>`<line x1="10" y1="${90+i*90}" x2="120" y2="${90+i*90}" stroke="#e0a100" stroke-width="4" marker-end="url(#ok)"/>`).join('')+T(60,430,'Güneş ışığı →',{s:18,f:'#ffcc33'})
+ +`<circle cx="330" cy="225" r="150" fill="none" stroke="#6b7390" stroke-dasharray="6 6" stroke-width="2"/><circle cx="330" cy="225" r="38" fill="#2e7dd7" stroke="#bfe0ff" stroke-width="3"/><path d="M330 187 A38 38 0 0 1 330 263z" fill="#0b2a55" opacity=".6"/>`+T(330,232,'Dünya',{s:16,f:'#fff'})
+ +`<g class="don" style="transform-origin:330px 225px"><g transform="translate(480 225)"><g class="terdon"><circle r="22" fill="url(#tarama)" stroke="#9aa3b5"/><path d="M0 -22 A22 22 0 0 0 0 22z" fill="#f4f1e4"/></g></g></g>`
+ +`<rect x="560" y="120" width="210" height="210" rx="14" fill="#16224a" stroke="#6b7390"/>`+T(665,150,"Dünya'dan görünüş",{s:16,f:'#fff'})+`<g id="gorunus">${ay(665,245,60,.25)}</g>`+T(665,328,'',{s:16,f:'#fff'});
+CIZ[2].sonra=()=>{ const g=document.getElementById('gorunus'); if(azalt()){ g.innerHTML=ay(665,245,60,.5); return; } const t0=performance.now(); const f=()=>{ const p=(0.5+((performance.now()-t0)/16000))%1; g.innerHTML=ay(665,245,60,p); }; f(); window._ara=setInterval(f,200); };
+CIZ[3]=()=>uzay+[[0,'Yeni ay'],[.25,'İlk dördün'],[.5,'Dolunay'],[.75,'Son dördün']].map(([p,a],i)=>G('up',i*1.2,`<rect x="${40+i*185}" y="110" width="165" height="230" rx="14" fill="#16224a" stroke="#6b7390" stroke-width="2"/>${ay(122+i*185,210,55,p)}${T(122+i*185,310,a,{s:22,f:'#fff'})}`)).join('')+T(400,395,'Ay Dünya ile Güneş arasında → Yeni ay   ·   Dünya ortada → Dolunay',{s:17,f:'#cfd6ea',w:500,c:'fade',d:5});
+CIZ[4]=()=>`<rect width="800" height="450" fill="#232634"/>`+G('fade',.2,`<rect x="80" y="250" width="120" height="14" fill="#6b5a3c"/><path d="M120 250 l10 -80 h40 l10 80z" fill="#ffcc33" opacity=".9"/><rect x="135" y="160" width="30" height="12" fill="#444"/>`)+T(140,300,'Lamba = Güneş',{s:20,f:'#fff'})
+ +G('fade',.8,`<circle cx="470" cy="225" r="55" fill="#f1c9a5" stroke="#1d2a44" stroke-width="3"/><path d="M415 300 q55 -40 110 0 v80 h-110z" fill="#2457c5"/>`)+T(470,420,'Baş = Dünya',{s:20,f:'#fff'})
+ +`<g class="don" style="transform-origin:470px 225px;animation-duration:12s"><line x1="470" y1="225" x2="630" y2="225" stroke="#f1c9a5" stroke-width="10" stroke-linecap="round"/><g transform="translate(640 225)"><g class="terdon" style="animation-duration:12s"><circle r="26" fill="url(#tarama)" stroke="#9aa3b5"/><path d="M0 -26 A26 26 0 0 0 0 26z" fill="#f4f1e4"/></g></g></g>`+T(690,120,'Top = Ay',{s:20,f:'#fff'});
+CIZ[5]=()=>uzay+`<g class="yavasdon" style="transform-origin:400px 225px">`+[...Array(8)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/4;return ay(400+150*Math.cos(a),225+150*Math.sin(a),32,i/8);}).join('')+`</g>`+T(400,232,'Ay evreleri',{s:26,f:'#fff'});
+
+// ---------- oynatıcı
+const $=id=>document.getElementById(id);
+let betimOkundu=false, sahne=0, parca=0, oynuyor=false, sesAcik=true, zamanlayici=null, tokenSayac=0, ses=null;
+const sesHazir=import('/js/speech.js').then(({reader})=>ses=reader).catch(()=>null);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&oynuyor)duraklat()});
+function sahneGoster(i){
+  const s=VERI.sahneler[i]; if(window._ara){ clearInterval(window._ara); window._ara=null; }
+  $('sahne').innerHTML = `<title id="sahne-betim">${s.sesli_betimleme}</title>` + DESEN + (CIZ[i] ? CIZ[i]() : '');
+  $('ekranYazisi').textContent = s.ekran_yazisi || '';
+  $('betimleme').textContent = 'Betimleme: ' + s.sesli_betimleme;
+  $('sayac').textContent = `Sahne ${i+1} / ${VERI.sahneler.length}`;
+  $('cubuk').style.width = ((i+1)/VERI.sahneler.length*100)+'%';
+  if(CIZ[i] && CIZ[i].sonra) CIZ[i].sonra();
+}
+function durdur(){ tokenSayac++; clearTimeout(zamanlayici); ses?.stop(); }
+function konus(metin, bitti){
+  const tok=++tokenSayac;
+  const sure = Math.max(1800, metin.length*70);
+  if(sesAcik){
+    let bittiMi=false; const t0=performance.now(); const son=()=>{ if(bittiMi||tok!==tokenSayac) return; bittiMi=true; clearTimeout(zamanlayici); const kalan=Math.max(0, metin.length*45-(performance.now()-t0)); zamanlayici=setTimeout(()=>{ if(tok===tokenSayac) bitti(); }, kalan); };
+    const oku=reader=>{
+      if(tok!==tokenSayac)return;
+      const hata=()=>{if(tok===tokenSayac){$('sesUyari').textContent='Ses açılamadı. Anlatım altyazıyla devam ediyor.';son()}};
+      if(!reader)return hata();
+      $('sesUyari').textContent='';
+      reader.speak(metin,{lang:'tr',rate:VERI.konusma_hizi||0.95,onend:son,onerror:hata});
+    };
+    if(ses)oku(ses);else sesHazir.then(oku);
+  } else zamanlayici=setTimeout(()=>{ if(tok===tokenSayac) bitti(); }, sure);
+}
+function adim(){
+  if(!oynuyor) return;
+  const s=VERI.sahneler[sahne];
+  if($('betimBtn').getAttribute('aria-pressed')==='true' && !betimOkundu){ betimOkundu=true; $('altyazi').textContent='[Betimleme] '+s.sesli_betimleme; konus(s.sesli_betimleme, adim); return; }
+  if(parca < s.altyazi.length){ const idx=parca; $('altyazi').textContent=s.altyazi[idx]; konus(s.altyazi[idx], ()=>{ parca=idx+1; adim(); }); }
+  else if(sahne < VERI.sahneler.length-1){ sahne++; parca=0; betimOkundu=false; sahneGoster(sahne); zamanlayici=setTimeout(adim, 500); }
+  else { oynuyor=false; oynatDurum(); $('quiz').hidden=false; $('quiz').scrollIntoView({behavior: azalt()? 'auto':'smooth'}); $('altyazi').textContent='Anlatım bitti. Aşağıdaki soruları çözebilirsin.'; }
+}
+function azalt(){ return document.body.classList.contains('hareket-az') || matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function oynatDurum(){ $('oynatBtn').textContent = oynuyor ? '⏸ Duraklat' : '▶ Oynat'; $('oynatBtn').setAttribute('aria-label', oynuyor?'Duraklat':'Oynat'); }
+function oynat(){ oynuyor=true; oynatDurum(); adim(); }
+function duraklat(){ oynuyor=false; durdur(); oynatDurum(); }
+function git(i){ durdur(); sahne=Math.max(0,Math.min(VERI.sahneler.length-1,i)); parca=0; betimOkundu=false; sahneGoster(sahne); $('altyazi').textContent=VERI.sahneler[sahne].altyazi[0]; if(oynuyor) adim(); }
+$('baslatBtn').onclick=()=>{ $('baslatKatman').remove(); oynat(); };
+$('oynatBtn').onclick=()=> oynuyor?duraklat():oynat();
+$('geriBtn').onclick=()=>git(sahne-1); $('ileriBtn').onclick=()=>git(sahne+1);
+function anahtar(btn, f){ btn.onclick=()=>{ const v=btn.getAttribute('aria-pressed')!=='true'; btn.setAttribute('aria-pressed', v); f(v); }; }
+anahtar($('sesBtn'), v=>{ sesAcik=v; if(!v) ses?.stop(); if(oynuyor){ durdur(); adim(); } });
+anahtar($('altyaziBtn'), v=>{ $('altyazi').hidden=!v; });
+anahtar($('betimBtn'), v=>{ $('betimleme').hidden=!v; });
+anahtar($('hareketBtn'), v=>{ document.body.classList.toggle('hareket-az', v); sahneGoster(sahne); });
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){ $('hareketBtn').setAttribute('aria-pressed','true'); document.body.classList.add('hareket-az'); }
+document.addEventListener('keydown', e=>{ if(e.target.tagName==='BUTTON' && e.key===' ') return;
+  if(e.key===' '){ e.preventDefault(); if($('baslatKatman')) $('baslatBtn').click(); else $('oynatBtn').click(); }
+  if(e.key==='ArrowRight') git(sahne+1); if(e.key==='ArrowLeft') git(sahne-1); });
+// başlık, kazanımlar, sorular
+$('baslik').textContent=VERI.video_basligi; document.title=VERI.video_basligi;
+$('meta').textContent=`${VERI.sinif}. sınıf · ${VERI.ders} · ${VERI.tema_veya_unite}`;
+$('kazanimlar').textContent=VERI.kazanimlar.map(k=>k.kod+' '+k.metin).join(' · ');
+VERI.kontrol_sorulari.filter(q=>q.secenekler).forEach((q,qi)=>{
+  const d=document.createElement('div'); d.innerHTML=`<p class="soru" id="s${qi}">${qi+1}. ${q.soru}</p>`;
+  const geri=document.createElement('p'); geri.className='geri'; geri.setAttribute('aria-live','polite');
+  q.secenekler.forEach((sec,i)=>{ const b=document.createElement('button'); b.className='secenek'; b.textContent=String.fromCharCode(65+i)+') '+sec;
+    b.setAttribute('aria-describedby','s'+qi);
+    b.onclick=()=>{ const dogru=i===q.dogru_secenek_indeksi; d.querySelectorAll('.secenek').forEach((x,j)=>{x.classList.remove('dogru','yanlis'); if(j===q.dogru_secenek_indeksi&&dogru) x.classList.add('dogru');});
+      b.classList.add(dogru?'dogru':'yanlis'); geri.textContent=(dogru?'✔ Doğru! ':'✘ Tekrar dene. ')+(dogru?q.aciklama:''); };
+    d.appendChild(b); });
+  d.appendChild(geri); $('quizIcerik').appendChild(d); });
+sahneGoster(0); $('altyazi').textContent=VERI.sahneler[0].altyazi[0];
+</script>
+</body>
+</html>

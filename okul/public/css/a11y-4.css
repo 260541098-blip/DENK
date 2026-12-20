@@ -1,0 +1,109 @@
+/* Sözleşme 4 — okuma ve ses ayarları (tüm sayfalarda yüklenir).
+   Yeni renk yok: koyu ekran, mevcut paletin (mürekkep mavisi + kurşun kalem sarısı) koyu zemindeki karşılığıdır.
+   Kontrast (color.py): metin 13.3:1, ikincil metin 7.4:1, eylem 7.6:1, eylem üstü yazı 8.3:1, başarı 8.1:1, uyarı 8.7:1, hata 7.0:1. */
+
+html.dark:not(.hc) {
+  color-scheme: dark;
+  --bg: #12171E;
+  --surface: #1B222C;
+  --surface-2: #252D39;
+  --border: #364152;
+  --border-strong: #7D8693;
+  --text: #E6EBF1;
+  --muted: #A7B2C0;
+  --action: #93B4EE;
+  --action-hover: #B6CDF5;
+  --on-action: #0E1A30;
+  --action-subtle: #223252;
+  --tag: #F2C230;
+  --tag-ink: #18202A;
+  --success: #6CCB94;
+  --success-subtle: #15301F;
+  --warning: #E7B85A;
+  --warning-subtle: #352A12;
+  --danger: #F2918A;
+  --danger-subtle: #3B1D1B;
+  --focus: #93B4EE;
+  --focus-halo: #12171E;
+}
+/* app.css içinde sabit beyaz kullanan yerler */
+html.dark:not(.hc) .toast,
+html.dark:not(.hc) .skip { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong); }
+html.dark:not(.hc) .skip:focus { color: var(--text); }
+html.dark:not(.hc) .btn-danger, html.dark:not(.hc) .btn-danger:hover { color: #1B0B0A; }
+html.dark:not(.hc) .btn-danger:hover { background: #F5ABA5; }
+html.dark:not(.hc) .switch::after { background: var(--bg); }
+html.dark:not(.hc) .switch:checked::after { background: var(--on-action); }
+html.dark:not(.hc) .a11y-dialog::backdrop { background: rgba(0, 0, 0, .6); }
+html.dark:not(.hc) .desk-tag::before { box-shadow: inset 0 0 0 2px rgba(230, 235, 241, .6); }
+html.dark:not(.hc) img, html.dark:not(.hc) video { filter: none; }
+
+/* büyük düğmeler: dokunma hedefleri 48 → 60 px */
+html.big .btn, html.big .icon-btn, html.big select.input, html.big .input { min-height: 60px; }
+html.big .icon-btn { min-width: 60px; }
+html.big .btn { padding-inline: var(--s5); font-size: var(--t-lg); }
+html.big .q-opt { min-height: 68px; }
+html.big .choice { min-height: 60px; }
+html.big .task { min-height: 84px; }
+html.big .switch { width: 64px; height: 36px; border-radius: 18px; }
+html.big .switch::after { width: 28px; height: 28px; }
+
+/* renk yanında desen: durum renkleri tek başına bilgi taşımasın */
+html.pattern .bar .b-w { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.55) 0 3px, transparent 3px 8px); }
+html.pattern .bar .b-b { background-image: radial-gradient(rgba(0,0,0,.45) 1.2px, transparent 1.6px); background-size: 7px 7px; }
+html.pattern .bar .b-p { background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.35) 0 2px, transparent 2px 7px); }
+html.pattern .bar-key .k-w { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.55) 0 3px, transparent 3px 8px); }
+html.pattern .bar-key .k-b { background-image: radial-gradient(rgba(0,0,0,.45) 1.2px, transparent 1.6px); background-size: 7px 7px; }
+html.pattern .bar-key .k-p { background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.35) 0 2px, transparent 2px 7px); }
+html.pattern .res-wrong, html.pattern .res-blank, html.pattern .res-partial { text-decoration: underline; text-decoration-style: wavy; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+html.pattern .res-blank { text-decoration-style: dotted; text-decoration-thickness: 2px; }
+html.pattern .res-partial { text-decoration-style: dashed; }
+html.pattern .q-opt:has(input:checked), html.pattern .choice:has(input:checked), html.pattern .match-row.is-set { border-style: double; border-width: 4px; }
+html.pattern .status-line.is-closed .dot { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.7) 0 2px, transparent 2px 4px); }
+
+/* okunan satırı vurgula: imlecin/parmağın olduğu satırda yatay şerit + odaklanan soru */
+.read-ruler { position: fixed; left: 0; right: 0; height: 0; pointer-events: none; z-index: 5; background: var(--tag); opacity: .28; display: none; mix-blend-mode: multiply; }
+html.dark .read-ruler { mix-blend-mode: normal; opacity: .2; }
+html.line .read-ruler.on { display: block; }
+html.line .q:focus-within, html.line .review-item:focus-within { box-shadow: inset 4px 0 0 var(--tag); }
+
+/* Dinle düğmesi (sesli okuma açıkken) */
+.listen-btn { min-height: 48px; padding: 0 var(--s4); gap: var(--s2); justify-self: start; }
+.listen-btn[aria-pressed="true"] { background: var(--action-subtle); }
+.tts-note { display: flex; gap: var(--s2); align-items: flex-start; color: var(--warning); font-size: var(--t-sm); }
+.a11y-dialog .rate-row { display: grid; gap: var(--s2); padding-block: var(--s3); border-top: var(--border-w) solid var(--border); }
+.a11y-dialog .rate-row label { font-weight: 500; }
+.a11y-dialog .rate-row select.input { min-height: 48px; max-width: 260px; }
+.a11y-dialog .score-note { display: flex; gap: var(--s2); align-items: flex-start; }
+.a11y-dialog .score-note svg { color: var(--action); margin-top: 3px; }
+.a11y-dialog { max-height: calc(100dvh - 32px); overflow-y: auto; }
+
+/* ek yazı boyutu (4 = En büyük) ve yazı tipi tercihi */
+html[data-text="4"] { font-size: 142%; }
+html[data-text="4"] .student-grid { grid-template-columns: 1fr; }
+html[data-text="4"] .keypad { width: 100%; max-width: 440px; }
+html.font-std body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+
+/* görsel bildirim vurgusu (işitme erişilebilirliği; hareketi azalt açıksa durağan) */
+html.visualAlerts .ann.is-flash {
+  border: 3px solid var(--tag);
+  box-shadow: 0 0 0 3px var(--action-subtle);
+}
+html.visualAlerts:not(.calm) .ann.is-flash {
+  animation: esFlash 1.1s ease-in-out 3;
+}
+@keyframes esFlash {
+  0%, 100% { box-shadow: 0 0 0 3px var(--action-subtle); }
+  50% { box-shadow: 0 0 0 6px var(--tag); }
+}
+
+.a11y-dialog .sizes.sizes-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
+.a11y-dialog .sizes button { height: 100%; }
+@media (max-width: 520px) { .a11y-dialog .sizes.sizes-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.a11y-dialog .font-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.a11y-dialog .rate-slider-wrap { display: flex; align-items: center; gap: var(--s3); }
+.a11y-dialog .rate-slider { flex: 1; accent-color: var(--action); min-height: 36px; cursor: pointer; }
+.a11y-dialog .rate-val { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 3.2em; text-align: right; }
+.a11y-dialog .a11y-group-h { font-size: var(--t-sm); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: var(--s4); padding-bottom: var(--s1); border-bottom: var(--border-w) solid var(--border); }
+
+@media (prefers-reduced-motion: reduce) { .read-ruler { transition: none; } }

@@ -1,0 +1,19 @@
+html[dir=rtl] .index #people .who{padding-right:1rem;padding-left:.35rem}
+html[dir=rtl] .index #people .go{transform:scaleX(-1)}
+html[dir=rtl] .index #people .art svg{opacity:.65}
+html[dir=rtl] #bridge select{padding-inline-start:.6rem}
+@media(max-width:600px){.index #a11y-open{font-size:0;gap:0;min-width:44px;width:44px;padding:4px}.index .topbar .brand{margin-inline-end:auto}}
+#app-language{height:44px;padding:0 .5rem;font:inherit;font-size:.9rem;font-weight:600;max-width:9rem;color:var(--text);background-color:var(--surface);border:1px solid var(--border-strong);border-radius:12px}
+html[lang=ar] body{font-family:Tahoma,Arial,sans-serif;letter-spacing:normal}
+html[lang=ar] :is(button,a,input,select,textarea){font-family:inherit;letter-spacing:normal}
+html[lang=ar] .topbar .brand{margin-inline:0 auto}
+html[dir=rtl] :is(.cx-tabs,.cx-label,.student-menu,.pick-text,.pick-grid button,.entry-form,.door-panel,.quick-choice,.role-name){text-align:start}
+html[dir=rtl] :is(input[type=number],input[type=tel],input[type=email],input[type=url],input[type=password],[inputmode=numeric],.formula){direction:ltr}
+html[dir=rtl] :is(.q-text,.task-body,.answer-desc,.db-local,.modal-body,.dialog-body){text-align:start}
+html[dir=rtl] :is(.teacher-stage,.stage,.family-main) p{unicode-bidi:plaintext}
+html:not([lang=tr]) :is(.topbar .wrap,.sizes:has([name=lang]),.access-row,.toolbar){flex-wrap:wrap}
+html:not([lang=tr]) :is(button,a,.btn,summary,h1,h2,h3,h4,label){overflow-wrap:anywhere}
+html:not([lang=tr]) :is(.cx-label strong,.cx-owner,.pick-meta,.mini-route,.section-picker){white-space:normal}
+html:not([lang=tr]) :is(.sizes:has([name=lang])){grid-template-columns:repeat(auto-fit,minmax(102px,1fr))}
+html[lang=ar] :is(.card,.word-card) {letter-spacing:normal}
+@media(max-width:540px){.index .topbar .wrap{flex-wrap:wrap;gap:.4rem}#app-language{font-size:.84rem;padding:0 .25rem;max-width:7rem}}
