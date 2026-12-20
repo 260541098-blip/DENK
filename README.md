@@ -68,6 +68,8 @@ Depo kökünden, ilgili klasörlerin bağımlılıklarını kurduktan sonra çal
 
 ## Sunum ve geliştirme
 
+Sunum sitesini yeniden oluşturmak için Node.js ve FFmpeg (libx264) kurulu bir bilgisayarda depo kökünden `node sunum/yayin.mjs ../denk-sunum-web` çalıştırın. Boş bir hedef klasör kullanın. Bu komut 23 slaydı, iki afişi ve filmin web kopyasını hazırlar. Video ilk seçimde bir defa yüklenir. Yalnızca üretilen klasörü paylaşın. `sunum/` klasörünün tamamı özel ekip dosyalarını da içerir.
+
 [Gökyüzü problem afişi](sunum/MEKA-Genclik-Denk-Temalar/01-Gokyuzu/01-Problemler-Gokyuzu-4K.png) · [Gökyüzü çözüm afişi](sunum/MEKA-Genclik-Denk-Temalar/01-Gokyuzu/02-Cozumler-Gokyuzu-4K.png) · [Altı temayı karşılaştır](sunum/MEKA-Genclik-Denk-Temalar/00-Onizleme.jpg)
 
 Afiş metinleri `araclar/afis/metin.json` dosyasındadır. `araclar` ve `araclar/afis` klasörlerinde ayrı ayrı `npm ci` çalıştırın. Playwright için Chromium kurun veya `CHROMIUM_PATH` ile tarayıcının yolunu belirtin. `araclar/afis` içinde `node temalar.cjs out` ve ardından `node karsilastir.cjs` temalı görselleri yeniden üretir. Bu komutlar aynı adlı çıktıları günceller.
