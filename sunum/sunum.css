@@ -74,3 +74,12 @@ main{touch-action:pan-y pinch-zoom}
   .video-mode #description{display:none}
   .video-mode .controls{margin:auto}
 }
+/* Uzun Türkçe video başlıklarını dar ekranlarda ikinci satıra taşı. */
+header,nav,footer,.controls{flex-wrap:wrap}
+#description{min-width:0;flex:1 1 14rem}
+#name{overflow-wrap:anywhere}
+@media(max-width:780px){#description{flex-basis:100%}}
+@media(max-width:460px){
+  nav button{flex:1 1 42%}
+  .controls{gap:.25rem}
+}

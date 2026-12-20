@@ -17,7 +17,7 @@ for (const file of ['sunum.css','slayt/logo.svg','slayt/OFL.txt',
     posters+'/01-Problemler-Gokyuzu-4K.png',posters+'/02-Cozumler-Gokyuzu-4K.png']) {
   copyFileSync(file,join(out,file));
 }
-const film = 'videolar/Denk-Sunum.mp4';
+const film = 'videolar/Denk-Tanitim-Filmi-Ayni-Ders-Herkes-Icin.mp4';
 execFileSync(process.argv[3]||'ffmpeg',['-loglevel','error','-i',film,'-vf','scale=1280:-2,fps=20',
   '-c:v','libx264','-threads','6','-crf','25','-preset','medium','-pix_fmt','yuv420p',
   '-c:a','aac','-b:a','96k','-movflags','+faststart',join(out,film)]);
@@ -35,10 +35,10 @@ function prepareFilm(path) {
       if(!video.hidden) $('#warning').hidden=true;
     }).catch(()=>{
       prepareFilm.pending=null;
-      if(!video.hidden) warn('Film yüklenemedi. Yeniden denemek için Sunum filmi’ni tekrar seçin.');
+      if(!video.hidden) warn('Film yüklenemedi. Yeniden denemek için “Tanıtım filmi” düğmesine basın.');
     });
   }
-  warn('Sunum filmi yükleniyor…');
+  warn('Tanıtım filmi yükleniyor…');
 }
 for (const file of ['index.html','sunum.js']) {
   let source = readFileSync(file,'utf8').split('\n').filter(line=>!line.includes('soylesi')).join('\n');
@@ -47,6 +47,6 @@ for (const file of ['index.html','sunum.js']) {
     if (!source.includes(load)) throw Error('Film yükleyicisini kontrol edin.');
     source = source.replace(load,'prepareFilm(path);')+'\n'+prepareFilm.toString()+'\n';
   }
-  if (/BILTAG_Denk_Yazili_Sorular|röportaj/i.test(source)) throw Error('Ekip içeriği yayımlanamaz.');
+  if (/Ogretmen-Roportaji|röportaj/i.test(source)) throw Error('Ekip içeriği yayımlanamaz.');
   writeFileSync(join(out,file), source);
 }

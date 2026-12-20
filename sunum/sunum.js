@@ -16,9 +16,9 @@ const titles = [
 const posters = ['Kim dışarıda kalıyor?', 'Denk neyi değiştiriyor?'];
 const base = 'MEKA-Genclik-Denk-Temalar/01-Gokyuzu/';
 const files = [base+'01-Problemler-Gokyuzu-4K.png',base+'02-Cozumler-Gokyuzu-4K.png'];
-const films = {film:['Denk sunum filmi','videolar/Denk-Sunum.mp4']};
+const films = {film:['Aynı ders, herkes için','videolar/Denk-Tanitim-Filmi-Ayni-Ders-Herkes-Icin.mp4']};
 const modes = [...document.querySelectorAll('[data-mode]')];
-films.soylesi=["Öğretmen röportajı","videolar/BILTAG_Denk_Yazili_Sorular.mp4"];
+films.soylesi=["Öğretmen röportajı · Sınıfta öğrenme engelleri","videolar/Ogretmen-Roportaji-Sinifta-Ogrenme-Engelleri.mp4"];
 $('[data-mode="soylesi"]').hidden=false;
 const image = $('#slide'), video = $('video'), zones = $('#zones'), dialog = $('dialog');
 const demo = $('#live').href;
@@ -91,7 +91,7 @@ function addLinks(){
   if (page===23) zone('Denk canlı demosunu aç',70,4,24,47);
   if ([1,3,6,7,9,10,11,15,16,17,18,19,22].includes(page)) {
     const actions=[()=>setPage(1),()=>show('film'),list,full,()=>setPage(page-1),()=>setPage(page+1)];
-    ['Başa dön','Sunum filmi','Bölümler','Tam ekran','Önceki slayt','Sonraki slayt'].forEach((label,i)=>{
+    ['Başa dön','Tanıtım filmi','Bölümler','Tam ekran','Önceki slayt','Sonraki slayt'].forEach((label,i)=>{
       zone(label,72.65+i*4.13,89.1,4.13,7.4,actions[i]);
     });
   }
